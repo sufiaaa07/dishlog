@@ -687,6 +687,37 @@ h1.big,.pname,.awards h2{letter-spacing:-.025em}
 .dk-btn.keep,.phone.dk .dk-btn.keep{background:var(--glb);color:#fff;box-shadow:var(--glbs)}
 .stampx .sart{box-shadow:inset 0 2px 1px rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,0,0,.18)}
 .brandpill i{background:radial-gradient(circle at 35% 30%,#9CF5B5,#34C759 60%,#1F9E42);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+
+/* ===== Orbiting food intro ===== */
+.orbit{position:relative;width:100%;height:400px;flex:none;margin:-6px 0 0;pointer-events:none}
+.oring{position:absolute;left:50%;top:50%;width:calc(var(--rr)*2);height:calc(var(--rr)*2);margin:calc(var(--rr)*-1) 0 0 calc(var(--rr)*-1);border-radius:50%;border:1.5px solid rgba(127,127,127,.14);animation:ospin var(--ot) linear infinite;animation-direction:normal}
+.oring[style*="--dir:-1"]{animation-direction:reverse}
+.oit{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translateY(calc(var(--rr)*-1)) rotate(calc(var(--a)*-1))}
+.oup{position:absolute;display:block;transform:translate(-50%,-50%);animation:ospin var(--ot) linear infinite reverse}
+.oring[style*="--dir:-1"] .oup{animation-direction:normal}
+.oup>*{display:block;animation:obob 3.2s ease-in-out infinite;animation-delay:var(--bd);filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))}
+@keyframes ospin{to{transform:rotate(360deg)}}
+@keyframes obob{50%{translate:0 -7px;scale:1.06}}
+.oup img{display:block}
+.odeco{display:block}
+.ost{font-size:22px;color:#FFC83D;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.odot{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9CF5B5,#34C759 60%,#1F9E42)}
+.opuf{position:relative;width:34px;height:34px}
+.ohero{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);animation:obob 2.6s ease-in-out infinite;display:flex;flex-direction:column;align-items:center}
+.ohero .av{width:104px;height:104px;border-radius:32px;box-shadow:0 16px 30px rgba(43,85,230,.35)}
+.olegs{display:block;width:34px;height:16px;margin-top:-2px;background:linear-gradient(90deg,transparent 7px,var(--fg) 7px,var(--fg) 11px,transparent 11px,transparent 23px,var(--fg) 23px,var(--fg) 27px,transparent 27px);border-radius:0 0 3px 3px;opacity:.9}
+.ob.ob0{display:flex;flex-direction:column;overflow:hidden}
+.ob0 .orbit{height:440px;margin-top:4px}
+.ob0 .obtxt{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center}
+.obh{font-family:var(--fd);font-size:36px;line-height:1.02;letter-spacing:-.025em;color:var(--fg)}
+.obp{font-size:14.5px;color:var(--ink2);margin-top:10px;max-width:270px;line-height:1.35}
+.ob0 .obgo{background:var(--glb)!important;color:#fff!important;box-shadow:var(--glbs)!important}
+.ob0 .obalt{background:var(--glt);box-shadow:var(--gls);border:0;color:var(--fg)}
+.splash{flex-direction:column}
+.splash .orbit{height:440px}
+.swm{position:relative;margin-top:6px;font-size:44px!important}
+@media (max-height:740px){.orbit{height:330px;transform:scale(.82);margin:-30px 0 -30px}}
+@media (prefers-reduced-motion:reduce){.oring,.oup,.oup>*,.ohero{animation:none!important}}
 </style>
 <script>(function(){function sc(cx,cy,r,n,b){let d='';for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,am=(a0+a1)/2;if(!i)d+=`M${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)}`;d+=`Q${(cx+(r+b)*Math.cos(am)).toFixed(1)} ${(cy+(r+b)*Math.sin(am)).toFixed(1)} ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)}`}return d+'Z'}
 const d=sc(50,50,33,9,13);const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='38%' cy='30%' r='75%'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#F4F7FF'/><stop offset='1' stop-color='#C9D5F2'/></radialGradient><radialGradient id='h' cx='35%' cy='28%' r='30%'><stop offset='0' stop-color='#fff' stop-opacity='.95'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><path d='${d}' fill='url(#g)'/><path d='${d}' fill='url(#h)'/></svg>`;
@@ -1759,19 +1790,23 @@ function fuzzyHas(text,q){
  return q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').split(/\s+/).filter(Boolean).every(tok=>{const alts=[tok,...(SYN[tok]||[])];return alts.some(a=>T.includes(a)||(a.length>=4&&words.some(w=>Math.abs(w.length-a.length)<=1&&lev(w,a)<=1)))});
 }
 
+
+/* orbiting food intro */
+const ORB=[[124,26,['samosa','vadapav','momos','chai','croissant'],1],[168,40,['kunafa','panipuri','filtercoffee','babka','podiidli','mysorepak','@star','@dot'],-1],[218,60,['coldbrew','tresleches','paratha','sevpuri','crab','berrypulao','@puff','@star','@dot','@puff'],1]];
+const DECO={star:'<span class="odeco ost">✦</span>',dot:'<span class="odeco odot"></span>',puff:'<span class="odeco opuf"><span class="puff"></span></span>'};
+function orbitHTML(){return `<div class="orbit" aria-hidden="true">${ORB.map(([r,t,items,dir],ri)=>`<div class="oring" style="--rr:${r}px;--ot:${t}s;--dir:${dir}">${items.map((k,i)=>{const a=(360/items.length)*i+ri*17,sz=ri===0?54:ri===1?50:46;return `<span class="oit" style="--a:${a}deg"><span class="oup" style="--bd:-${(i*0.7)%3}s">${k[0]==='@'?DECO[k.slice(1)]:`<img src="${ART.url(k,1)}" alt="" style="width:${sz}px;height:${sz}px">`}</span></span>`}).join('')}</div>`).join('')}<div class="ohero">${avatar({name:'',av:1})}<i class="olegs"></i></div></div>`}
 /* ============ Splash ============ */
 const FLO_SPLASH=[['img/mango.svg',4,5,110,-14,0],['@samosa',66,3,104,16,.6],['img/jalebi.svg',62,24,96,10,1.2],['@chai',2,26,92,-10,.3],['img/jalebi.svg',4,60,88,-20,.9],['@samosa',70,58,86,-24,1.6],['img/mango.svg',56,78,96,24,.4],['@chai',12,80,84,8,1.1]];
 const FLO_OB=FLO_SPLASH.filter(f=>f[2]<20);
 const SPK=[[24,10,18,0],[82,30,14,.8],[14,58,16,1.4],[66,46,12,.4],[44,74,18,1.1],[88,66,12,1.8],[50,26,10,.6]];
 function floatHTML(list){return list.map(([e,x,y,sz,r,d])=>`<span class="flo" style="left:${x}%;top:${y}%;--s:${sz}px;--r:${r}deg;--d:-${d}s;--t:${4+((x+y)%3)}s"><img src="${e[0]==='@'?ART.url(e.slice(1),1):e}" alt="" style="width:${sz}px;height:${sz}px;display:block"></span>`).join('')+SPK.map(([x,y,sz,d])=>`<span class="spk" style="left:${x}%;top:${y}%;--s:${sz}px;--d:-${d}s">✦</span>`).join('')}
-function showSplash(){const el=document.createElement('div');el.className='splash';el.innerHTML=floatHTML(FLO_SPLASH)+'<div class="wm">dishlog</div><div class="loadbar"><i></i></div>';el.addEventListener('click',()=>hide());document.querySelector('.phone').appendChild(el);let done=0;const hide=()=>{if(done)return;done=1;el.classList.add('out');setTimeout(()=>el.remove(),500)};setTimeout(hide,2400)}
+function showSplash(){const el=document.createElement('div');el.className='splash';el.innerHTML=orbitHTML()+'<div class="wm swm">dishlog</div><div class="loadbar"><i></i></div>';el.addEventListener('click',()=>hide());document.querySelector('.phone').appendChild(el);let done=0;const hide=()=>{if(done)return;done=1;el.classList.add('out');setTimeout(()=>el.remove(),500)};setTimeout(hide,2400)}
 
 /* ============ Onboarding ============ */
 function obHTML(){
  const f=UI.form;
- if(UI.ob===0)return `<div class="ob">${floatHTML(FLO_OB)}<div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:40px"><div class="wm">dishlog</div><p class="disp" style="font-size:22px;line-height:1.1;margin-top:10px;color:var(--fg);max-width:270px">Remember every dish.<br>Discover what to try next.</p></div>
- <div style="display:flex;gap:8px;justify-content:center;margin-bottom:18px;flex-wrap:wrap"><span class="stk lime" style="position:static;margin:4px">📸 Photo diary</span><span class="stk bub" style="position:static;margin:4px">🔁 Every visit kept</span><span class="stk blk" style="position:static;margin:4px">🔒 Private first</span></div>
- <button class="btn pri full" data-a="ob" data-v="1">Continue with phone number</button><button class="btn full" style="margin-top:8px" data-a="ob" data-v="1">Continue with Google</button><p class="tiny muted" style="text-align:center;margin-top:12px">Prototype: no real account is created. Everything stays in this browser.</p></div>`;
+ if(UI.ob===0)return `<div class="ob ob0">${orbitHTML()}<div class="obtxt"><h1 class="obh">Your food.<br>Your memories.</h1><p class="obp">Keep every dish you love and find what to try next.</p></div>
+ <button class="btn pri full obgo" data-a="ob" data-v="1">Start my Dishlog</button><button class="btn full obalt" style="margin-top:8px" data-a="ob" data-v="1">Continue with Google</button><p class="tiny muted" style="text-align:center;margin-top:12px">Prototype: no real account is created. Everything stays in this browser.</p></div>`;
  if(UI.ob===1)return `<div class="ob"><button class="icon" data-a="ob" data-v="0">${ic('back')}</button><h1 style="margin-top:18px">Who's eating?</h1><p class="muted" style="margin-top:6px">Pick a character and a name. Friends find you by your username.</p>
  <div class="avpick" style="margin-top:14px">${AVS.map((_,i)=>`<button class="${(f.o_av??11)===i?'on':''}" data-a="oAv" data-v="${i}" aria-label="Character ${i+1}" style="${(f.o_av??11)===i?'border-color:var(--lime)':''}">${avatar({name:'',av:i})}</button>`).join('')}</div>
  <div class="label">Your name</div><input class="field" data-f="o_name" value="${esc(f.o_name||'')}" placeholder="e.g. Sufia">
