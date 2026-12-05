@@ -885,6 +885,21 @@ h1.big{line-height:1}
 @keyframes passThud{0%,100%{transform:none}20%{transform:translate(2px,3px)}40%{transform:translate(-3px,-1px)}60%{transform:translate(2px,-2px)}80%{transform:translate(-1px,1px)}}
 .inkring{position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--ink);opacity:.7;pointer-events:none;animation:inkRing .6s ease-out forwards}
 @keyframes inkRing{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+/* add food spot form */
+.nsl{font-size:12.5px;font-weight:600;color:var(--ink2);margin:10px 0 5px}.nsl:first-of-type{margin-top:0}
+.nsl .rq{color:#FF5A4E}.nsl .opt{font-weight:500;color:var(--ink3);margin-left:4px}
+
+/* lime accent everywhere (her swatch #95E329) */
+.phone{--glb:#95E329;--lime2:#95E329}
+.fab,.phone.dk .fab{background:#95E329;color:#3F7A12}
+.ob0 .obgo{background:#95E329!important;color:#1F3A08!important}
+.chip.fchip.act{background:#95E329;color:#1F3A08}
+.dk-btn.keep,.phone.dk .dk-btn.keep{background:#95E329;color:#1F3A08}
+.phone select option:checked{background:#95E329;color:#1F3A08}
+.brandpill i{background:#95E329}
+.phone.dk{--green:#95E329}
+/* add-spot fields visible inside the box */
+.box .field{background:var(--bg);border:1px solid var(--line)}
 </style>
 <script>(function(){function sc(cx,cy,r,n,b){let d='';for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,am=(a0+a1)/2;if(!i)d+=`M${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)}`;d+=`Q${(cx+(r+b)*Math.cos(am)).toFixed(1)} ${(cy+(r+b)*Math.sin(am)).toFixed(1)} ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)}`}return d+'Z'}
 const d=sc(50,50,33,9,13);const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='38%' cy='30%' r='75%'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#F4F7FF'/><stop offset='1' stop-color='#C9D5F2'/></radialGradient><radialGradient id='h' cx='35%' cy='28%' r='30%'><stop offset='0' stop-color='#fff' stop-opacity='.95'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><path d='${d}' fill='url(#g)'/><path d='${d}' fill='url(#h)'/></svg>`;
@@ -909,6 +924,7 @@ const CATDOT={'Breakfast':'#FFC83D','Starters':'#F9A27E','Mains':'#FF3B30','Stre
 const CATICON={'':'🍽️','Breakfast':'🍳','Starters':'🥟','Mains':'🍛','Street food':'🌮','Desserts':'🍰','Drinks':'🥤','Coffee & tea':'☕'};
 const REACT={loved:{e:'😍',l:'Loved it',cls:'red'},fine:{e:'🙂',l:'It was fine',cls:'amb'},nope:{e:'😕',l:'Not for me',cls:''}};
 const VIS={private:{ic:'lock',l:'Only me',d:'Only you can see this memory, its photos, note and location.'},connections:{ic:'users',l:'Friends',d:'Only people you have approved or connected with can see it.'},public:{ic:'globe',l:'Everyone',d:'Anyone can see it, including in Discover.'}};
+const COUNTRIES=['India','UK','USA','France','Italy','Spain','Portugal','Germany','Netherlands','Switzerland','Greece','Türkiye','UAE','Egypt','Japan','South Korea','China','Thailand','Vietnam','Singapore','Malaysia','Indonesia','Sri Lanka','Nepal','Australia','Canada','Mexico','Brazil'];
 const CITYLIST=['Mumbai','Bengaluru','Delhi','Pune','Hyderabad','Chennai','Kolkata','London','Paris','Rome','New York','Tokyo','Dubai','Singapore','Istanbul','Sydney','Toronto','Barcelona','Bangkok'];
 const CITYCOUNTRY={Mumbai:'India',Bengaluru:'India',Delhi:'India',Pune:'India',Hyderabad:'India',Chennai:'India',Kolkata:'India',Goa:'India',Jaipur:'India',London:'UK',Paris:'France',Rome:'Italy',Milan:'Italy','New York':'USA',Tokyo:'Japan',Dubai:'UAE',Singapore:'Singapore',Istanbul:'Türkiye',Sydney:'Australia',Toronto:'Canada',Barcelona:'Spain',Bangkok:'Thailand'};
 const countryOf=sp=>sp&&(sp.country||CITYCOUNTRY[sp.city])||'';
@@ -1170,7 +1186,7 @@ function diaryHTML(){
  if(UI.showFilters||nf){
   const spots=[...new Set(S.dishes.map(d=>d.spotId))].map(spot).sort((a,b)=>a.name.localeCompare(b.name));
   const cur=spots.find(s=>s.id===UI.fSpot);const opt=(id,label)=>`<button class="fpo ${UI.fSpot===id?'on':''}" data-a="fSpotPick" data-v="${id}">${label}</button>`;
-  h+=`<div class="chips fchips">${nf?`<button class="chip fclr" data-a="clearFilters" aria-label="Clear filters">${ic('x',13)} Clear</button>`:''}<button class="chip spchip ${UI.fSpot?'on':''} ${UI.spotOpen?'open':''}" data-a="spotOpen" aria-expanded="${!!UI.spotOpen}">${ic('pin',13)} <span>${cur?esc(cur.name):'Any spot'}</span>${ic('down',13)}</button>${Object.entries(REACT).map(([k,r])=>`<button class="chip ${UI.fReact===k?'on':''}" data-a="fReact" data-v="${k}">${r.e} ${r.l}</button>`).join('')}<button class="chip ${UI.fFav?'on':''}" data-a="fFav">${ic('heart',13)} Favourites</button></div>`+(UI.spotOpen?`<div class="fpwrap"><div class="fplist" role="listbox">${opt('','Any spot')}${spots.map(s=>opt(s.id,esc(s.name)+' <span>'+esc(s.city)+'</span>')).join('')}</div><i class="fptrack"><b class="fpthumb"></b></i></div>`:'');
+  h+=`<div class="chips fchips">${nf?`<button class="chip fclr" data-a="clearFilters" aria-label="Clear filters">${ic('x',13)} Clear</button>`:''}<button class="chip spchip ${UI.fSpot?'on':''} ${UI.spotOpen?'open':''}" data-a="spotOpen" aria-expanded="${!!UI.spotOpen}">${ic('pin',13)} <span>${cur?esc(cur.name):'Any spot'}</span>${ic('down',13)}</button>${Object.entries(REACT).map(([k,r])=>`<button class="chip ${UI.fReact===k?'on':''}" data-a="fReact" data-v="${k}">${r.e} ${r.l}</button>`).join('')}<button class="chip ${UI.fFav?'on':''}" data-a="fFav">${ic('heart',13)} Favourites</button></div>`+(UI.spotOpen?`<div class="fpwrap"><div class="fplist" role="listbox">${opt('','Any spot')}${spots.map(s=>opt(s.id,esc(s.name)+' <span>'+esc(s.city||s.country||'')+'</span>')).join('')}</div><i class="fptrack"><b class="fpthumb"></b></i></div>`:'');
  }
  const ds=filteredDishes();
  if(!ds.length)return h+`<div class="empty">${emptyArt(6)}<h2>Nothing matches</h2><p>Try another category or clear your filters.</p><br><button class="btn" data-a="clearFilters">Clear filters</button></div>`;
@@ -1263,7 +1279,7 @@ function swipeCard(p,depth){
  return `<div class="swc ${depth===0?'top':''}" style="--d:${depth}" data-id="${p.id}" ${depth?'aria-hidden="true"':`data-a="openUser" data-uid="${u.id}" role="button" aria-label="${esc(p.dish)} by ${esc(u.name)}. Tap to open their profile"`}>
   <div class="swph">${photoHTML(p.photo,p.cat)}<span class="swlbl save">Save</span><span class="swlbl skip">Skip</span></div>
   <div class="swb"><div class="row between"><div class="serif" style="font-size:20px">${esc(p.dish)}</div><span style="font-size:22px" title="${REACT[p.reaction].l}">${REACT[p.reaction].e}</span></div>
-  <div class="small muted ell" style="margin-top:2px">${ic('pin',13)} ${esc(s.name)} · ${esc(s.area)}, ${esc(s.city)}</div>
+  <div class="small muted ell" style="margin-top:2px">${ic('pin',13)} ${esc(s.name)} · ${esc(s.area)}, ${esc(s.city||s.country||'')}</div>
   ${p.note?`<p class="small" style="margin-top:8px">“${esc(p.note)}”</p>`:''}
   <button class="row" style="gap:8px;margin-top:12px" data-a="openUser" data-id="${u.id}">${avatar(u,'xs')}<span class="tiny"><b>${esc(u.name)}</b> <span class="muted">· ${ago(p.date)}</span></span></button></div></div>`;
 }
@@ -1327,7 +1343,7 @@ function savedHTML(){
 function savedRow(s){
  const sp=spot(s.spotId),src=s.source?user(s.source.userId):null;
  return `<div class="li"><button class="thumb" data-a="openSpot" data-id="${s.spotId}">${s.type==='dish'?photoHTML(s.photo,s.cat):`<div class="ph" style="--h:40"><span>📍</span></div>`}</button>
- <button class="grow" data-a="openSpot" data-id="${s.spotId}"><div class="t ell">${esc(s.type==='dish'?s.name:sp.name)}</div><div class="s ell">${s.type==='dish'?esc(sp.name):'Food spot · '+esc(sp.cuisine)} · ${esc(sp.area)}, ${esc(sp.city)}</div>
+ <button class="grow" data-a="openSpot" data-id="${s.spotId}"><div class="t ell">${esc(s.type==='dish'?s.name:sp.name)}</div><div class="s ell">${s.type==='dish'?esc(sp.name):'Food spot · '+esc(sp.cuisine)} · ${esc(sp.area)}, ${esc(sp.city||sp.country||'')}</div>
  <div class="tiny" style="margin-top:3px;color:${src?'var(--accent)':'var(--ink3)'};font-weight:600">${src?'Recommended by '+esc(src.name):'Saved by you'} · ${ago(s.added)}</div></button>
  <div class="sva"><button class="btn sm pri" data-a="openLog" data-mode="saved" data-id="${s.id}">I tried it</button><button class="btn sm ghost mv" data-a="savedMore" data-id="${s.id}" aria-label="More options">${ic('more',18)}</button></div></div>`;
 }
@@ -1391,7 +1407,7 @@ function dishOv(d){
  let b=`<div class="hero">${photoHTML(cover(d),d.cat)}${ex.length>1?`<span class="stk bub" style="top:18px;left:16px">Had it ${ex.length}×!</span>`:''}${d.fav?'<span class="stk blk" style="bottom:18px;right:16px">Favourite!</span>':''}</div>
  <div class="row" style="gap:6px;margin-bottom:6px"><span class="pill">${CATICON[d.cat]||'🍽️'} ${d.cat||'Uncategorised'}</span>${d.fav?'<span class="pill red">♥ Favourite</span>':''}</div>
  <h1>${esc(d.name)}</h1>
- <button class="spotlink" data-a="openSpot" data-id="${s.id}" style="margin-top:6px">${ic('pin')} ${esc(s.name)} · ${esc(s.area)}, ${esc(s.city)}</button>
+ <button class="spotlink" data-a="openSpot" data-id="${s.id}" style="margin-top:6px">${ic('pin')} ${esc(s.name)} · ${esc(s.area)}, ${esc(s.city||s.country||'')}</button>
  <div class="box" style="margin-top:14px;display:flex;gap:12px;align-items:center"><div class="grow"><div class="tiny muted" style="font-weight:600">LATEST · ${fmtD(L.date).toUpperCase()}</div><div style="margin-top:4px">${rxPill(L.reaction)}</div></div><div style="text-align:right"><div class="serif" style="font-size:24px">${ex.length}×</div><div class="tiny muted">${ex.length===1?'had once':'times had'}</div></div></div>
  <button class="btn pri full" data-a="openLog" data-mode="revisit" data-id="${d.id}">${ic('redo')} Had it again? Add a revisit</button>
  <div class="sec"><h2>Your history</h2><span class="tiny muted">Every visit is kept</span></div><div class="hist">`;
@@ -1416,7 +1432,7 @@ function spotOv(s){
  const covers=ds.slice(0,4).map(d=>photoHTML(cover(d),d.cat));
  let b=covers.length>=2?`<div class="mosaic" style="border-radius:20px;overflow:hidden;margin-bottom:14px">${covers.concat(Array(4-covers.length).fill('<div class="ph none"></div>')).slice(0,4).map(x=>`<div>${x}</div>`).join('')}</div>`:`<div class="hero">${covers[0]||`<div class="ph" style="--h:40"><span>📍</span></div>`}</div>`;
  b+=`<div class="row" style="gap:6px;margin-bottom:6px">${st==='visited'?`<span class="pill grn">${ic('check',11)} Visited ${vs.length}×</span>`:st==='saved'?`<span class="pill amb">${ic('bookmark',11)} Saved to try</span>`:`<span class="pill">Not visited yet</span>`}<span class="pill">${esc(s.price||'')}</span>${s.custom?'<span class="pill">Added by you</span>':''}</div>
- <h1>${esc(s.name)}</h1><p class="muted" style="margin-top:4px">${esc(s.cuisine)} · ${esc(s.area)}, ${esc(s.city)}</p>
+ <h1>${esc(s.name)}</h1><p class="muted" style="margin-top:4px">${esc(s.cuisine)} · ${esc(s.area)}, ${esc(s.city||s.country||'')}</p>
  <div class="row" style="margin-top:14px"><button class="btn pri" style="flex:1" data-a="openLog" data-spot="${s.id}">${ic('camera')} Log a dish here</button>
  ${st==='visited'?'':sv?`<button class="btn" data-a="removeSaved" data-id="${sv.id}">${ic('bookmark')} Saved</button>`:`<button class="btn" data-a="saveSpot" data-id="${s.id}">${ic('bookmark')} Save</button>`}</div>
  <a class="btn full" style="margin-top:8px;text-decoration:none" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name+', '+s.area+', '+s.city)}" target="_blank" rel="noopener">${ic('map')} Open in Maps</a>`;
@@ -1446,7 +1462,7 @@ function colOv(c){
  <div class="list">`;
  c.items.forEach((it,i)=>{if(it.t==='saved'){const sv=S.saved.find(x=>x.id===it.id);if(!sv)return;const sp=spot(sv.spotId);b+=`<div class="li"><button class="thumb" data-a="openSpot" data-id="${sv.spotId}">${itemPhoto(it)}</button><button class="grow" data-a="openSpot" data-id="${sv.spotId}"><div class="t ell">${esc(sv.type==='dish'?sv.name:sp.name)}</div><div class="s ell">${sv.status==='tried'?'Tried':'Want to try'} · ${esc(sp.name)}</div></button><div style="display:flex;flex-direction:column"><button class="mv" data-a="colMove" data-id="${c.id}" data-i="${i}" data-d="-1" aria-label="Move up" ${i===0?'disabled style="opacity:.25"':''}>${ic('up',18)}</button><button class="mv" data-a="colMove" data-id="${c.id}" data-i="${i}" data-d="1" aria-label="Move down" ${i===c.items.length-1?'disabled style="opacity:.25"':''}>${ic('down',18)}</button></div><button class="mv" data-a="colRemove" data-id="${c.id}" data-i="${i}" aria-label="Remove" style="color:var(--ink3)">${ic('x',18)}</button></div>`;return}
   const isD=it.t==='dish',d=isD&&dish(it.id),s=isD?(d?spot(d.spotId):null):spot(it.id);if(isD&&!d)return;
-  b+=`<div class="li"><button class="thumb" data-a="${isD?'openDish':'openSpot'}" data-id="${it.id}">${itemPhoto(it)}</button><button class="grow" data-a="${isD?'openDish':'openSpot'}" data-id="${it.id}"><div class="t ell">${esc(isD?d.name:s.name)}</div><div class="s ell">${isD?'Dish · '+esc(s.name):'Food spot · '+esc(s.area)+', '+esc(s.city)}</div></button>
+  b+=`<div class="li"><button class="thumb" data-a="${isD?'openDish':'openSpot'}" data-id="${it.id}">${itemPhoto(it)}</button><button class="grow" data-a="${isD?'openDish':'openSpot'}" data-id="${it.id}"><div class="t ell">${esc(isD?d.name:s.name)}</div><div class="s ell">${isD?'Dish · '+esc(s.name):'Food spot · '+esc(s.area)+', '+esc(s.city||s.country||'')}</div></button>
   <div style="display:flex;flex-direction:column"><button class="mv" data-a="colMove" data-id="${c.id}" data-i="${i}" data-d="-1" aria-label="Move up" ${i===0?'disabled style="opacity:.25"':''}>${ic('up',18)}</button><button class="mv" data-a="colMove" data-id="${c.id}" data-i="${i}" data-d="1" aria-label="Move down" ${i===c.items.length-1?'disabled style="opacity:.25"':''}>${ic('down',18)}</button></div>
   <button class="mv" data-a="colRemove" data-id="${c.id}" data-i="${i}" aria-label="Remove" style="color:var(--ink3)">${ic('x',18)}</button></div>`});
  b+=`</div>${!c.items.length?'<p class="muted small" style="margin:10px 0">Empty for now. Add dishes or food spots.</p>':''}<button class="btn full" style="margin-top:12px" data-a="colPick" data-id="${c.id}">${ic('plus')} Add dishes or spots</button>
@@ -1513,7 +1529,7 @@ function searchResults(){
  if(!ds.length&&!ss.length&&!us.length&&!sv.length&&!fp.length)return `<div class="empty">${emptyArt(9)}<h2>No matches${t?' for “'+esc(q.q)+'”':''}</h2><p>Try a dish name, a food spot, an area or a city. Or clear a filter.</p></div>`;
  let h='';
  if(ds.length)h+=`<div class="sec"><h2>Your dishes</h2><span class="tiny muted">${ds.length}</span></div><div class="grid">${ds.map(d=>dishCard(d)).join('')}</div>`;
- if(ss.length)h+=`<div class="sec"><h2>Food spots</h2></div><div class="list">${ss.map(s=>{const st=spotStatus(s.id);return `<button class="li" data-a="openSpot" data-id="${s.id}"><div class="thumb"><div class="ph" style="--h:40"><span>📍</span></div></div><div class="grow"><div class="t ell">${esc(s.name)}</div><div class="s ell">${esc(s.cuisine)} · ${esc(s.area)}, ${esc(s.city)}</div></div>${st==='visited'?`<span class="pill grn">Visited</span>`:st==='saved'?`<span class="pill amb">Saved</span>`:`<span class="pill">New</span>`}</button>`}).join('')}</div>`;
+ if(ss.length)h+=`<div class="sec"><h2>Food spots</h2></div><div class="list">${ss.map(s=>{const st=spotStatus(s.id);return `<button class="li" data-a="openSpot" data-id="${s.id}"><div class="thumb"><div class="ph" style="--h:40"><span>📍</span></div></div><div class="grow"><div class="t ell">${esc(s.name)}</div><div class="s ell">${esc(s.cuisine)} · ${esc(s.area)}, ${esc(s.city||s.country||'')}</div></div>${st==='visited'?`<span class="pill grn">Visited</span>`:st==='saved'?`<span class="pill amb">Saved</span>`:`<span class="pill">New</span>`}</button>`}).join('')}</div>`;
  if(fp.length)h+=`<div class="sec"><h2>From people you follow</h2></div><div class="list">${fp.map(p=>{const u=user(p.userId);return `<button class="li" data-a="openUser" data-id="${u.id}"><div class="thumb">${photoHTML(p.photo,p.cat)}</div><div class="grow"><div class="t ell">${esc(p.dish)}</div><div class="s ell">${esc(u.name)} · ${esc(spot(p.spotId).name)}</div></div><span>${REACT[p.reaction].e}</span></button>`}).join('')}</div>`;
  if(sv.length)h+=`<div class="sec"><h2>Saved</h2></div><div class="list">${sv.map(s=>`<button class="li" data-a="openSpot" data-id="${s.spotId}"><div class="thumb">${s.type==='dish'?photoHTML(s.photo,s.cat):`<div class="ph" style="--h:40"><span>📍</span></div>`}</div><div class="grow"><div class="t ell">${esc(s.type==='dish'?s.name:spot(s.spotId).name)}</div><div class="s ell">${esc(spot(s.spotId).name)}</div></div>${s.status==='tried'?'<span class="pill grn">Tried</span>':'<span class="pill amb">Want to try</span>'}</button>`).join('')}</div>`;
  if(us.length)h+=`<div class="sec"><h2>People</h2></div><div class="list">${us.map(u=>`<div class="li">${avatar(u)}<button class="grow" data-a="openUser" data-id="${u.id}"><div class="t">${esc(u.name)}</div><div class="s">@${esc(u.handle)} · ${esc(u.city)}</div></button>${relBtn(u)}</div>`).join('')}</div>`;
@@ -1574,11 +1590,13 @@ function logPhotosHTML(){
 function renderLogPhotos(){const el=$('#logPhotos');if(el)el.innerHTML=logPhotosHTML()}
 function logSpotHTML(){
  const L=UI.log;
- if(L.spotId){const s=spot(L.spotId),st=spotStatus(s.id);return `<div class="picked"><span style="color:var(--accent)">${ic('pin')}</span><div class="grow"><div style="font-weight:600">${esc(s.name)}</div><div class="tiny muted">${esc(s.area)}, ${esc(s.city)}${st==='visited'?' · '+visitsAt(s.id).length+' earlier visit'+(visitsAt(s.id).length>1?'s':''):''}</div></div>${L.mode==='saved'?'':`<button class="btn sm" data-a="changeSpot">Change</button>`}</div>`}
+ if(L.spotId){const s=spot(L.spotId),st=spotStatus(s.id);return `<div class="picked"><span style="color:var(--accent)">${ic('pin')}</span><div class="grow"><div style="font-weight:600">${esc(s.name)}</div><div class="tiny muted">${esc(s.area)}, ${esc(s.city||s.country||'')}${st==='visited'?' · '+visitsAt(s.id).length+' earlier visit'+(visitsAt(s.id).length>1?'s':''):''}</div></div>${L.mode==='saved'?'':`<button class="btn sm" data-a="changeSpot">Change</button>`}</div>`}
  if(L.adding){const f=UI.form;return `<div class="box" style="margin:0"><div style="font-weight:600;margin-bottom:8px">Add a food spot</div>
-  <input class="field" data-f="ns_name" placeholder="Name" value="${esc(f.ns_name||'')}" style="margin-bottom:8px">
-  <div class="row" style="margin-bottom:8px"><input class="field" data-f="ns_area" placeholder="Area (e.g. Bandra)" value="${esc(f.ns_area||'')}"><select class="field" data-f="ns_city">${CITYLIST.map(c=>`<option ${(f.ns_city||S.me.city)===c?'selected':''}>${c}</option>`).join('')}</select></div>
-  <input class="field" data-f="ns_cuisine" placeholder="Cuisine (optional)" value="${esc(f.ns_cuisine||'')}">
+  <div class="nsl">Restaurant name <span class="rq">*</span></div><input class="field" data-f="ns_name" placeholder="e.g. Olive &amp; Oregano" value="${esc(f.ns_name||'')}">
+  <div class="nsl">Country <span class="rq">*</span></div><select class="field" data-f="ns_country">${COUNTRIES.map(c=>`<option ${(f.ns_country||countryOf({city:S.me.city})||'India')===c?'selected':''}>${c}</option>`).join('')}</select>
+  <div class="nsl">City <span class="opt">optional</span></div><input class="field" data-f="ns_city" list="citylist" placeholder="e.g. Rome" value="${esc(f.ns_city||'')}"><datalist id="citylist">${CITYLIST.map(c=>`<option value="${c}">`).join('')}</datalist>
+  <div class="nsl">Area <span class="opt">optional</span></div><input class="field" data-f="ns_area" placeholder="e.g. Bandra" value="${esc(f.ns_area||'')}">
+  <div class="nsl">Cuisine <span class="opt">optional</span></div><input class="field" data-f="ns_cuisine" placeholder="e.g. Italian" value="${esc(f.ns_cuisine||'')}">
   ${f.dup?`<div class="warn">Looks like <b>${esc(spot(f.dup).name)}</b> (${esc(spot(f.dup).area)}, ${esc(spot(f.dup).city)}) is already on Dishlog. Using it keeps all your visits in one place.<div class="row" style="margin-top:8px"><button class="btn sm dark" data-a="pickSpot" data-id="${f.dup}">Use that one</button><button class="btn sm" data-a="addSpot" data-force="1">It's a different place</button></div></div>`:`<div class="row" style="margin-top:10px"><button class="btn sm dark" data-a="addSpot">Add food spot</button><button class="btn sm ghost" data-a="cancelAdd">Cancel</button></div>`}</div>`}
  return `<input class="field" id="spotQ" data-in="spotQ" placeholder="Search food spots" value="${esc(L.spotQ)}" autocomplete="off"><div id="spotSug">${spotSugHTML()}</div>`;
 }
@@ -1588,7 +1606,7 @@ function spotSugHTML(){
  if(!t){const recent=[...new Set(S.visits.slice().sort((a,b)=>a.date<b.date?1:-1).map(v=>v.spotId))].slice(0,4);list=recent.map(spot)}
  else list=allSpots().filter(s=>(s.name+' '+s.area+' '+s.city+' '+s.cuisine).toLowerCase().includes(t)).sort((a,b)=>(spotStatus(b.id)?1:0)-(spotStatus(a.id)?1:0)).slice(0,6);
  const exact=list.some(s=>s.name.toLowerCase()===t);
- return `<div class="sug">${!t&&list.length?'<div class="tiny muted" style="padding:8px 12px 0;font-weight:600">RECENT</div>':''}${list.map(s=>{const st=spotStatus(s.id);return `<button data-a="pickSpot" data-id="${s.id}"><span style="color:var(--ink3)">${ic('pin',16)}</span><div class="grow"><div style="font-weight:600;font-size:14px">${esc(s.name)}</div><div class="tiny muted">${esc(s.area)}, ${esc(s.city)} · ${esc(s.cuisine)}</div></div>${st?`<span class="pill ${st==='visited'?'grn':'amb'}">${st==='visited'?'Visited':'Saved'}</span>`:''}</button>`}).join('')}
+ return `<div class="sug">${!t&&list.length?'<div class="tiny muted" style="padding:8px 12px 0;font-weight:600">RECENT</div>':''}${list.map(s=>{const st=spotStatus(s.id);return `<button data-a="pickSpot" data-id="${s.id}"><span style="color:var(--ink3)">${ic('pin',16)}</span><div class="grow"><div style="font-weight:600;font-size:14px">${esc(s.name)}</div><div class="tiny muted">${esc(s.area)}, ${esc(s.city||s.country||'')} · ${esc(s.cuisine)}</div></div>${st?`<span class="pill ${st==='visited'?'grn':'amb'}">${st==='visited'?'Visited':'Saved'}</span>`:''}</button>`}).join('')}
  ${t&&!exact?`<button data-a="startAdd"><span style="color:var(--accent)">${ic('plus',16)}</span><div class="grow"><div style="font-weight:600;font-size:14px">Add “${esc(L.spotQ.trim())}”</div><div class="tiny muted">Can't find it? Add it yourself.</div></div></button>`:''}
  ${t&&!list.length?'':''}</div>`;
 }
@@ -1915,7 +1933,7 @@ function modalHTML(){
  if(M.type==='colPick'){const c=S.collections.find(x=>x.id===M.id);const has=(t,id)=>c.items.some(it=>it.t===t&&it.id===id);const spots=allSpots().filter(s=>spotStatus(s.id));
   return `<h2>Add to “${esc(c.title)}”</h2><div class="label">Dishes</div>${S.dishes.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(d=>`<button class="opt-row ${has('dish',d.id)?'on':''}" data-a="colToggle" data-t="dish" data-id="${d.id}" style="padding:8px"><div class="thumb" style="width:40px;height:40px;--fs:18px">${photoHTML(cover(d),d.cat)}</div><div class="grow"><div style="font-weight:600;font-size:14px">${esc(d.name)}</div><div class="tiny muted">${esc(spot(d.spotId).name)}</div></div>${has('dish',d.id)?ic('check'):''}</button>`).join('')}
   <div class="label">Saved to try</div>${S.saved.filter(x=>x.status==='want').map(x=>`<button class="opt-row ${has('saved',x.id)?'on':''}" data-a="colToggle" data-t="saved" data-id="${x.id}" style="padding:8px"><div class="thumb" style="width:40px;height:40px;--fs:18px">${itemPhoto({t:'saved',id:x.id})}</div><div class="grow"><div style="font-weight:600;font-size:14px">${esc(x.type==='dish'?x.name:spot(x.spotId).name)}</div><div class="tiny muted">Want to try · ${esc(spot(x.spotId).name)}</div></div>${has('saved',x.id)?ic('check'):''}</button>`).join('')||'<p class="tiny muted">Nothing saved right now.</p>'}
-  <div class="label">Food spots</div>${spots.map(s=>`<button class="opt-row ${has('spot',s.id)?'on':''}" data-a="colToggle" data-t="spot" data-id="${s.id}" style="padding:8px"><div class="grow"><div style="font-weight:600;font-size:14px">${esc(s.name)}</div><div class="tiny muted">${esc(s.area)}, ${esc(s.city)} · ${spotStatus(s.id)==='visited'?'Visited':'Saved'}</div></div>${has('spot',s.id)?ic('check'):''}</button>`).join('')}<button class="btn pri full" style="position:sticky;bottom:0" data-a="closeModal">Done</button>`}
+  <div class="label">Food spots</div>${spots.map(s=>`<button class="opt-row ${has('spot',s.id)?'on':''}" data-a="colToggle" data-t="spot" data-id="${s.id}" style="padding:8px"><div class="grow"><div style="font-weight:600;font-size:14px">${esc(s.name)}</div><div class="tiny muted">${esc(s.area)}, ${esc(s.city||s.country||'')} · ${spotStatus(s.id)==='visited'?'Visited':'Saved'}</div></div>${has('spot',s.id)?ic('check'):''}</button>`).join('')}<button class="btn pri full" style="position:sticky;bottom:0" data-a="closeModal">Done</button>`}
  if(M.type==='colForm'){return `<h2>${M.id?'Edit collection':'New collection'}</h2><div class="label">Title <span class="req">*</span></div><input class="field" data-f="c_title" value="${esc(f.c_title||'')}" placeholder="e.g. Best biryani in Hyderabad">
   <div class="label">City <span class="opt">optional</span></div><select class="field" data-f="c_city"><option value="">Any city</option>${CITYLIST.map(c=>`<option ${f.c_city===c?'selected':''}>${c}</option>`).join('')}</select>
   <div class="label">Theme <span class="opt">optional</span></div><input class="field" data-f="c_theme" value="${esc(f.c_theme||'')}" placeholder="e.g. Date night, Desserts, Trip to Goa">
@@ -2165,9 +2183,9 @@ const A={
  changeSpot:()=>{UI.log.spotId='';UI.focus='#spotQ';render()},
  startAdd:()=>{UI.log.adding=true;UI.form={ns_name:UI.log.spotQ.trim(),ns_city:S.me.city};render()},
  cancelAdd:()=>{UI.log.adding=false;UI.form={};render()},
- addSpot:ds=>{const f=UI.form;if(!(f.ns_name||'').trim())return toast('Add a name for the food spot');const city=f.ns_city||S.me.city;
+ addSpot:ds=>{const f=UI.form;if(!(f.ns_name||'').trim())return toast('Add the restaurant name');const country=f.ns_country||countryOf({city:S.me.city})||'India';const city=(f.ns_city||'').trim();
   if(!ds.force){const dup=similarSpot(f.ns_name,city);if(dup){f.dup=dup.id;return render()}}
-  const s={id:uid('s'),name:f.ns_name.trim(),area:(f.ns_area||'').trim()||city,city,cuisine:(f.ns_cuisine||'').trim()||'Food spot',price:'',x:30+Math.random()*40,y:30+Math.random()*40,custom:true};
+  const s={id:uid('s'),name:f.ns_name.trim(),area:(f.ns_area||'').trim()||city||country,city,country,cuisine:(f.ns_cuisine||'').trim()||'Food spot',price:'',x:30+Math.random()*40,y:30+Math.random()*40,custom:true};
   S.customSpots.push(s);UI.log.spotId=s.id;UI.log.adding=false;UI.form={};save();render();toast('Food spot added')},
  pickPhoto:()=>{UI.retry=null;$('#file').click()},
  retryPhoto:ds=>{UI.log.photos.splice(+ds.i,1);renderLogPhotos();$('#file').click()},
