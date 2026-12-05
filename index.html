@@ -798,6 +798,49 @@ h1.big{line-height:1}
 .fpo span{font-size:12.5px;color:var(--ink2);flex:none}
 .fpo:hover{background:var(--tile2)}.fpo.on,.fpo.on:hover{background:var(--invbg);color:var(--invfg)}
 .fptrack{top:12px;bottom:12px;right:6px;width:4px;background:transparent}.fpthumb{background:var(--ink3)}
+
+/* ===== Flat finish (no gloss) ===== */
+.phone{--glb:#22A653;--glbs:none;--glt:var(--tile);--gls:none;--glh:none}
+.phone.dk{--glt:#1A1A1A;--gls:none;--glh:none}
+.memcard::after,.bnt.lv::after{display:none}
+.phone.dk .seg button.on,.phone.dk .ng button.on{background:#2E2E2E}
+.chip.on{background:#111;box-shadow:none}
+.phone.dk .chip.on{background:#F5F5F5;box-shadow:none}
+.pri,.btn.dark,.phone.dk .pri,.phone.dk .btn.dark{box-shadow:none}
+.phone.dk .pri,.phone.dk .btn.dark{background:#F5F5F5}
+.puff{filter:none}
+.puffn b{text-shadow:none}
+.dot{background:#FF3B30;box-shadow:none}
+.stampx .sart{box-shadow:none}
+.brandpill i{background:#34C759;box-shadow:none}
+.fab,.phone.dk .fab,.bnt.lv,.lvb,.memcard,.dk-btn.keep,.ob0 .obgo{box-shadow:none!important}
+.ob0 .obgo{background:#22A653!important}
+.chip.fchip.act{background:#22A653}
+
+/* lime glow tiles (her reference) */
+.bnt.lv,.memcard,.lvb,.phone.dk .bnt.lv{background:radial-gradient(90% 80% at 50% 50%,#070A05 40%,#101C08 70%,#24400B 100%)!important;box-shadow:inset 0 0 10px 1px rgba(198,245,61,.6),inset 0 0 26px 6px rgba(110,170,25,.3)!important;color:#fff;--ink2:rgba(255,255,255,.75);--ink3:rgba(255,255,255,.6)}
+.bnt.lv small{color:rgba(255,255,255,.7)}
+.bnt.lv .mini{background:rgba(255,255,255,.18)}.bnt.lv .mini i{background:#C6F53D}
+.puffn b{color:#3F7A12}
+
+/* aligned stat tiles + matching filter chip */
+.bento3{align-items:stretch}
+.bnt{min-height:84px;justify-content:space-between;padding:12px 14px 13px}
+.bnt b{margin-top:auto}
+.bnt.lv{overflow:hidden}
+.bnt.lv .lvname{font-size:16px;margin-top:auto}
+.bnt.lv .mini{margin-top:8px;height:4px}
+.chip.fchip,.chip.fchip.open{background:var(--tile);color:var(--fg);box-shadow:none}
+.chip.fchip.open{box-shadow:inset 0 0 0 1.5px var(--ink3)}
+
+/* equal tiles, values on one line */
+.bento3{grid-template-columns:repeat(3,1fr);gap:8px}
+.bnt{min-height:82px;padding:12px 14px 14px;justify-content:space-between;position:relative}
+.bnt small{line-height:1.2}
+.bnt b{font-size:26px;line-height:1;margin-top:auto;display:flex;align-items:baseline;min-width:0;white-space:nowrap}
+.bnt b em{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.bnt.lv b em{color:rgba(255,255,255,.75)}.bnt b em.pre{margin:0 5px 0 0}
+.bnt.lv .mini{position:absolute;left:14px;right:14px;bottom:7px;margin:0;height:3px}
 </style>
 <script>(function(){function sc(cx,cy,r,n,b){let d='';for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,am=(a0+a1)/2;if(!i)d+=`M${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)}`;d+=`Q${(cx+(r+b)*Math.cos(am)).toFixed(1)} ${(cy+(r+b)*Math.sin(am)).toFixed(1)} ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)}`}return d+'Z'}
 const d=sc(50,50,33,9,13);const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='38%' cy='30%' r='75%'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#F4F7FF'/><stop offset='1' stop-color='#C9D5F2'/></radialGradient><radialGradient id='h' cx='35%' cy='28%' r='30%'><stop offset='0' stop-color='#fff' stop-opacity='.95'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><path d='${d}' fill='url(#g)'/><path d='${d}' fill='url(#h)'/></svg>`;
@@ -1072,7 +1115,7 @@ function diaryHTML(){
  const nd=S.dishes.length,nv=S.visits.length,ns=new Set(S.visits.map(v=>v.spotId)).size,nc=new Set(S.visits.map(v=>spot(v.spotId).city)).size;
  let h=topHTML(greet(),'My Dishlog');
  if(!nd)return h+`<div class="empty">${emptyArt(11)}<h2>Your food diary starts here</h2><p>Log the last thing you ate that you want to remember. It takes under a minute, and only you can see it unless you choose otherwise.</p><br><button class="btn pri" data-a="openLog">${ic('camera')} Log your first dish</button></div>`;
- const G=game();h+=`<div class="bento3"><div class="bnt"><small>dishes</small><b>${nd}</b></div><div class="bnt"><small>streak</small><b>${G.streak}<em>wk${G.streak===1?'':'s'}</em></b></div><button class="bnt lv" data-a="openGame" data-v="badges" aria-label="Level ${G.lv} ${esc(G.lvName)}. Open progress"><span class="puffn"><span class="puff"></span><b>${G.lv}</b></span><small>level</small><b class="lvname">${esc(G.lvName)}</b><span class="mini"><i style="width:${G.pct}%"></i></span></button></div>`+`
+ const G=game();h+=`<div class="bento3"><div class="bnt"><small>dishes</small><b>${nd}</b></div><div class="bnt"><small>streak</small><b>${G.streak}<em>wk${G.streak===1?'':'s'}</em></b></div><button class="bnt lv" data-a="openGame" data-v="badges" aria-label="Level ${G.lv} ${esc(G.lvName)}. Open progress"><small>${esc(G.lvName)}</small><b><em class="pre">level</em>${G.lv}</b><span class="mini"><i style="width:${G.pct}%"></i></span></button></div>`+`
  <div class="seg">${[['grid','Photos'],['timeline','Timeline'],['map','Map']].map(([k,l])=>`<button class="${UI.view===k?'on':''}" data-a="view" data-v="${k}">${l}</button>`).join('')}</div>`;
  if(UI.view==='map')return h+mapHTML();
  const counts={};S.dishes.forEach(d=>counts[d.cat]=(counts[d.cat]||0)+1);
