@@ -776,6 +776,33 @@ h1.big{line-height:1}
 .chip.fchip.act{background:#2A53E4;color:#fff}
 .chip{box-shadow:none}
 .chip.on,.phone.dk .chip.on{background:var(--invbg);box-shadow:none}
+
+/* dramatic splash -> welcome transition */
+.obh .ol{display:block}
+.splash.out{opacity:0;pointer-events:none;transition:opacity .45s .75s}
+.splash .orbit,.splash .swm,.splash .loadbar{transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .7s ease .15s,filter .9s}
+.splash.out .orbit{transform:scale(2.8) rotate(160deg);opacity:0;filter:blur(8px)}
+.splash.out .swm{transform:scale(7);opacity:0;filter:blur(4px);transition:transform .75s cubic-bezier(.8,0,.2,1),opacity .45s ease .3s,filter .75s}
+.splash.out .loadbar{transform:translateY(80px);opacity:0;transition:transform .4s cubic-bezier(.6,0,.8,.4),opacity .3s}
+.sburst,.sring{position:absolute;left:50%;top:46%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;pointer-events:none;z-index:3;opacity:0}
+.sburst{background:var(--glb)}
+.sring{border:3px solid #FFF3DC}
+.splash.out .sburst{animation:sburst 1.15s cubic-bezier(.55,0,.2,1) forwards}
+.splash.out .sring{animation:sring .9s cubic-bezier(.2,.7,.3,1) .12s forwards}
+.splash.out .sring.r2{animation-delay:.28s;border-color:#8FB3FF}
+@keyframes sburst{0%{opacity:0;transform:scale(0)}25%{opacity:1}55%{opacity:1;transform:scale(32)}100%{opacity:0;transform:scale(40)}}
+@keyframes sring{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(14);border-width:1px}}
+.introgo .ob0 .orbit{animation:obIn 1.2s cubic-bezier(.2,1.25,.35,1) .55s both}
+.introgo .ob0 .ol{animation:olIn .8s cubic-bezier(.2,1.5,.4,1) both}
+.introgo .ob0 .ol1{animation-delay:.85s}.introgo .ob0 .ol2{animation-delay:1s}
+.introgo .ob0 .obp{animation:fadeUp .6s ease 1.2s both}
+.introgo .ob0 .obgo{animation:popIn .6s cubic-bezier(.2,1.6,.4,1) 1.3s both}
+.introgo .ob0 .obalt{animation:popIn .6s cubic-bezier(.2,1.6,.4,1) 1.4s both}
+.introgo .ob0 .tiny{animation:fadeUp .5s ease 1.5s both}
+@keyframes obIn{0%{opacity:0;transform:scale(.15) rotate(-140deg)}60%{opacity:1}100%{opacity:1}}
+@keyframes olIn{0%{opacity:0;transform:translateY(70px) scale(.5) rotate(-8deg)}100%{opacity:1;transform:none}}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:none}}
+@keyframes popIn{0%{opacity:0;transform:translateY(40px) scale(.6)}100%{opacity:1;transform:none}}
 </style>
 <script>(function(){function sc(cx,cy,r,n,b){let d='';for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,am=(a0+a1)/2;if(!i)d+=`M${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)}`;d+=`Q${(cx+(r+b)*Math.cos(am)).toFixed(1)} ${(cy+(r+b)*Math.sin(am)).toFixed(1)} ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)}`}return d+'Z'}
 const d=sc(50,50,33,9,13);const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='38%' cy='30%' r='75%'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#F4F7FF'/><stop offset='1' stop-color='#C9D5F2'/></radialGradient><radialGradient id='h' cx='35%' cy='28%' r='30%'><stop offset='0' stop-color='#fff' stop-opacity='.95'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><path d='${d}' fill='url(#g)'/><path d='${d}' fill='url(#h)'/></svg>`;
@@ -1879,12 +1906,13 @@ const FLO_SPLASH=[['img/mango.svg',4,5,110,-14,0],['@samosa',66,3,104,16,.6],['i
 const FLO_OB=FLO_SPLASH.filter(f=>f[2]<20);
 const SPK=[[24,10,18,0],[82,30,14,.8],[14,58,16,1.4],[66,46,12,.4],[44,74,18,1.1],[88,66,12,1.8],[50,26,10,.6]];
 function floatHTML(list){return list.map(([e,x,y,sz,r,d])=>`<span class="flo" style="left:${x}%;top:${y}%;--s:${sz}px;--r:${r}deg;--d:-${d}s;--t:${4+((x+y)%3)}s"><img src="${e[0]==='@'?ART.url(e.slice(1),1):e}" alt="" style="width:${sz}px;height:${sz}px;display:block"></span>`).join('')+SPK.map(([x,y,sz,d])=>`<span class="spk" style="left:${x}%;top:${y}%;--s:${sz}px;--d:-${d}s">✦</span>`).join('')}
-function showSplash(){const el=document.createElement('div');el.className='splash';el.innerHTML=orbitHTML()+'<div class="wm swm">dishlog</div><div class="loadbar"><i></i></div>';el.addEventListener('click',()=>hide());document.querySelector('.phone').appendChild(el);let done=0;const hide=()=>{if(done)return;done=1;el.classList.add('out');setTimeout(()=>el.remove(),500)};setTimeout(hide,2400)}
+function showSplash(){const el=document.createElement('div');el.className='splash';el.innerHTML=orbitHTML()+'<div class="wm swm">dishlog</div><div class="loadbar"><i></i></div><div class="sburst"></div><div class="sring"></div><div class="sring r2"></div>';el.addEventListener('click',()=>hide());const ph=document.querySelector('.phone');ph.appendChild(el);let done=0;const hide=()=>{if(done)return;done=1;el.classList.add('out');introGo(ph);setTimeout(()=>el.remove(),1300)};setTimeout(hide,2400)}
+function introGo(ph){ph=ph||document.querySelector('.phone');if(!ph)return;ph.classList.remove('introgo');void ph.offsetWidth;ph.classList.add('introgo');clearTimeout(introGo.t);introGo.t=setTimeout(()=>ph.classList.remove('introgo'),2600)}
 
 /* ============ Onboarding ============ */
 function obHTML(){
  const f=UI.form;
- if(UI.ob===0)return `<div class="ob ob0">${orbitHTML()}<div class="obtxt"><h1 class="obh">Your food.<br>Your memories.</h1><p class="obp">Keep every dish you love and find what to try next.</p></div>
+ if(UI.ob===0)return `<div class="ob ob0">${orbitHTML()}<div class="obtxt"><h1 class="obh"><span class="ol ol1">Your food.</span><span class="ol ol2">Your memories.</span></h1><p class="obp">Keep every dish you love and find what to try next.</p></div>
  <button class="btn pri full obgo" data-a="ob" data-v="1">Start my Dishlog</button><button class="btn full obalt" style="margin-top:8px" data-a="ob" data-v="1">Continue with Google</button><p class="tiny muted" style="text-align:center;margin-top:12px">Prototype: no real account is created. Everything stays in this browser.</p></div>`;
  if(UI.ob===1)return `<div class="ob"><button class="icon" data-a="ob" data-v="0">${ic('back')}</button><h1 style="margin-top:18px">Who's eating?</h1><p class="muted" style="margin-top:6px">Pick a character and a name. Friends find you by your username.</p>
  <div class="avpick" style="margin-top:14px">${AVS.map((_,i)=>`<button class="${(f.o_av??11)===i?'on':''}" data-a="oAv" data-v="${i}" aria-label="Character ${i+1}" style="${(f.o_av??11)===i?'border-color:var(--lime)':''}">${avatar({name:'',av:i})}</button>`).join('')}</div>
@@ -2097,7 +2125,7 @@ document.addEventListener('change',ev=>{
 if(S.onboarded&&!S.notifs){S.notifs=seedNotifs();}
 if(S.onboarded&&S.users)S.users.filter(u=>u.rel==='requested').forEach(u=>scheduleApproval(u.id));
 render();
-(()=>{let seen=false;try{seen=sessionStorage.getItem('dl-splash')}catch(e){}if(!seen){showSplash();try{sessionStorage.setItem('dl-splash','1')}catch(e){}}})();
+(()=>{let seen=false;try{seen=sessionStorage.getItem('dl-splash')}catch(e){}if(!seen){showSplash();try{sessionStorage.setItem('dl-splash','1')}catch(e){}}else introGo()})();
 </script>
 </body>
 </html>
