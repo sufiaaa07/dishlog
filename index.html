@@ -794,7 +794,7 @@ const DIR=[
  {id:'s15',name:'Bohri Mohalla Grills',area:'Bhendi Bazaar',city:'Mumbai',cuisine:'Mughlai',price:'₹',x:51,y:70},
  {id:'s16',name:'Sunday Kunafa Bar',area:'Indiranagar',city:'Bengaluru',cuisine:'Desserts',price:'₹₹',x:68,y:46},
  {id:'s17',name:'Cyber Hub Biryani House',area:'Gurugram',city:'Delhi',cuisine:'Hyderabadi',price:'₹₹',x:24,y:86},
- {id:'s18',name:'Matunga Udupi Hotel',area:'Matunga',city:'Mumbai',cuisine:'South Indian',price:'₹',x:52,y:50}
+ {id:'s18',name:'Matunga Udupi Hotel',area:'Matunga',city:'Mumbai',cuisine:'South Indian',price:'₹',x:52,y:50},{id:'s19',name:'Olive & Oregano',area:'Bandra West',city:'Mumbai',cuisine:'Italian',price:'₹₹₹',x:30,y:52}
 ];
 
 /* ============ Sample data ============ */
@@ -822,7 +822,10 @@ function sample(me){
   P('p11','u4','Bheja fry','s15','Mains','loved','2026-10-24','Not for everyone. Absolutely for me.','🍳',18,'connections',6),
   P('p12','u4','Pani puri','s14','Street food','loved','2026-10-26','Ask for extra meetha.','🥙',95,'public',13),
   P('p13','u5','Sev puri','s14','Street food','fine','2026-10-23','Good, a little too sweet today.','🥗',70,'public',4),
-  P('p14','u5','Filter coffee','s18','Coffee & tea','loved','2026-10-16','Best ₹40 in Matunga.','☕',30,'public',15)
+  P('p14','u5','Filter coffee','s18','Coffee & tea','loved','2026-10-16','Best ₹40 in Matunga.','☕',30,'public',15),
+  P('p15','u6','Berry French toast','s7','Breakfast','loved',yISO(2),'Thick brioche, berries and a cloud of cream. Weekend sorted.','🍞',30,'public',27),
+  P('p16','u3','Margherita pizza','s19','Mains','loved',yISO(4),'Wood-fired, blistered crust, fresh basil. Simple and perfect.','🍕',20,'public',34),
+  P('p17','u1','Pink sauce penne','s19','Mains','loved',yISO(6),'Creamy, a little tangy, and the garlic bread is a must.','🍝',30,'public',19)
  ];
  const dishes=[
   ['d1','Bun maska & Irani chai','s1','Breakfast',true],['d2','Berry pulao','s1','Mains',false],
@@ -830,13 +833,13 @@ function sample(me){
   ['d5','Vada pav','s3','Street food',true],['d6','Bombil fry','s5','Mains',false],
   ['d7','Filter coffee','s6','Coffee & tea',true],['d8','Benne masala dosa','s6','Breakfast',false],
   ['d9','Andhra meals','s8','Mains',false],['d10','Aloo paratha with white butter','s9','Breakfast',true],
-  ['d11','Tres leches','s10','Desserts',false],['d12','Almond croissant','s4','Breakfast',false],
-  ['d13','Cold brew tonic','s7','Drinks',false],['d14','Sol kadhi','s5','Drinks',false],['d16','Ghee podi idli','s12','Breakfast',false]
+  ['d11','Strawberry cheesecake','s10','Desserts',false],['d12','Almond croissant','s4','Breakfast',false],
+  ['d13','Cold brew tonic','s7','Drinks',false],['d14','Sol kadhi','s5','Drinks',false],['d16','Ghee podi idli','s12','Breakfast',false],['d17','Pink sauce penne','s19','Mains',true],['d18','White sauce penne','s19','Mains',false],['d19','Caprese sandwich','s7','Breakfast',false]
  ].map(([id,name,spotId,cat,fav],i)=>({id,name,spotId,cat,fav,created:i}));
  const visits=[],exps=[];let c=0;
  const V=(id,spotId,date,friends,list)=>{visits.push({id,spotId,date,friends});list.forEach(([dishId,reaction,emoji,h,note,vis])=>exps.push({id:'e'+(++c),dishId,visitId:id,date,reaction,photos:emoji?[{emoji,h}]:[],note,vis,created:c}))};
  V('v8','s9','2026-01-26',[],[['d10','loved','🫓',38,'Worth the 40 minute queue. Extra butter.','public']]);
- V('v9','s10','2026-01-27',[],[['d11','fine','🍰',48,'Too sweet for me. Mum loved it though.','private']]);
+ V('v9','s10','2026-01-27',[],[['d11','loved','🍰',48,'Silky, not too sweet, and that strawberry sauce. Mum loved it.','private']]);
  V('v1','s1','2026-03-14',['u1'],[['d1','loved','🍞',36,'Rainy Saturday with Aisha. Dunked till it fell apart.','connections'],['d2','fine','🍛',30,'Nice, but I prefer it a little spicier.','connections']]);
  V('v4','s6','2026-04-02',['u2'],[['d7','loved','☕',26,'Strong, frothy and served in a steel dabara.','public'],['d8','loved','🫓',42,'Crisp edges, butter pooling in the middle.','connections']]);
  V('v7','s8','2026-04-03',['u2'],[['d9','fine','🍱',22,'Unlimited refills. Too much rice for one person!','connections']]);
@@ -850,6 +853,8 @@ function sample(me){
  V('v12','s6','2026-10-05',['u2'],[['d7','loved','☕',24,'Third visit. Back to perfect.','connections']]);
  V('v13','s7',yISO(15),[],[['d13','loved','🍹',28,'Rohan was right about the orange peel.','connections']]);
  V('v17','s3',yISO(8),['u1'],[['d5','loved','🍔',40,'Took Aisha. She finally gets the hype.','connections']]);
+ V('v18','s19',yISO(3),['u1'],[['d17','loved','🍝',30,'Creamy and tangy. Mopped it all up with the garlic bread.','connections'],['d18','fine','🍝',50,'Good, but needed more salt and pepper.','connections']]);
+ V('v19','s7',yISO(5),[],[['d19','loved','🥪',100,'Pesto, mozzarella and heirloom tomatoes on sourdough. Sunny lunch.','public']]);
  V('v16','s12',yISO(1),['u2'],[['d16','loved','🍙',50,'Dev was right, get there before 9. Crisp edges, so much ghee.','connections']]);
  const saved=[
   {id:'sv1',type:'dish',name:'Butter garlic crab',spotId:'s11',cat:'Mains',photo:{emoji:'🦀',h:12},source:{userId:'u1',postId:'p1'},status:'want',added:'2026-10-28'},
@@ -871,7 +876,13 @@ function emptyState(me){const s=sample(me);s.customSpots=[];s.notifs=[];s.dishes
 /* ============ State ============ */
 const KEY='dishlog-proto-v1';
 let S=load()||{onboarded:false};
-setTimeout(()=>{if(S.onboarded){artify(S);save();render()}},0);
+function addPhotoSeed(st){if(st.photoSeed)return st;try{const f=sample(st.me),has=(arr,id)=>(arr||[]).some(x=>x.id===id);
+ const d11=(st.dishes||[]).find(d=>d.id==='d11'&&d.name==='Tres leches');if(d11)d11.name='Strawberry cheesecake';
+ ['p15','p16','p17'].forEach(id=>{if(!has(st.posts,id))st.posts.unshift(f.posts.find(x=>x.id===id))});
+ if(st.dishes&&st.dishes.length){['d17','d18','d19'].forEach(id=>{if(!has(st.dishes,id))st.dishes.push(f.dishes.find(x=>x.id===id))});
+ ['v18','v19'].forEach(id=>{if(!has(st.visits,id)){st.visits.push(f.visits.find(x=>x.id===id));f.exps.filter(e=>e.visitId===id).forEach(e=>st.exps.push({...e,id:'x'+id+e.dishId}))}})}}catch(e){}
+ st.photoSeed=1;return st}
+setTimeout(()=>{if(S.onboarded){addPhotoSeed(S);artify(S);save();render()}},0);
 function load(){try{const j=localStorage.getItem(KEY);return j?JSON.parse(j):null}catch(e){return null}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!UI.warned){UI.warned=1;toast("Couldn't store changes on this device. They'll last until you close the tab.")}}}
 const UI={tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',showFilters:false,stack:[],modal:null,mapCity:'',mapSel:'',disc:'following',savedSeg:'want',search:{q:'',scope:'all',react:'',fav:false,cuisine:'',city:''},log:null,form:{},ob:0};
@@ -1577,10 +1588,11 @@ const ART=(()=>{
 })();
 
 const ARTOF={'Bun maska & Irani chai':'bunmaska','Berry pulao':'berrypulao','Neer dosa & chicken sukka':'neerdosa','Prawn koliwada':'koliwada','Vada pav':'vadapav','Bombil fry':'bombil','Filter coffee':'filtercoffee','Benne masala dosa':'bennedosa','Andhra meals':'andhrameals','Aloo paratha with white butter':'paratha','Tres leches':'tresleches','Almond croissant':'croissant','Cold brew tonic':'coldbrew','Sol kadhi':'solkadhi','Mawa cake':'mawacake','Ghee podi idli':'podiidli','Butter garlic crab':'crab','Kheema pav':'kheema','Masala chai & khari':'chaikhari','Mysore pak':'mysorepak','Pistachio kunafa':'kunafa','Chocolate babka':'babka','Chicken momos':'momos','Bheja fry':'bhejafry','Pani puri':'panipuri','Sev puri':'sevpuri','Ragi mudde':'ragi'};
+const PHOTOOF={'Almond croissant':'croissant','Strawberry cheesecake':'cheesecake','Bun maska & Irani chai':'chai','Masala chai & khari':'chai','Pink sauce penne':'pinkpasta','White sauce penne':'whitepasta','Caprese sandwich':'caprese','Berry French toast':'frenchtoast','Margherita pizza':'pizza'};
 const ARTKW=[['samosa',/samosa/],['vadapav',/vada ?pav|pav bhaji/],['panipuri',/pani ?puri|golgappa|puchka/],['sevpuri',/sev ?puri|bhel|dahi puri|chaat/],['momos',/momo|dumpling|dim sum/],['podiidli',/idli/],['neerdosa',/neer|appam/],['bennedosa',/dosa/],['filtercoffee',/filter|kaapi|coffee|cappuccino|latte/],['coldbrew',/cold brew|iced|tonic|mojito|lemonade/],['chai',/chai|tea/],['solkadhi',/kadhi|lassi|sharbat|juice|milkshake/],['berrypulao',/pulao|biryani|rice/],['andhrameals',/meals|thali/],['paratha',/paratha|roti|naan|kulcha/],['kheema',/kheema|keema|curry|masala|gravy|butter chicken|dal/],['crab',/crab|lobster/],['koliwada',/prawn|shrimp|koliwada/],['bombil',/fish|bombil|pomfret|surmai/],['croissant',/croissant|puff|danish/],['babka',/babka|bread|toast|brownie/],['mawacake',/cake|muffin|cupcake/],['tresleches',/pastry|cheesecake|tres|slice/],['kunafa',/kunafa|baklava/],['mysorepak',/pak|barfi|ladoo|laddu|halwa|sweet/],['bunmaska',/bun|maska|pav/]];
 const CATART={'Breakfast':['bennedosa','podiidli','paratha','bunmaska'],'Starters':['koliwada','momos','samosa'],'Mains':['berrypulao','andhrameals','kheema','crab'],'Street food':['vadapav','panipuri','sevpuri','samosa'],'Desserts':['tresleches','kunafa','mawacake','babka'],'Drinks':['coldbrew','solkadhi'],'Coffee & tea':['filtercoffee','chai','chaikhari']};
 function artFor(name,cat){if(ARTOF[name])return ARTOF[name];const n=String(name||'').toLowerCase();for(const [k,re] of ARTKW)if(re.test(n))return k;const pool=CATART[cat]||['generic'];return pool[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%pool.length]}
-function artify(st){const fix=(p,name,cat)=>p&&p.emoji!=null&&!p.src?{art:artFor(name,cat),h:p.h}:p;
+function artify(st){const fix=(p,name,cat)=>p&&!p.src&&!p.data&&PHOTOOF[name]?{img:PHOTOOF[name],h:p.h}:p&&p.emoji!=null&&!p.src?{art:artFor(name,cat),h:p.h}:p;
  (st.posts||[]).forEach(p=>p.photo=fix(p.photo,p.dish,p.cat));
  (st.saved||[]).forEach(s=>s.photo=fix(s.photo,s.name,s.cat));
  (st.exps||[]).forEach(e=>{const d=(st.dishes||[]).find(x=>x.id===e.dishId);if(d&&e.photos)e.photos=e.photos.map(p=>fix(p,d.name,d.cat))});return st}
