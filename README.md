@@ -18,10 +18,16 @@ Data is sample data, stored only in your browser (localStorage). Use **Profile â
 - **Diary:** photo grid, a timeline with a month calendar, and a map of your food spots
 - **Log a dish:** in under a minute, with reaction, note, friends, and visibility per memory (Only me / Friends / Everyone)
 - **Revisits:** a repeat visit never overwrites earlier ones
-- **Discover:** a feed from friends, Explore, and follow requests
+- **Discover:** a feed from friends, a swipeable Explore deck (left to skip, right to save), and follow requests
 - **Saved:** want to try, then tried, plus collections
 - **Game layer:** XP and levels, weekly streaks, badges, food passport, weekly quests, friends league
 - **Privacy:** private or public profile, bulk visibility, preview as a friend or a stranger, export, delete
+
+## Design
+
+A bright, clean look with iOS-style details: system font, large titles, grouped cards, segmented controls, frosted tab bar and bottom sheets. One coral accent, the original food illustrations and profile characters, and a light or dark appearance.
+
+<p align="center"><img src="screenshots/redesign-before-after.png" width="780" alt="Before and after the redesign: Diary, Saved and Profile"></p>
 
 ## Screenshots
 
@@ -65,11 +71,12 @@ Memories are private by default. You choose who sees each one, set a default, ch
 
 ### Discover and Saved: from a friend's tip to a real meal
 
-See what friends shared, save it as "Want to try", then tap "I tried it" to log it.
+See what friends shared, or swipe through Explore: left to skip, right to save it as "Want to try". Then tap "Tried it" to log it.
 
 <p align="center">
 <img src="screenshots/10-discover-feed.png" width="260" alt="A friend's post in Discover with a Want to try button">
-<img src="screenshots/08-saved-to-tried.png" width="260" alt="Saved list with I tried it buttons and friend attribution">
+<img src="screenshots/13-explore-swipe.png" width="260" alt="Explore deck mid-swipe with a Save label">
+<img src="screenshots/08-saved-to-tried.png" width="260" alt="Saved list with Tried it buttons and friend attribution">
 </p>
 
 ### A quiet game layer
