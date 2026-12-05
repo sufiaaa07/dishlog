@@ -25,7 +25,7 @@ Data is sample data, stored only in your browser (localStorage). Use **Profile â
 
 ## Design
 
-A bright, clean look with iOS-style details: system font, large titles, grouped cards, segmented controls, frosted tab bar and bottom sheets. One coral accent, the original food illustrations and profile characters, and a light or dark appearance.
+A bright, clean look with iOS-style details: system font, large titles, grouped cards, segmented controls, frosted tab bar and bottom sheets. One coral accent, the original food illustrations and profile characters, and a light or dark appearance you can switch from the moon/sun button.
 
 <p align="center"><img src="screenshots/redesign-before-after.png" width="780" alt="Before and after the redesign: Diary, Saved and Profile"></p>
 
@@ -71,7 +71,7 @@ Memories are private by default. You choose who sees each one, set a default, ch
 
 ### Discover and Saved: from a friend's tip to a real meal
 
-See what friends shared, or swipe through Explore: left to skip, right to save it as "Want to try". Then tap "Tried it" to log it.
+See what friends shared, or swipe through Explore: left to skip, right to save it as "Want to try". Tap a card to see who posted it. Then tap "Tried it" to log it.
 
 <p align="center">
 <img src="screenshots/10-discover-feed.png" width="260" alt="A friend's post in Discover with a Want to try button">

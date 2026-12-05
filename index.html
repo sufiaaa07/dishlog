@@ -706,32 +706,7 @@ h1.big{font-size:34px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
 .phone .ob .btn:not(.pri):not(.dark){background:#fff;box-shadow:var(--sh)}
 .sva .btn.sm{padding:6px 11px;font-size:13px;gap:4px}
 .sva .btn.sm svg{width:14px;height:14px}
-/* ===== inspo pass: white cards, cut-out food, food chips ===== */
-.phone,.ob,.splash{--bg:#EFEFF1}
-.phone.dk{--bg:#000}
-.cut{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--paper)}
-.cut img{width:86%;height:86%;object-fit:contain;display:block;filter:drop-shadow(0 10px 12px rgba(0,0,0,.10));-webkit-user-drag:none;pointer-events:none}
-.phone.dk .cut img{filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
-.card{border-radius:24px;background:var(--paper)}
-.card .cover{aspect-ratio:1/.86;margin:6px 6px 0;border-radius:18px;overflow:hidden}
-.card .cbody{padding:6px 14px 14px}
-.cname{font-size:15px;font-weight:600}
-.badge.tr{background:transparent;box-shadow:none;font-size:17px;top:6px;right:6px}
-.favh{position:absolute;top:8px;left:8px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#FF3B30}
-.favh svg{fill:#FF3B30;stroke:#FF3B30}
-.hero{background:var(--paper);border-radius:28px;box-shadow:var(--sh);--fs:150px}
-.hero .cut img{width:80%;height:80%}
-.postph{position:relative;aspect-ratio:1/.8;margin:0 8px;border-radius:18px;overflow:hidden;background:var(--paper)}
-.postph>.ph,.postph>img{position:absolute;inset:0;width:100%;height:100%}
-.swph .cut img{width:78%;height:78%}
-.swc{border-radius:28px}
-.chip .chi{width:24px;height:24px;margin:-4px 2px -4px -6px;object-fit:contain}
-.main .chips:not(.wrap) .chip{background:var(--paper);box-shadow:var(--sh);padding:8px 15px;font-size:14.5px}
-.main .chips:not(.wrap) .chip.on{background:var(--invbg);color:var(--invfg)}
-.phone.dk .main .chips .chip{box-shadow:none}
-.topbar .icon{background:var(--paper);box-shadow:var(--sh)}
-.phone.dk .topbar .icon{background:var(--fill)}
-.li .thumb{background:var(--soft)}
+.topbar .row>.icon{width:36px;height:36px}
 </style>
 </head>
 <body>
@@ -881,11 +856,7 @@ const savedFor=(name,sid)=>S.saved.find(s=>s.type==='dish'&&s.status==='want'&&n
 function canSee(p){const u=user(p.userId);if(!u||p.vis==='private')return false;const conn=u.rel==='connected';if(u.type==='private'&&!conn)return false;if(p.vis==='connections'&&!conn)return false;return true}
 const initials=n=>String(n||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
 const avatar=(u,cls='')=>`<div class="av ${cls}" role="img" aria-label="${esc(u.name)}">${avSVG(avIndex(u))}</div>`;
-const CATCHIP={'Breakfast':'bennedosa','Starters':'koliwada','Mains':'berrypulao','Street food':'vadapav','Desserts':'tresleches','Drinks':'coldbrew','Coffee & tea':'filtercoffee'};
-/* Real food photos: put img/food/<art key>.jpg in the repo and add the key here. Those dishes then show the photo instead of the illustration. */
-const PHOTOS=new Set([]);
-function photoCut(p,cat){if(p&&p.art&&PHOTOS.has(p.art))return photoHTML(p,cat);return p&&p.art?`<div class="cut"><img src="${ART.url(p.art,1)}" alt="" draggable="false"></div>`:photoHTML(p,cat)}
-function photoHTML(p,cat,cls=''){if(p&&p.art&&PHOTOS.has(p.art))return `<img class="ph ${cls}" src="img/food/${p.art}.jpg" alt="" loading="lazy">`;if(p&&p.art)return `<img class="ph ${cls}" src="${ART.url(p.art)}" alt="">`;if(p&&p.img)return `<img class="ph ${cls}" src="img/${p.img}.jpg" alt="" loading="lazy">`;if(!p)return `<div class="ph none ${cls}"><span>${CATICON[cat]||'🍽️'}</span><small>No photo</small></div>`;if(p.src)return `<img class="ph ${cls}" src="${p.src}" alt="">`;return `<div class="ph ${cls}" style="--h:${p.h}"><span>${p.emoji}</span></div>`}
+function photoHTML(p,cat,cls=''){if(p&&p.art)return `<img class="ph ${cls}" src="${ART.url(p.art)}" alt="">`;if(p&&p.img)return `<img class="ph ${cls}" src="img/${p.img}.jpg" alt="" loading="lazy">`;if(!p)return `<div class="ph none ${cls}"><span>${CATICON[cat]||'🍽️'}</span><small>No photo</small></div>`;if(p.src)return `<img class="ph ${cls}" src="${p.src}" alt="">`;return `<div class="ph ${cls}" style="--h:${p.h}"><span>${p.emoji}</span></div>`}
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let prev=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur}return prev[n]}
 const STOP=/(the|cafe|restaurant|hotel|and|co)/g;
 function similarSpot(name,city){const n=norm(name).replace(STOP,'');if(n.length<3)return null;return allSpots().find(s=>{if(city&&s.city!==city)return false;const m=norm(s.name).replace(STOP,'');return m===n||(n.length>4&&(m.includes(n)||n.includes(m)))||lev(m,n)<=2})}
@@ -970,7 +941,7 @@ function appHTML(){
 }
 
 /* ----- Diary ----- */
-function topHTML(eyebrow,title,right){const dk=document.querySelector('.phone')?.classList.contains('dk');return `<div class="topbar">${markSVG()}<div class="row"><button class="icon" data-a="toggleTheme" aria-label="${dk?'Switch to light mode':'Switch to dark mode'}" title="${dk?'Light mode':'Dark mode'}">${ic(dk?'sun':'moon',19)}</button>${bellBtn()}${right||`<button class="icon" data-a="openSearch" aria-label="Search">${ic('search',19)}</button>`}</div></div><div class="eyebrow">${esc(eyebrow)}</div><h1 class="big">${title}</h1>`}
+function topHTML(eyebrow,title,right){const dk=document.querySelector('.phone')?.classList.contains('dk');return `<div class="topbar">${markSVG()}<div class="row"><button class="icon" data-a="toggleTheme" aria-label="${dk?'Switch to light mode':'Switch to dark mode'}" title="${dk?'Light mode':'Dark mode'}">${ic(dk?'sun':'moon',19)}</button>${bellBtn()}${right||`<button class="tpill" data-a="openSearch"><span class="ic">${ic('search')}</span>Search</button>`}</div></div><div class="eyebrow">${esc(eyebrow)}</div><h1 class="big">${title}</h1>`}
 function greet(){const h=new Date().getHours();return(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', '+(S.me.name||'').split(' ')[0]}
 function filteredDishes(){
  return S.dishes.filter(d=>{const L=latest(d.id);if(!L)return false;
@@ -991,7 +962,7 @@ function diaryHTML(){
  const nf=(UI.fReact?1:0)+(UI.fFav?1:0)+(UI.fSpot?1:0);
  h+=`<div class="chips"><button class="chip ${UI.showFilters||nf?'on':''}" data-a="toggleFilters">${ic('filter',14)} Filter${nf?' · '+nf:''}</button>
   <button class="chip ${UI.cat==='All'?'on':''}" data-a="cat" data-v="All">All <span class="n">${nd}</span></button>
-  ${CATS.filter(c=>counts[c]).map(c=>`<button class="chip ${UI.cat===c?'on':''}" data-a="cat" data-v="${c}"><img class="chi" src="${ART.url(CATCHIP[c],1)}" alt="">${c} <span class="n">${counts[c]}</span></button>`).join('')}</div>`;
+  ${CATS.filter(c=>counts[c]).map(c=>`<button class="chip ${UI.cat===c?'on':''}" data-a="cat" data-v="${c}">${c} <span class="n">${counts[c]}</span></button>`).join('')}</div>`;
  if(UI.showFilters||nf){
   const spots=[...new Set(S.dishes.map(d=>d.spotId))].map(spot).sort((a,b)=>a.name.localeCompare(b.name));
   h+=`<div class="box" style="padding:12px"><div class="tiny muted" style="margin-bottom:6px;font-weight:600">LATEST REACTION</div><div class="chips wrap">${Object.entries(REACT).map(([k,r])=>`<button class="chip sm ${UI.fReact===k?'on':''}" data-a="fReact" data-v="${k}">${r.e} ${r.l}</button>`).join('')}
@@ -1026,7 +997,7 @@ function diaryHTML(){
 }
 function dishCard(d,list){
  const ex=list||expsOf(d.id),L=ex[0];
- return `<button class="card" data-a="openDish" data-id="${d.id}"><div class="cover">${photoCut(cover(d,ex),d.cat)}${d.fav?`<span class="favh" aria-label="Favourite">${ic('heart',16)}</span>`:''}
+ return `<button class="card" data-a="openDish" data-id="${d.id}"><div class="cover">${photoHTML(cover(d,ex),d.cat)}
   <span class="badge tr" role="img" aria-label="${REACT[L.reaction].l}">${REACT[L.reaction].e}</span>
   </div>
   <div class="cbody"><div class="cname">${esc(d.name)}</div><div class="csub">${esc(L.hideLoc&&list?spot(d.spotId).city:spot(d.spotId).name)}</div><div class="csub" style="margin-top:1px;color:var(--ink3)">${ago(L.date)}${ex.length>1?' · '+ex.length+' visits':''}</div></div></button>`;
@@ -1088,7 +1059,7 @@ function discoverHTML(){
 function swipeCard(p,depth){
  const u=user(p.userId),s=spot(p.spotId);
  return `<div class="swc ${depth===0?'top':''}" style="--d:${depth}" data-id="${p.id}" ${depth?'aria-hidden="true"':`data-a="openUser" data-uid="${u.id}" role="button" aria-label="${esc(p.dish)} by ${esc(u.name)}. Tap to open their profile"`}>
-  <div class="swph">${photoCut(p.photo,p.cat)}<span class="swlbl save">Save</span><span class="swlbl skip">Skip</span></div>
+  <div class="swph">${photoHTML(p.photo,p.cat)}<span class="swlbl save">Save</span><span class="swlbl skip">Skip</span></div>
   <div class="swb"><div class="row between"><div class="serif" style="font-size:20px">${esc(p.dish)}</div><span style="font-size:22px" title="${REACT[p.reaction].l}">${REACT[p.reaction].e}</span></div>
   <div class="small muted ell" style="margin-top:2px">${ic('pin',13)} ${esc(s.name)} · ${esc(s.area)}, ${esc(s.city)}</div>
   ${p.note?`<p class="small" style="margin-top:8px">“${esc(p.note)}”</p>`:''}
@@ -1122,7 +1093,7 @@ function postHTML(p){
  const u=user(p.userId),s=spot(p.spotId),mine=inDiary(p.dish,p.spotId),sv=savedFor(p.dish,p.spotId),liked=S.likes[p.id];
  const sb=mine?`<button class="btn sm" data-a="openDish" data-id="${mine.id}" style="color:#1FA855">${ic('check',15)} In your diary</button>`:sv?`<button class="btn sm" data-a="unsavePost" data-id="${sv.id}">${ic('bookmark',15)} Saved</button>`:`<button class="btn sm dark" data-a="savePost" data-id="${p.id}">${ic('bookmark',15)} Want to try</button>`;
  return `<div class="post"><button class="ph-h" style="width:100%" data-a="openUser" data-id="${u.id}">${avatar(u)}<div class="grow"><div style="font-weight:600">${esc(u.name)}</div><div class="tiny muted">@${esc(u.handle)} · ${ago(p.date)}</div></div>${p.vis==='connections'?`<span class="pill">${ic('users',11)} Shared with friends</span>`:''}</button>
- <div class="postph">${photoCut(p.photo,p.cat)}</div>
+ ${photoHTML(p.photo,p.cat)}
  <div class="pb"><div class="row between"><div class="serif" style="font-size:19px">${esc(p.dish)}</div><span style="font-size:22px" title="${REACT[p.reaction].l}">${REACT[p.reaction].e}</span></div>
  <button class="spotlink" data-a="openSpot" data-id="${s.id}" style="margin-top:4px">${ic('pin')} ${esc(s.name)} · ${esc(s.area)}</button>
  ${p.note?`<p class="small" style="margin-top:8px">“${esc(p.note)}”</p>`:''}
@@ -1215,7 +1186,7 @@ function ovHTML(o,i){
 function dishOv(d){
  const ex=expsOf(d.id),s=spot(d.spotId),L=ex[0],chron=ex.slice().reverse();
  const head=`<div class="ttl"></div><button class="icon" data-a="fav" data-id="${d.id}" aria-label="Favourite" style="${d.fav?'color:var(--accent)':''}">${d.fav?ic('heart').replace('fill="none"',''):ic('heart')}</button><button class="icon" data-a="share" data-t="dish" data-id="${d.id}" aria-label="Share">${ic('share')}</button><button class="icon" data-a="addToCol" data-t="dish" data-id="${d.id}" aria-label="Add to collection">${ic('plus')}</button>`;
- let b=`<div class="hero">${photoCut(cover(d),d.cat)}${ex.length>1?`<span class="stk bub" style="top:18px;left:16px">Had it ${ex.length}×!</span>`:''}${d.fav?'<span class="stk blk" style="bottom:18px;right:16px">Favourite!</span>':''}</div>
+ let b=`<div class="hero">${photoHTML(cover(d),d.cat)}${ex.length>1?`<span class="stk bub" style="top:18px;left:16px">Had it ${ex.length}×!</span>`:''}${d.fav?'<span class="stk blk" style="bottom:18px;right:16px">Favourite!</span>':''}</div>
  <div class="row" style="gap:6px;margin-bottom:6px"><span class="pill">${CATICON[d.cat]||'🍽️'} ${d.cat||'Uncategorised'}</span>${d.fav?'<span class="pill red">♥ Favourite</span>':''}</div>
  <h1>${esc(d.name)}</h1>
  <button class="spotlink" data-a="openSpot" data-id="${s.id}" style="margin-top:6px">${ic('pin')} ${esc(s.name)} · ${esc(s.area)}, ${esc(s.city)}</button>
