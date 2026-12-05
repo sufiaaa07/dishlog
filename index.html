@@ -841,6 +841,40 @@ h1.big{line-height:1}
 .bnt b em{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .bnt.lv b em{color:rgba(255,255,255,.75)}.bnt b em.pre{margin:0 5px 0 0}
 .bnt.lv .mini{position:absolute;left:14px;right:14px;bottom:7px;margin:0;height:3px}
+
+/* frosted lime glow (her Create-button ref) */
+.bnt.lv,.memcard,.lvb,.phone.dk .bnt.lv{background:radial-gradient(95% 90% at 50% 35%,#8EE21C 0%,rgba(142,226,28,.85) 40%,rgba(155,232,42,.35) 75%,rgba(155,232,42,0) 100%),radial-gradient(70% 35% at 50% 108%,#FBFFF2 0%,rgba(251,255,242,0) 100%),#CDEF8F!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),inset 0 0 18px 4px rgba(255,255,255,.65)!important;color:#1F3A08;--ink2:rgba(31,58,8,.7);--ink3:rgba(31,58,8,.55)}
+.bnt.lv small,.bnt.lv b em,.bnt.lv b em.pre{color:rgba(31,58,8,.72)}
+.bnt.lv .mini{background:rgba(31,58,8,.15)}.bnt.lv .mini i{background:#1F3A08}
+.memcard .eyebrow{color:rgba(31,58,8,.75)!important}
+
+/* new city ticket popup */
+.ctk-wrap{position:absolute;inset:0;z-index:120;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;animation:ctkFade .3s ease both}
+.ctk-wrap.out{animation:ctkFadeOut .3s ease both}
+.ctk{position:relative;width:100%;max-width:310px;background:#fff;color:#111;border-radius:26px;overflow:visible;animation:ctkIn .75s cubic-bezier(.2,1.35,.4,1) both}
+.ctk-art{position:relative;height:150px;margin:8px 8px 0;border-radius:20px;overflow:hidden;background:radial-gradient(70% 60% at 50% 28%,#9BE82A,#DDF5B8)}
+.ctk-art .ctk-ph{width:100%;height:100%;object-fit:cover;display:block}
+.ctk-tag{position:absolute;left:10px;top:10px;background:#111;color:#C6F53D;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.ctk-body{padding:14px 18px 16px}
+.ctk-h{text-align:center}.ctk-city{display:block;font-family:'Bagel Fat One',var(--fd);font-weight:400;font-size:34px;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.ctk-h span{display:block;font-size:13px;color:#777;margin-top:4px}
+.ctk-cut{position:relative;height:0;border-top:2px dashed #DADADA;margin:14px -18px}
+.ctk-cut::before,.ctk-cut::after{content:'';position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:#1b1b1b}
+.ctk-cut::before{left:-11px}.ctk-cut::after{right:-11px}
+.ctk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.ctk-grid small{display:block;font-size:11.5px;color:#999}.ctk-grid b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctk-grid .r{text-align:right}
+.ctk-bar{height:46px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px,#111 8px 11px,transparent 11px 13px);border-radius:2px}
+.ctk-code{font-size:11px;color:#999;text-align:center;margin-top:6px;letter-spacing:.12em}
+.ctk-stamp{position:absolute;right:-8px;top:128px;background:#C6F53D;color:#1F3A08;font-weight:800;font-size:14px;padding:10px 12px;border-radius:50%;width:66px;height:66px;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(12deg);box-shadow:0 0 0 3px #fff;animation:ctkStamp .5s cubic-bezier(.3,1.6,.5,1) .6s both}
+.ctk-btns{display:flex;gap:8px;width:100%;max-width:310px;margin-top:14px;animation:ctkUp .5s ease .45s both}
+.ctk-btns .btn{flex:1}
+.ctk-btns .ctk-pass{background:rgba(255,255,255,.14);color:#fff;border:0}
+.ctk-btns .ctk-ok{background:#C6F53D!important;color:#1F3A08!important}
+@keyframes ctkFade{from{opacity:0}to{opacity:1}}@keyframes ctkFadeOut{to{opacity:0}}
+@keyframes ctkIn{0%{opacity:0;transform:translateY(120px) rotate(-10deg) scale(.7)}100%{opacity:1;transform:none}}
+@keyframes ctkStamp{0%{opacity:0;transform:rotate(12deg) scale(2.6)}100%{opacity:1;transform:rotate(12deg) scale(1)}}
+@keyframes ctkUp{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:none}}
 </style>
 <script>(function(){function sc(cx,cy,r,n,b){let d='';for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,am=(a0+a1)/2;if(!i)d+=`M${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)}`;d+=`Q${(cx+(r+b)*Math.cos(am)).toFixed(1)} ${(cy+(r+b)*Math.sin(am)).toFixed(1)} ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)}`}return d+'Z'}
 const d=sc(50,50,33,9,13);const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='38%' cy='30%' r='75%'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#F4F7FF'/><stop offset='1' stop-color='#C9D5F2'/></radialGradient><radialGradient id='h' cx='35%' cy='28%' r='30%'><stop offset='0' stop-color='#fff' stop-opacity='.95'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><path d='${d}' fill='url(#g)'/><path d='${d}' fill='url(#h)'/></svg>`;
@@ -1583,8 +1617,25 @@ function saveLog(force){
  UI.log=null;UI.stack=UI.stack.filter(o=>o.type!=='log');const top=UI.stack[UI.stack.length-1];if(!(top&&top.type==='dish'&&top.id===d.id))UI.stack.push({type:'dish',id:d.id});else histDrop(1);
  UI.pop=d.id;UI.rwDelay=2400;save();render();
  if(first)celebrate();
- {const G1=game(),pe=G1.per[eid],qd=G1.quests.filter(q=>q.done&&!G0.quests.find(o=>o.id===q.id).done);const rs=(pe?pe.r.filter(x=>x[0]!=='Logged a dish'&&x[0]!=='Photo'&&x[0]!=='Note').map(x=>x[0]+'!'):[]).concat(qd.map(q=>'Quest: '+q.t));xpBurst(G1.xp-G0.xp,rs.length?rs:[n>1?'Revisit logged':'Memory saved'])}
+ {const G1=game(),pe=G1.per[eid],qd=G1.quests.filter(q=>q.done&&!G0.quests.find(o=>o.id===q.id).done);const rs=(pe?pe.r.filter(x=>x[0]!=='Logged a dish'&&x[0]!=='Photo'&&x[0]!=='Note').map(x=>x[0]+'!'):[]).concat(qd.map(q=>'Quest: '+q.t));xpBurst(G1.xp-G0.xp,rs.length?rs:[n>1?'Revisit logged':'Memory saved']);const nc=G1.cityList.filter(c=>!G0.cityList.includes(c));if(nc.length)setTimeout(()=>cityTicket(nc[0],d,eid,G1),1100)}
  toast(`${n>1?'Visit '+n+' added':'Saved'} · ${secs<60?secs+'s':Math.floor(secs/60)+'m '+(secs%60)+'s'}${conv.length?' · moved to Tried':''}`,{label:'Add another dish',fn:()=>openLog({mode:'new',spot:d.spotId,date})});
+}
+function cityTicket(city,d,eid,G){
+ const ph=document.querySelector('.phone');if(!ph)return;const sp=spot(d.spotId),co=countryOf(sp),e=S.exps.find(x=>x.id===eid),pic=e&&e.photos&&e.photos[0];
+ const n=G.cities,code=('DL-'+city.replace(/[^A-Za-z]/g,'').slice(0,3)+'-'+String(n).padStart(4,'0')).toUpperCase();
+ const dt=new Date((e&&e.date||new Date().toISOString().slice(0,10))+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+ const el=document.createElement('div');el.className='ctk-wrap';el.setAttribute('role','dialog');el.setAttribute('aria-label','New city unlocked: '+city);
+ el.innerHTML=`<div class="ctk"><div class="ctk-art">${pic?photoHTML(pic,d.cat,'ctk-ph'):''}<span class="ctk-tag">New city unlocked</span></div>
+ <div class="ctk-body"><div class="ctk-h"><b class="ctk-city">${esc(city)}</b>${co?`<span>${esc(co)}</span>`:''}</div>
+ <div class="ctk-cut"></div>
+ <div class="ctk-grid"><div><small>Date</small><b>${dt}</b></div><div class="r"><small>City no.</small><b>#${n}</b></div><div><small>First dish</small><b>${esc(d.name)}</b></div><div class="r"><small>Spot</small><b>${esc(sp.name)}</b></div></div>
+ <div class="ctk-cut"></div><div class="ctk-bar"></div><div class="ctk-code">${code}</div></div>
+ <div class="ctk-stamp">+40 XP</div></div>
+ <div class="ctk-btns"><button class="btn ctk-pass">See passport</button><button class="btn pri ctk-ok">Nice!</button></div>`;
+ const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),350)};
+ el.querySelector('.ctk-ok').onclick=close;el.querySelector('.ctk-pass').onclick=()=>{close();A.openGame({v:'passport'})};
+ el.addEventListener('click',ev=>{if(ev.target===el)close()});
+ ph.appendChild(el);celebrate(true);el.querySelector('.ctk-ok').focus({preventScroll:true});
 }
 function celebrate(quiet){const ph=document.querySelector('.phone'),box=document.createElement('div');box.className='confetti';box.setAttribute('aria-hidden','true');box.innerHTML=Array.from({length:22},(_,i)=>`<span style="left:${Math.random()*100}%;--d:${Math.random()*.6}s;--x:${(Math.random()-.5)*160}px">${['🎉','✨','🍕','🌶️','🥟','💛','🍩'][i%7]}</span>`).join('');ph.appendChild(box);setTimeout(()=>box.remove(),2600);if(!quiet)toast('Your first food memory!')}
 
