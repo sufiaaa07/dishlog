@@ -983,6 +983,14 @@ body{letter-spacing:-.01em}
 .pass.thud2{animation:passThud2 .45s ease}
 @keyframes passThud2{0%,100%{transform:none}20%{transform:translateY(5px) scale(.985)}45%{transform:translate(-3px,-2px)}70%{transform:translate(2px,1px)}}
 .inkring.big{inset:-14px;border-width:5px;animation-duration:.8s}
+/* add-spot form: only required fields that are actually empty go red */
+.miss .nsbox .field{border-color:var(--line)!important;box-shadow:none!important}
+.nsbox .field.nsbad,.miss .nsbox .field.nsbad{border-color:#FF6B6B!important;box-shadow:0 0 0 3px rgba(255,75,75,.25)!important}
+
+/* suggestion lists float over content so nothing jumps when they close */
+.xsug{position:relative;height:0}
+.xsug .fpwrap{position:absolute;left:0;right:0;top:0;z-index:40;box-shadow:0 14px 30px rgba(0,0,0,.45);border-radius:18px}
+.nsbox .xbtn{background:var(--bg);border:1px solid var(--line)}
 </style>
 <script>(function(){function sc(cx,cy,r,n,b){let d='';for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,am=(a0+a1)/2;if(!i)d+=`M${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)}`;d+=`Q${(cx+(r+b)*Math.cos(am)).toFixed(1)} ${(cy+(r+b)*Math.sin(am)).toFixed(1)} ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)}`}return d+'Z'}
 const d=sc(50,50,33,9,13);const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='38%' cy='30%' r='75%'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#F4F7FF'/><stop offset='1' stop-color='#C9D5F2'/></radialGradient><radialGradient id='h' cx='35%' cy='28%' r='30%'><stop offset='0' stop-color='#fff' stop-opacity='.95'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><path d='${d}' fill='url(#g)'/><path d='${d}' fill='url(#h)'/></svg>`;
@@ -1673,10 +1681,10 @@ function renderLogPhotos(){const el=$('#logPhotos');if(el)el.innerHTML=logPhotos
 function logSpotHTML(){
  const L=UI.log;
  if(L.spotId){const s=spot(L.spotId),st=spotStatus(s.id);return `<div class="picked"><span style="color:var(--accent)">${ic('pin')}</span><div class="grow"><div style="font-weight:600">${esc(s.name)}</div><div class="tiny muted">${esc(s.area)}, ${esc(s.city||s.country||'')}${st==='visited'?' · '+visitsAt(s.id).length+' earlier visit'+(visitsAt(s.id).length>1?'s':''):''}</div></div>${L.mode==='saved'?'':`<button class="btn sm" data-a="changeSpot">Change</button>`}</div>`}
- if(L.adding){const f=UI.form;return `<div class="box" style="margin:0"><div style="font-weight:600;margin-bottom:8px">Add a food spot</div>
-  <div class="nsl">Restaurant name <span class="rq">*</span></div><input class="field" data-f="ns_name" placeholder="e.g. Olive &amp; Oregano" value="${esc(f.ns_name||'')}">
+ if(L.adding){const f=UI.form,ne=k=>(f.nsErr||[]).includes(k)?'nsbad':'';return `<div class="box nsbox" style="margin:0"><div style="font-weight:600;margin-bottom:8px">Add a food spot</div>
+  <div class="nsl">Restaurant name <span class="rq">*</span></div><input class="field ${ne('name')}" data-f="ns_name" placeholder="e.g. Olive &amp; Oregano" value="${esc(f.ns_name||'')}">
   <div class="nsl">Country <span class="rq">*</span></div><select class="field" data-f="ns_country">${COUNTRIES.map(c=>`<option ${(f.ns_country||countryOf({city:S.me.city})||'India')===c?'selected':''}>${c}</option>`).join('')}</select>
-  <div class="nsl">City <span class="opt">Optional</span></div><input class="field" data-f="ns_city" list="citylist" placeholder="e.g. Rome" value="${esc(f.ns_city||'')}"><datalist id="citylist">${CITYLIST.map(c=>`<option value="${c}">`).join('')}</datalist>
+  <div class="nsl">City <span class="rq">*</span></div><input class="field ${ne('city')}" data-f="ns_city" list="citylist" placeholder="e.g. Rome" value="${esc(f.ns_city||'')}"><datalist id="citylist">${CITYLIST.map(c=>`<option value="${c}">`).join('')}</datalist>
   <div class="nsl">Area <span class="opt">Optional</span></div><input class="field" data-f="ns_area" placeholder="e.g. Bandra" value="${esc(f.ns_area||'')}">
   <div class="nsl">Cuisine <span class="opt">Optional</span></div><input class="field" data-f="ns_cuisine" placeholder="e.g. Italian" value="${esc(f.ns_cuisine||'')}">
   ${f.dup?`<div class="warn">Looks like <b>${esc(spot(f.dup).name)}</b> (${esc(spot(f.dup).area)}, ${esc(spot(f.dup).city)}) is already on Dishlog. Using it keeps all your visits in one place.<div class="row" style="margin-top:8px"><button class="btn sm dark" data-a="pickSpot" data-id="${f.dup}">Use that one</button><button class="btn sm" data-a="addSpot" data-force="1">It's a different place</button></div></div>`:`<div class="row" style="margin-top:10px"><button class="btn sm dark" data-a="addSpot">Add food spot</button><button class="btn sm ghost" data-a="cancelAdd">Cancel</button></div>`}</div>`}
@@ -2275,7 +2283,7 @@ const A={
  changeSpot:()=>{UI.log.spotId='';UI.focus='#spotQ';render()},
  startAdd:()=>{UI.log.adding=true;UI.form={ns_name:UI.log.spotQ.trim(),ns_city:S.me.city};render()},
  cancelAdd:()=>{UI.log.adding=false;UI.form={};render()},
- addSpot:ds=>{const f=UI.form;if(!(f.ns_name||'').trim())return toast('Add the restaurant name');const country=f.ns_country||countryOf({city:S.me.city})||'India';const city=(f.ns_city||'').trim();
+ addSpot:ds=>{const f=UI.form;const country=f.ns_country||countryOf({city:S.me.city})||'India';const city=(f.ns_city||'').trim();const err=[];if(!(f.ns_name||'').trim())err.push('name');if(!city)err.push('city');f.nsErr=err;if(err.length){render();return toast(err.length===2?'Add the restaurant name and city':err[0]==='name'?'Add the restaurant name':'Add the city')}
   if(!ds.force){const dup=similarSpot(f.ns_name,city);if(dup){f.dup=dup.id;return render()}}
   const s={id:uid('s'),name:f.ns_name.trim(),area:(f.ns_area||'').trim()||city||country,city,country,cuisine:(f.ns_cuisine||'').trim()||'Food spot',price:'',x:30+Math.random()*40,y:30+Math.random()*40,custom:true};
   S.customSpots.push(s);UI.log.spotId=s.id;UI.log.adding=false;UI.form={};save();render();toast('Food spot added')},
@@ -2326,7 +2334,7 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('input',ev=>{
  const el=ev.target,d=el.dataset;
- if(d.f){UI.form[d.f]=el.type==='checkbox'?el.checked:el.value;if(d.f==='ns_name'||d.f==='ns_city')UI.form.dup=null}
+ if(d.f){UI.form[d.f]=el.type==='checkbox'?el.checked:el.value;if(UI.form.nsErr&&el.value){const k=d.f==='ns_name'?'name':d.f==='ns_city'?'city':'';if(k){UI.form.nsErr=UI.form.nsErr.filter(x=>x!==k);el.classList.remove('nsbad')}}if(d.f==='ns_name'||d.f==='ns_city')UI.form.dup=null}
  if(d.lf){UI.log[d.lf]=el.value;if(d.lf==='name'&&UI.log.catAuto){const g=guessCat(el.value);if(g!==UI.log.cat){UI.log.cat=g;const c=$('#logCats');if(c)c.innerHTML=logCatsHTML()}}updateLogHint()}
  if(d.in==='spotQ'){UI.log.spotQ=el.value;const s=$('#spotSug');if(s)s.innerHTML=spotSugHTML()}
  if(d.in==='search'){UI.search.q=el.value;const r=$('#sres');if(r)r.innerHTML=searchResults()}
@@ -2350,7 +2358,7 @@ function xThumb(l){const t=l.parentNode.querySelector('.fptrack');if(!t)return;c
 function xSuggest(){document.querySelectorAll('input[list]:not([data-x])').forEach(inp=>{inp.dataset.x='1';const dl=document.getElementById(inp.getAttribute('list'));if(!dl)return;const opts=[...dl.options].map(o=>o.value);inp.removeAttribute('list');
  const box=document.createElement('div');box.className='xsel xsug';inp.after(box);
  const close=()=>{box.classList.remove('open');box.innerHTML=''};
- const show=()=>{const q=inp.value.trim().toLowerCase();let m=opts.filter(o=>!q||o.toLowerCase().includes(q));m.sort((a,b)=>(b.toLowerCase().startsWith(q))-(a.toLowerCase().startsWith(q)));const exact=opts.some(o=>o.toLowerCase()===q);if(exact&&m.length===1)m=[];if(!m.length&&!(q&&!exact)){close();return}const own=q&&!exact?`<button type="button" class="fpo fpown" data-v="${esc(inp.value.trim())}">${ic('plus',14)} Use “${esc(inp.value.trim())}”</button>`:'';
+ const show=()=>{const q=inp.value.trim().toLowerCase();if(!q){close();return}let m=opts.filter(o=>!q||o.toLowerCase().includes(q));m.sort((a,b)=>(b.toLowerCase().startsWith(q))-(a.toLowerCase().startsWith(q)));const exact=opts.some(o=>o.toLowerCase()===q);if(exact&&m.length===1)m=[];if(!m.length&&!(q&&!exact)){close();return}const own=q&&!exact?`<button type="button" class="fpo fpown" data-v="${esc(inp.value.trim())}">${ic('plus',14)} Use “${esc(inp.value.trim())}”</button>`:'';
   box.classList.add('open');box.innerHTML=`<div class="fpwrap"><div class="fplist" role="listbox">${own}${m.map(o=>`<button type="button" class="fpo" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><i class="fptrack"><b class="fpthumb"></b></i></div>`;const l=box.querySelector('.fplist');l.scrollTop=0;xThumb(l);l.addEventListener('scroll',()=>xThumb(l))};
  inp.addEventListener('focus',show);inp.addEventListener('input',show);
  inp.addEventListener('blur',()=>setTimeout(()=>{if(!box.contains(document.activeElement))close()},150));
