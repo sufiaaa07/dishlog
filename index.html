@@ -919,6 +919,17 @@ h1.big{line-height:1}
 h1,h2,.serif,.disp,.bnt b,.obh{letter-spacing:-.035em}
 body{letter-spacing:-.01em}
 
+/* custom dropdowns */
+.xsel{position:relative;width:100%}
+.xsel .fpwrap{margin:6px 0 0}
+.xsel.open .xbtn svg{transform:translateY(-50%) rotate(180deg)}
+.xsel.open .xbtn{border-color:var(--ink2)}
+.xbtn{background:var(--tile);border:1px solid transparent;border-radius:14px}
+.xsel.xpop{width:auto;flex:none}
+.xsel.xpop .xbtn{height:34px;border-radius:999px;font-size:13px;padding:0 34px 0 14px}
+.xsel.xpop .xbtn svg{right:12px}
+.xsel.xpop .fpwrap{position:fixed;width:220px;z-index:30;min-width:200px;box-shadow:0 12px 30px rgba(0,0,0,.45);border-radius:18px}
+.row .xsel{flex:1;min-width:0}
 .blobwrap .sung{inset:-40px;background:radial-gradient(circle,var(--sc) 0%,color-mix(in srgb,var(--sc) 55%,transparent) 28%,color-mix(in srgb,var(--sc) 18%,transparent) 50%,transparent 70%);opacity:.6}
 
 .blobwrap .blob.fz{inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);filter:blur(11px);opacity:.8}
@@ -2277,6 +2288,15 @@ document.addEventListener('change',ev=>{
  if(d.ch==='sCity'){UI.search.city=el.value;render()}
  if(d.f==='ns_city'){UI.form.dup=null;render()}
 });
+
+/* custom dropdowns: every native <select> gets the filter-list look */
+function xThumb(l){const t=l.parentNode.querySelector('.fptrack');if(!t)return;const b=t.firstChild,H=t.clientHeight;if(l.scrollHeight<=l.clientHeight+1){t.style.display='none';return}t.style.display='';const h=Math.max(24,H*l.clientHeight/l.scrollHeight);b.style.height=h+'px';b.style.top=((H-h)*l.scrollTop/(l.scrollHeight-l.clientHeight))+'px'}
+function xEnhance(){document.querySelectorAll('select:not([data-x])').forEach(sel=>{sel.dataset.x='1';sel.style.display='none';const w=document.createElement('div');w.className='xsel'+(sel.closest('.chips')?' xpop':'');const lbl=()=>{const o=sel.options[sel.selectedIndex];return o?o.textContent:''};w.innerHTML=`<button type="button" class="fpbtn xbtn ${sel.closest('.chips')?'xchip':''}" aria-haspopup="listbox"><span></span>${ic('down',14)}</button>`;w.querySelector('span').textContent=lbl();if(sel.getAttribute('aria-label'))w.firstChild.setAttribute('aria-label',sel.getAttribute('aria-label'));sel.after(w);
+ w.firstChild.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const open=w.classList.contains('open');document.querySelectorAll('.xsel.open').forEach(x=>{x.classList.remove('open');x.querySelector('.fpwrap')?.remove()});if(open)return;w.classList.add('open');const wr=document.createElement('div');wr.className='fpwrap';wr.innerHTML=`<div class="fplist" role="listbox">${[...sel.options].map((o,i)=>`<button type="button" class="fpo ${i===sel.selectedIndex?'on':''}" data-i="${i}">${esc(o.textContent)}</button>`).join('')}</div><i class="fptrack"><b class="fpthumb"></b></i>`;w.appendChild(wr);if(w.classList.contains('xpop')){const r=w.firstChild.getBoundingClientRect();wr.style.top=(r.bottom+6)+'px';wr.style.left=Math.min(r.left,innerWidth-226)+'px'}const l=wr.firstChild;const on=l.querySelector('.on');if(on)l.scrollTop=Math.max(0,on.offsetTop-l.clientHeight/2+on.offsetHeight/2);xThumb(l);l.addEventListener('scroll',()=>xThumb(l));
+  l.addEventListener('click',ev=>{const b=ev.target.closest('.fpo');if(!b)return;ev.preventDefault();ev.stopPropagation();sel.selectedIndex=+b.dataset.i;w.querySelector('.xbtn span').textContent=lbl();w.classList.remove('open');wr.remove();sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))})})})}
+document.addEventListener('click',e=>{if(!e.target.closest('.xsel'))document.querySelectorAll('.xsel.open').forEach(x=>{x.classList.remove('open');x.querySelector('.fpwrap')?.remove()})});
+document.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('fplist'))return;document.querySelectorAll('.xsel.xpop.open').forEach(x=>{x.classList.remove('open');x.querySelector('.fpwrap')?.remove()})},true);
+new MutationObserver(()=>xEnhance()).observe(document.body,{childList:true,subtree:true});
 if(S.onboarded&&!S.notifs){S.notifs=seedNotifs();}
 if(S.onboarded&&S.users)S.users.filter(u=>u.rel==='requested').forEach(u=>scheduleApproval(u.id));
 render();
