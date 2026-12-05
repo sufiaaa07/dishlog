@@ -25,7 +25,7 @@ Data is sample data, stored only in your browser (localStorage). Use **Profile â
 
 ## Design
 
-Clean but fun: a white canvas, heavy display headings, soft grey bento tiles, black pill buttons, small dot chips and a few bright accents. Profile characters sit on a colour blob, and badges are collectible postage stamps. Light and dark mode from the moon/sun button.
+Clean but fun: a white canvas, heavy display headings, soft grey bento tiles, black pill buttons, small dot chips and a few bright accents. Profile characters sit on a colour blob, and badges are collectible postage stamps. Dark mode by default, with a light mode one tap away on the sun/moon button.
 
 ## Screenshots
 

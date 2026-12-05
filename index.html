@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#0B0B0B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dishlog">
 <meta name="format-detection" content="telephone=no">
 <title>Dishlog</title>
@@ -641,6 +641,14 @@ h1.big{font-size:40px;line-height:.95;text-transform:uppercase;margin:0;letter-s
 .bgrid.six .bdg.more{background:var(--tile);border-radius:12px;filter:none}
 .modal .stampx{--bg:var(--bg)}
 .bnt.lv .lvname{font-size:15px}
+/* dark by default: onboarding + splash too */
+.phone.dk .ob,.phone.dk .splash{--fg:#F5F5F5;--ink2:#9A9A9A;--ink3:#5E5E5E;--line:#262626;--soft:#1C1C1C;--tile:#1A1A1A;--fieldbg:#1A1A1A;--segbg:#1A1A1A;--invbg:#F5F5F5;--invfg:#111;--bg:#0B0B0B;--bg2:#1A1A1A;--onseg:#333;--paper:#1A1A1A;background:radial-gradient(70% 45% at 50% 38%,#0F3D1E 0,#0B0B0B 72%);color:#F5F5F5}
+.phone.dk .wm{color:#fff}
+.phone.dk .loadbar{background:#262626}.phone.dk .loadbar i{background:#fff}
+.phone.dk .ob .stk{background:#1A1A1A;color:#F5F5F5}
+.phone.dk .ob .field{color:#F5F5F5}
+.phone.dk .ob .tog{background:#3A3A3A}.phone.dk .ob .tog.on{background:var(--green)}
+.phone.dk .ob .opt-row{color:#F5F5F5}
 </style>
 </head>
 <body>
@@ -857,7 +865,7 @@ const rxPill=r=>`<span class="pill ${REACT[r].cls}">${REACT[r].e} ${REACT[r].l}<
 function render(){
  const root=$('#app');const sc={};
  root.querySelectorAll('[data-scroll]').forEach(el=>sc[el.dataset.scroll]=el.scrollTop);
- const ph=document.querySelector('.phone'),th=(S.me&&S.me.theme)||'light',darkOn=th==='dark'||(th==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);ph.classList.toggle('dk',!!(S.onboarded&&darkOn));
+ const ph=document.querySelector('.phone'),th=(S.me&&S.me.theme)||'dark',darkOn=th==='dark'||(th==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);ph.classList.toggle('dk',!!darkOn);
  const sig=UI.stack.length+':'+(UI.modal?UI.modal.type:'');
  root.innerHTML=S.onboarded?appHTML():obHTML();
  root.querySelectorAll('[data-scroll]').forEach(el=>{if(sc[el.dataset.scroll]!=null)el.scrollTop=sc[el.dataset.scroll]});
@@ -1098,7 +1106,7 @@ function profileHTML(){
  </div>
  <div class="box"><button class="setrow" data-a="openConn"><div><div style="font-weight:600">Connections</div><div class="tiny muted">${fol} following · ${S.followers.length} followers${S.incoming.length?' · '+S.incoming.length+' request':''}</div></div>${S.incoming.length?'<span class="pill red">1 new</span>':''}</button>
   <button class="setrow" data-a="locToggle"><div style="text-align:left"><div style="font-weight:600">Location</div><div class="tiny muted">Only while the app is open, for "near you". Never in the background.</div></div><span class="tog ${S.location==='granted'?'on':''}"></span></button></div>
- <div class="sec"><h2>Appearance</h2></div><div class="box"><div class="seg" style="margin:0">${[['light','Light'],['dark','Dark'],['system','Match phone']].map(([k,l])=>`<button class="${(m.theme||'light')===k?'on':''}" data-a="theme" data-v="${k}">${l}</button>`).join('')}</div></div>
+ <div class="sec"><h2>Appearance</h2></div><div class="box"><div class="seg" style="margin:0">${[['dark','Dark'],['light','Light'],['system','Match phone']].map(([k,l])=>`<button class="${(m.theme||'dark')===k?'on':''}" data-a="theme" data-v="${k}">${l}</button>`).join('')}</div></div>
  <div class="sec"><h2>Your data</h2></div>
  <div class="box"><button class="setrow" data-a="openExport"><div><div style="font-weight:600">Export my Dishlog</div><div class="tiny muted">Dishes, visits, photos, notes, saved items and collections</div></div>${ic('dl')}</button>
   <button class="setrow" data-a="deleteAcct"><div><div style="font-weight:600;color:#B23A22">Delete account</div><div class="tiny muted">Permanently removes your profile and all records</div></div>${ic('trash')}</button></div>
