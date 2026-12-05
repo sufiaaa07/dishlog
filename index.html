@@ -918,6 +918,8 @@ h1.big{line-height:1}
 .blobwrap .sung{position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(circle,var(--sc) 0%,transparent 68%);opacity:.38;pointer-events:none}
 h1,h2,.serif,.disp,.bnt b,.obh{letter-spacing:-.035em}
 body{letter-spacing:-.01em}
+
+.blobwrap .sung{inset:-40px;background:radial-gradient(circle,var(--sc) 0%,color-mix(in srgb,var(--sc) 55%,transparent) 28%,color-mix(in srgb,var(--sc) 18%,transparent) 50%,transparent 70%);opacity:.6}
 </style>
 <script>(function(){function sc(cx,cy,r,n,b){let d='';for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,am=(a0+a1)/2;if(!i)d+=`M${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)}`;d+=`Q${(cx+(r+b)*Math.cos(am)).toFixed(1)} ${(cy+(r+b)*Math.sin(am)).toFixed(1)} ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)}`}return d+'Z'}
 const d=sc(50,50,33,9,13);const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='38%' cy='30%' r='75%'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#F4F7FF'/><stop offset='1' stop-color='#C9D5F2'/></radialGradient><radialGradient id='h' cx='35%' cy='28%' r='30%'><stop offset='0' stop-color='#fff' stop-opacity='.95'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><path d='${d}' fill='url(#g)'/><path d='${d}' fill='url(#h)'/></svg>`;
@@ -1086,7 +1088,7 @@ const inDiary=(name,sid)=>S.dishes.find(d=>norm(d.name)===norm(name)&&d.spotId==
 const savedFor=(name,sid)=>S.saved.find(s=>s.type==='dish'&&s.status==='want'&&norm(s.name)===norm(name)&&s.spotId===sid);
 function canSee(p){const u=user(p.userId);if(!u||p.vis==='private')return false;const conn=u.rel==='connected';if(u.type==='private'&&!conn)return false;if(p.vis==='connections'&&!conn)return false;return true}
 const initials=n=>String(n||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
-const blobWrap=(inner,c='#95E329')=>`<div class="blobwrap" style="--sc:${c}"><i class="sunb" aria-hidden="true"></i><i class="sung" aria-hidden="true"></i>${inner}</div>`;
+const blobWrap=(inner,c='#95E329')=>`<div class="blobwrap" style="--sc:${c}"><i class="sung" aria-hidden="true"></i>${inner}</div>`;
 const avatar=(u,cls='')=>`<div class="av ${cls}" role="img" aria-label="${esc(u.name)}">${avSVG(avIndex(u))}</div>`;
 function photoHTML(p,cat,cls=''){if(p&&p.art)return `<img class="ph ${cls}" src="${ART.url(p.art)}" alt="">`;if(p&&p.img)return `<img class="ph ${cls}" src="img/${p.img}.jpg" alt="" loading="lazy">`;if(!p)return `<div class="ph none ${cls}"><span>${CATICON[cat]||'🍽️'}</span><small>No photo</small></div>`;if(p.src)return `<img class="ph ${cls}" src="${p.src}" alt="">`;return `<div class="ph ${cls}" style="--h:${p.h}"><span>${p.emoji}</span></div>`}
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let prev=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur}return prev[n]}
