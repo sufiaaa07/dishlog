@@ -11,7 +11,7 @@
 <meta name="format-detection" content="telephone=no">
 <title>Dishlog</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&family=Bagel+Fat+One&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#15110F;--paper:#F7F3EC;--bg:#0E0C0B;--bg2:#1C1917;--lime:#C8F23A;--yellow:#FFD84D;--green:#2BCB6B;--blue:#3D6BFF;--pink:#FF8DC7;--orange:#FF6B2C;--red:#FF4B4B;--accent:#FF5A36;--leaf:#1FA855;--saff:#FFC53D;--sky:#3D6BFF;--r:28px;--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -719,6 +719,12 @@ h1.big,.pname,.awards h2{letter-spacing:-.025em}
 .swm{position:relative;margin-top:6px;font-size:44px!important}
 @media (max-height:740px){.orbit{height:330px;transform:scale(.82);margin:-30px 0 -30px}.ob0 .orbit{height:380px;margin:-34px -30px -40px}.obh{font-size:31px}}
 @media (prefers-reduced-motion:reduce){.oring,.oup,.oup>*,.ohero{animation:none!important}}
+
+/* bubbly title font */
+h1.big,.obh,.wm,.pname,.awards h2{font-family:'Bagel Fat One',var(--fd);font-weight:400;letter-spacing:0;text-transform:uppercase}
+h1.big{line-height:1}
+.obh{line-height:.98}
+.phone.dk h1.big,.phone.dk .obh,.phone.dk .wm,.phone.dk .pname,.phone.dk .awards h2{color:#FFF3DC}
 </style>
 <script>(function(){function sc(cx,cy,r,n,b){let d='';for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,am=(a0+a1)/2;if(!i)d+=`M${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)}`;d+=`Q${(cx+(r+b)*Math.cos(am)).toFixed(1)} ${(cy+(r+b)*Math.sin(am)).toFixed(1)} ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)}`}return d+'Z'}
 const d=sc(50,50,33,9,13);const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='38%' cy='30%' r='75%'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#F4F7FF'/><stop offset='1' stop-color='#C9D5F2'/></radialGradient><radialGradient id='h' cx='35%' cy='28%' r='30%'><stop offset='0' stop-color='#fff' stop-opacity='.95'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><path d='${d}' fill='url(#g)'/><path d='${d}' fill='url(#h)'/></svg>`;
@@ -1795,7 +1801,7 @@ function fuzzyHas(text,q){
 /* orbiting food intro */
 const ORB=[[124,26,['samosa','vadapav','momos','chai','croissant'],1],[168,40,['kunafa','panipuri','filtercoffee','babka','podiidli','mysorepak','@star','@dot'],-1],[218,60,['coldbrew','tresleches','paratha','sevpuri','crab','berrypulao','@puff','@star','@dot','@puff'],1]];
 const DECO={star:'<span class="odeco ost">✦</span>',dot:'<span class="odeco odot"></span>',puff:'<span class="odeco opuf"><span class="puff"></span></span>'};
-function orbitHTML(){return `<div class="orbit" aria-hidden="true">${ORB.map(([r,t,items,dir],ri)=>`<div class="oring" style="--rr:${r}px;--ot:${t}s;--dir:${dir}">${items.map((k,i)=>{const a=(360/items.length)*i+ri*17,sz=ri===0?54:ri===1?50:46;return `<span class="oit" style="--a:${a}deg"><span class="oup" style="--bd:-${(i*0.7)%3}s">${k[0]==='@'?DECO[k.slice(1)]:`<img src="${ART.url(k,1)}" alt="" style="width:${sz}px;height:${sz}px">`}</span></span>`}).join('')}</div>`).join('')}<div class="ohero">${avatar({name:'',av:1})}<i class="olegs"></i></div></div>`}
+function orbitHTML(){return `<div class="orbit" aria-hidden="true">${ORB.map(([r,t,items,dir],ri)=>`<div class="oring" style="--rr:${r}px;--ot:${t}s;--dir:${dir}">${items.map((k,i)=>{const a=(360/items.length)*i+ri*17,sz=ri===0?54:ri===1?50:46;return `<span class="oit" style="--a:${a}deg"><span class="oup" style="--bd:-${(i*0.7)%3}s">${k[0]==='@'?DECO[k.slice(1)]:`<img src="${ART.url(k,1)}" alt="" style="width:${sz}px;height:${sz}px">`}</span></span>`}).join('')}</div>`).join('')}<div class="ohero">${avatar({name:'',av:1})}</div></div>`}
 /* ============ Splash ============ */
 const FLO_SPLASH=[['img/mango.svg',4,5,110,-14,0],['@samosa',66,3,104,16,.6],['img/jalebi.svg',62,24,96,10,1.2],['@chai',2,26,92,-10,.3],['img/jalebi.svg',4,60,88,-20,.9],['@samosa',70,58,86,-24,1.6],['img/mango.svg',56,78,96,24,.4],['@chai',12,80,84,8,1.1]];
 const FLO_OB=FLO_SPLASH.filter(f=>f[2]<20);
