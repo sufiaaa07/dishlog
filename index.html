@@ -933,6 +933,24 @@ body{letter-spacing:-.01em}
 .blobwrap .sung{inset:-40px;background:radial-gradient(circle,var(--sc) 0%,color-mix(in srgb,var(--sc) 55%,transparent) 28%,color-mix(in srgb,var(--sc) 18%,transparent) 50%,transparent 70%);opacity:.6}
 
 .blobwrap .blob.fz{inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);filter:blur(11px);opacity:.8}
+/* requests in bell panel */
+.nsec{display:flex;align-items:center;gap:8px;margin:6px 4px 10px;font-weight:700;font-size:13px;color:var(--ink2)}
+.nsec em{font-style:normal;background:#95E329;color:#1F3A08;border-radius:999px;padding:1px 8px;font-size:12px}
+.rqlist{margin-bottom:18px}
+.li.rq{gap:10px}
+.btn.rqok{background:#95E329;color:#1F3A08;border:0}
+.btn.rqno{width:34px;padding:0;justify-content:center}
+/* square swipe deck, photo-first, stack peeking right */
+.deck{height:auto;aspect-ratio:1/1;width:calc(100% - 30px);margin:4px 0 18px}
+@media (max-height:720px){.deck{height:auto}}
+.swc{padding:0;border-radius:30px;background:#1A1A1A}
+.swc:not(.top){transform:translateX(calc(var(--d)*15px)) scale(calc(1 - var(--d)*.07));transform-origin:100% 50%;filter:brightness(calc(1 - var(--d)*.28))}
+.swph{position:absolute;inset:0;border-radius:0}
+.swb{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 16px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 40%,rgba(0,0,0,.85));color:#fff;--fg:#fff;--ink2:rgba(255,255,255,.75)}
+.swb .serif{font-size:24px!important;line-height:1.05}
+.swb .muted{color:rgba(255,255,255,.75)!important}
+.swb p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:rgba(255,255,255,.9)}
+.dk-btn.keep{background:#95E329;color:#1F3A08;box-shadow:none}
 </style>
 <script>(function(){function sc(cx,cy,r,n,b){let d='';for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,am=(a0+a1)/2;if(!i)d+=`M${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)}`;d+=`Q${(cx+(r+b)*Math.cos(am)).toFixed(1)} ${(cy+(r+b)*Math.sin(am)).toFixed(1)} ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)}`}return d+'Z'}
 const d=sc(50,50,33,9,13);const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='38%' cy='30%' r='75%'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#F4F7FF'/><stop offset='1' stop-color='#C9D5F2'/></radialGradient><radialGradient id='h' cx='35%' cy='28%' r='30%'><stop offset='0' stop-color='#fff' stop-opacity='.95'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><path d='${d}' fill='url(#g)'/><path d='${d}' fill='url(#h)'/></svg>`;
@@ -1182,7 +1200,7 @@ function render(){
 function appHTML(){
  const t=UI.tab;let body='';
  if(t==='diary')body=diaryHTML();else if(t==='discover')body=discoverHTML();else if(t==='saved')body=savedHTML();else body=profileHTML();
- const nreq=S.incoming.length;
+ const nreq=0;
  return `<div class="main" data-scroll="m-${t}-${UI.view}">${body}</div>
  <nav class="nav">
   <div class="ng"><button data-a="tab" data-t="diary" class="${t==='diary'?'on':''}" aria-label="Diary" aria-current="${t==='diary'?'page':'false'}">${ic('book',22)}<span class="nl">Diary</span></button><button data-a="tab" data-t="discover" class="${t==='discover'?'on':''}" aria-label="Discover" aria-current="${t==='discover'?'page':'false'}">${ic('compass',22)}<span class="nl">Discover</span>${nreq?`<span class="dot">${nreq}</span>`:''}</button></div>
@@ -1288,7 +1306,6 @@ function mapHTML(){
 /* ----- Discover ----- */
 function discoverHTML(){
  let h=topHTML('','Discover');
- S.incoming.forEach(id=>{const u=user(id);h+=`<div class="banner">${avatar(u)}<div class="grow small"><b>${esc(u.name)}</b> wants to see your food memories</div><button class="btn sm dark" data-a="approve" data-id="${id}">Approve</button><button class="btn sm" data-a="decline" data-id="${id}">Decline</button></div>`});
  h+=`<div class="seg"><button class="${UI.disc==='following'?'on':''}" data-a="disc" data-v="following">Following</button><button class="${UI.disc==='explore'?'on':''}" data-a="disc" data-v="explore">Explore</button></div>`;
  if(UI.disc==='following'){
   const fol=S.users.filter(u=>u.rel==='following'||u.rel==='connected');
@@ -1304,7 +1321,6 @@ function discoverHTML(){
   h+=`<div class="deck">${deck.slice(0,3).reverse().map((p,i,arr)=>swipeCard(p,arr.length-1-i)).join('')}</div>
   <div class="deckbar"><button class="dk-btn skip" data-a="exSkip" data-id="${deck[0].id}" aria-label="Skip">${ic('x',22)}</button><span class="tiny muted" style="text-align:center">Swipe left to skip, right to save.<br>Tap to see who posted it.</span><button class="dk-btn keep" data-a="exSave" data-id="${deck[0].id}" aria-label="Save to Want to try">${ic('bookmark',22)}</button></div>`;
  }else h+=`<div class="box deck-done"><b>You're all caught up</b><p class="small muted" style="margin-top:4px">${all.length?'Saved dishes wait for you in Saved.':'Nothing new right now.'}</p>${skip.length?`<button class="btn sm" style="margin-top:12px" data-a="exReset">${ic('redo',15)} See skipped again</button>`:''}</div>`;
- if(sug.length)h+=`<div class="sec"><h2>People to follow</h2></div><div class="list">${sug.map(u=>`<div class="li">${avatar(u)}<button class="grow" data-a="openUser" data-id="${u.id}"><div class="t">${esc(u.name)}</div><div class="s">@${esc(u.handle)} · ${esc(u.city)} · ${u.type==='private'?'Private profile':'Public'}</div></button>${relBtn(u)}</div>`).join('')}</div>`;
  return h;
 }
 function swipeCard(p,depth){
@@ -1990,12 +2006,14 @@ function seedNotifs(){return [
  {id:'n2',type:'follow',userId:'u6',text:'Dev started following you',date:yISO(3),read:false},
  {id:'n3',type:'request',userId:'u5',text:'Zoya asked to see your Friends memories',date:yISO(4),read:false},
  {id:'n4',type:'tag',userId:'u2',text:'Rohan tagged you at Basavanagudi Tiffin Room',date:yISO(26),read:true,ref:'d7'}]}
-const unread=()=>(S.notifs||[]).filter(n=>!n.read).length;
+const unread=()=>(S.notifs||[]).filter(n=>!n.read).length+(S.incoming||[]).length;
 function bellBtn(){const n=unread();return `<button class="icon" data-a="openNotifs" aria-label="Notifications${n?', '+n+' new':''}" style="position:relative">${ic('bell')}${n?`<span class="dot" style="top:-2px;right:-2px;border-color:var(--bg)">${n}</span>`:''}</button>`}
 function notifsOv(){
  const list=S.notifs||[];
  const b=list.length?`<div class="list">${list.map(n=>{const u=user(n.userId)||meU();return `<button class="li" data-a="${n.type==='request'?'openConn':n.ref?'openDish':'openUser'}" data-id="${n.ref||n.userId}" style="${n.read?'opacity:.75':''}">${avatar(u)}<div class="grow"><div class="t" style="font-weight:${n.read?500:700};font-size:14px">${esc(n.text)}</div><div class="s">${ago(n.date)}</div></div>${n.read?'':'<span class="pill red" style="padding:3px 7px">New</span>'}</button>`}).join('')}</div>`:`<div class="empty">${emptyArt(7)}<h2>All caught up</h2><p>Requests, likes and tags will show up here.</p></div>`;
- return [`<div class="ttl">Notifications</div>${list.some(n=>!n.read)?'<button class="btn sm" data-a="markRead">Mark all read</button>':''}`,b];
+ const rq=(S.incoming||[]).map(user).filter(Boolean);
+ const rh=`<div class="nsec"><span>Requests</span>${rq.length?`<em>${rq.length}</em>`:''}</div>`+(rq.length?`<div class="list rqlist">${rq.map(u=>`<div class="li rq">${avatar(u)}<button class="grow" data-a="openUser" data-id="${u.id}" style="text-align:left"><div class="t" style="font-size:14px"><b>${esc(u.name)}</b></div><div class="s">Wants to see your food memories</div></button><button class="btn sm rqok" data-a="approve" data-id="${u.id}">Approve</button><button class="btn sm rqno" data-a="decline" data-id="${u.id}" aria-label="Decline ${esc(u.name)}">${ic('x',15)}</button></div>`).join('')}</div>`:`<p class="small muted" style="margin:2px 4px 6px">No requests right now.</p>`)+(()=>{const sug=S.users.filter(u=>u.rel==='none'||u.rel==='requested');return sug.length?`<div class="nsec"><span>People to follow</span></div><div class="list rqlist">${sug.map(u=>`<div class="li">${avatar(u)}<button class="grow" data-a="openUser" data-id="${u.id}" style="text-align:left"><div class="t">${esc(u.name)}</div><div class="s">@${esc(u.handle)} · ${esc(u.city)} · ${u.type==='private'?'Private profile':'Public'}</div></button>${relBtn(u)}</div>`).join('')}</div>`:''})()+`<div class="nsec"><span>Activity</span></div>`;
+ return [`<div class="ttl">Notifications</div>${list.some(n=>!n.read)?'<button class="btn sm" data-a="markRead">Mark all read</button>':''}`,rh+b];
 }
 const emptyArt=i=>`<div class="av lg" style="margin:0 auto 14px;transform:rotate(-4deg)">${avSVG(i)}</div>`;
 function onThisDay(){
