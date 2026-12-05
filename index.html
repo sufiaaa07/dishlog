@@ -1871,9 +1871,9 @@ function fuzzyHas(text,q){
 
 
 /* orbiting food intro */
-const ORB=[[124,26,['vadapav','momos','chai','croissant','dosa'],1],[168,40,['pizza','biryani','filtercoffee','cheesecake','podiidli','frenchtoast','@star','@dot'],-1],[218,60,['coldbrew','pinkpasta','paratha','koliwada','caprese','berrypulao','@puff','@star','@dot','@puff'],1]];
+const ORB=[[124,26,['samosa','vadapav','momos','chai','croissant'],1],[168,40,['kunafa','panipuri','filtercoffee','babka','podiidli','mysorepak','@star','@dot'],-1],[218,60,['coldbrew','tresleches','paratha','sevpuri','crab','berrypulao','@puff','@star','@dot','@puff'],1]];
 const DECO={star:'<span class="odeco ost">✦</span>',dot:'<span class="odeco odot"></span>',puff:'<span class="odeco opuf"><span class="puff"></span></span>'};
-function orbitHTML(){return `<div class="orbit" aria-hidden="true">${ORB.map(([r,t,items,dir],ri)=>`<div class="oring" style="--rr:${r}px;--ot:${t}s;--dir:${dir}">${items.map((k,i)=>{const a=(360/items.length)*i+ri*17,sz=ri===0?54:ri===1?50:46;return `<span class="oit" style="--a:${a}deg"><span class="oup" style="--bd:-${(i*0.7)%3}s">${k[0]==='@'?DECO[k.slice(1)]:`<img class="ophoto" src="img/${k}.jpg" alt="" style="width:${sz}px;height:${sz}px">`}</span></span>`}).join('')}</div>`).join('')}<div class="ohero">${avatar({name:'',av:1})}</div></div>`}
+function orbitHTML(){return `<div class="orbit" aria-hidden="true">${ORB.map(([r,t,items,dir],ri)=>`<div class="oring" style="--rr:${r}px;--ot:${t}s;--dir:${dir}">${items.map((k,i)=>{const a=(360/items.length)*i+ri*17,sz=ri===0?54:ri===1?50:46;return `<span class="oit" style="--a:${a}deg"><span class="oup" style="--bd:-${(i*0.7)%3}s">${k[0]==='@'?DECO[k.slice(1)]:`<img src="${ART.url(k,1)}" alt="" style="width:${sz}px;height:${sz}px">`}</span></span>`}).join('')}</div>`).join('')}<div class="ohero">${avatar({name:'',av:1})}</div></div>`}
 /* ============ Splash ============ */
 const FLO_SPLASH=[['img/mango.svg',4,5,110,-14,0],['@samosa',66,3,104,16,.6],['img/jalebi.svg',62,24,96,10,1.2],['@chai',2,26,92,-10,.3],['img/jalebi.svg',4,60,88,-20,.9],['@samosa',70,58,86,-24,1.6],['img/mango.svg',56,78,96,24,.4],['@chai',12,80,84,8,1.1]];
 const FLO_OB=FLO_SPLASH.filter(f=>f[2]<20);
