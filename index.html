@@ -744,7 +744,6 @@ h1.big{line-height:1}
 .phone.dk .psk:not(.on) .pskin{box-shadow:inset 0 0 0 2px #171717,inset 0 0 0 3.5px var(--ink)}
 .phone .pass .psk:not(.on){background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55);--ink:rgba(255,255,255,.75)!important}
 .phone .pass .psk:not(.on) .pskin{box-shadow:none;border-style:dashed}
-.bgrid{align-items:center}
 .stamps{gap:12px 10px;align-items:center}
 .stamps .psk .bt{font-size:11px}
 .pass{background:#5D8FA6;background-image:none;box-shadow:none;--fg:#fff;color:#fff}
@@ -1669,7 +1668,7 @@ function questsHTML(G,compact){
 const INKS=['#2B4FD8','#1E9B5A','#E0362C','#7A4CD9','#1BA3D6','#D9502B','#4C5FA8'];
 const SHAPES=['rect','circ','oval','rect','circ','tag'];
 const STAMPPAL=[['#2F5BEA','#E6ECFF','#1D3FB8'],['#FF4B3E','#FFE6E3','#C42A1F'],['#FFC83D','#FFF6DA','#8A6300'],['#2FBF63','#E2F7E9','#17803D'],['#FF7AB8','#FFE8F3','#C2336F'],['#FF8A3D','#FFEEDF','#B4520E'],['#8B5CF6','#EFE8FF','#5B30C2']];
-function badgeHTML(b,i=0){const k=[...b.id].reduce((a,c)=>a+c.charCodeAt(0),0),ink=INKS[k%INKS.length],sh=SHAPES[(k+i)%SHAPES.length],tilt=((k*37)%11)-5;return `<button class="bdg psk ${sh} ${b.done?'on':''}" style="--ink:${ink};--tilt:${tilt}deg" data-a="badgeInfo" data-id="${b.id}" aria-label="${esc(b.t)}${b.done?', unlocked':', locked, '+b.c+' of '+b.g}"><span class="pskin"><small class="ptop">★ DISHLOG ★</small><span class="bi">${b.e}</span><span class="bt">${b.t}</span>${b.done?`<small class="pbot">${b.g>1?b.g+' ✓':'EARNED'}</small>`:`<span class="bp"><i style="width:${Math.round(b.c/b.g*100)}%"></i></span>`}</span></button>`}
+function badgeHTML(b,i=0){const k=[...b.id].reduce((a,c)=>a+c.charCodeAt(0),0)%STAMPPAL.length,[c,pale,ink]=STAMPPAL[k];return `<button class="bdg stampx ${b.done?'on':''}" style="--sc:${c};--sp:${pale};--si:${ink}" data-a="badgeInfo" data-id="${b.id}" aria-label="${esc(b.t)}${b.done?', unlocked':', locked, '+b.c+' of '+b.g}"><span class="sin"><span class="sart"><span class="bi">${b.e}</span><i class="sdots"></i></span><span class="bt">${b.t}</span>${b.done?'':`<span class="bp"><i style="width:${Math.round(b.c/b.g*100)}%"></i></span>`}</span></button>`}
 const STAMPC=['#FF4B4B','#3D6BFF','#1FA855','#FF8DC7','#FF6B2C','#8B5CF6','#C8A200'];
 function stamp(label,sub,on,i){const ink=INKS[i%INKS.length],sh=SHAPES[i%SHAPES.length],tilt=on?((i*37)%11)-5:0;return `<div class="psk ${sh} ${on?'on':''}" style="--ink:${ink};--tilt:${tilt}deg"><span class="pskin"><small class="ptop">${on?'✈ ARRIVAL ✈':'NOT YET'}</small><b class="bt">${esc(label)}</b><small class="pbot">${on?esc(sub).toUpperCase():'· · ·'}</small></span></div>`}
 function passportHTML(G){
