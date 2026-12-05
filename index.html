@@ -2247,7 +2247,7 @@ const A={
  pickPhoto:()=>{UI.retry=null;$('#file').click()},
  retryPhoto:ds=>{UI.log.photos.splice(+ds.i,1);renderLogPhotos();$('#file').click()},
  rmPhoto:ds=>{UI.log.photos.splice(+ds.i,1);renderLogPhotos()},
- samplePhoto:()=>{const L=UI.log,used=L.photos.length;const k=used?(CATART[L.cat]||['generic'])[used%(CATART[L.cat]||['generic']).length]:artFor(L.name||(L.dishId&&dish(L.dishId)?dish(L.dishId).name:''),L.cat);L.photos.push({status:'ok',mock:{art:k,h:30}});renderLogPhotos()},
+ samplePhoto:()=>{const L=UI.log,SP=['chicken65','brownie','treslecheslime'];const have=L.photos.map(p=>p.mock&&p.mock.img);const k=SP.find(x=>!have.includes(x))||SP[L.photos.length%SP.length];L.photos.push({status:'ok',mock:{img:k,h:30}});renderLogPhotos()},
  saveLog:()=>saveLog(),
  dupRevisit:()=>{const id=UI.modal.id;UI.modal=null;UI.log.dishId=id;UI.log.mode='revisit';saveLog()},
  dupSeparate:()=>{UI.modal=null;UI.log.separate=true;saveLog()},
