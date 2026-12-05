@@ -698,6 +698,7 @@ h1.big,.pname,.awards h2{letter-spacing:-.025em}
 @keyframes ospin{to{transform:rotate(360deg)}}
 @keyframes obob{50%{translate:0 -7px;scale:1.06}}
 .oup img{display:block}
+.ophoto{border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.35)}
 .odeco{display:block}
 .ost{font-size:22px;color:#FFC83D;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.15)}
 .odot{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9CF5B5,#34C759 60%,#1F9E42)}
@@ -774,7 +775,9 @@ const CATDOT={'Breakfast':'#FFC83D','Starters':'#F9A27E','Mains':'#FF3B30','Stre
 const CATICON={'':'🍽️','Breakfast':'🍳','Starters':'🥟','Mains':'🍛','Street food':'🌮','Desserts':'🍰','Drinks':'🥤','Coffee & tea':'☕'};
 const REACT={loved:{e:'😍',l:'Loved it',cls:'red'},fine:{e:'🙂',l:'It was fine',cls:'amb'},nope:{e:'😕',l:'Not for me',cls:''}};
 const VIS={private:{ic:'lock',l:'Only me',d:'Only you can see this memory, its photos, note and location.'},connections:{ic:'users',l:'Friends',d:'Only people you have approved or connected with can see it.'},public:{ic:'globe',l:'Everyone',d:'Anyone can see it, including in Discover.'}};
-const CITYLIST=['Mumbai','Bengaluru','Delhi','Pune','Hyderabad','Chennai','Kolkata'];
+const CITYLIST=['Mumbai','Bengaluru','Delhi','Pune','Hyderabad','Chennai','Kolkata','London','Paris','Rome','New York','Tokyo','Dubai','Singapore','Istanbul','Sydney','Toronto','Barcelona','Bangkok'];
+const CITYCOUNTRY={Mumbai:'India',Bengaluru:'India',Delhi:'India',Pune:'India',Hyderabad:'India',Chennai:'India',Kolkata:'India',Goa:'India',Jaipur:'India',London:'UK',Paris:'France',Rome:'Italy',Milan:'Italy','New York':'USA',Tokyo:'Japan',Dubai:'UAE',Singapore:'Singapore',Istanbul:'Türkiye',Sydney:'Australia',Toronto:'Canada',Barcelona:'Spain',Bangkok:'Thailand'};
+const countryOf=sp=>sp&&(sp.country||CITYCOUNTRY[sp.city])||'';
 const MYLOC={Mumbai:{x:53,y:64},Bengaluru:{x:50,y:56},Delhi:{x:52,y:50}};
 const DIR=[
  {id:'s1',name:"Café Rustom's",area:'Fort',city:'Mumbai',cuisine:'Irani café',price:'₹',x:54,y:80},
@@ -794,7 +797,7 @@ const DIR=[
  {id:'s15',name:'Bohri Mohalla Grills',area:'Bhendi Bazaar',city:'Mumbai',cuisine:'Mughlai',price:'₹',x:51,y:70},
  {id:'s16',name:'Sunday Kunafa Bar',area:'Indiranagar',city:'Bengaluru',cuisine:'Desserts',price:'₹₹',x:68,y:46},
  {id:'s17',name:'Cyber Hub Biryani House',area:'Gurugram',city:'Delhi',cuisine:'Hyderabadi',price:'₹₹',x:24,y:86},
- {id:'s18',name:'Matunga Udupi Hotel',area:'Matunga',city:'Mumbai',cuisine:'South Indian',price:'₹',x:52,y:50}
+ {id:'s18',name:'Matunga Udupi Hotel',area:'Matunga',city:'Mumbai',cuisine:'South Indian',price:'₹',x:52,y:50},{id:'s19',name:'Olive & Oregano',area:'Trastevere',city:'Rome',country:'Italy',cuisine:'Italian',price:'€€',x:44,y:52},{id:'s20',name:'Sunny Side Café',area:'Shoreditch',city:'London',country:'UK',cuisine:'Brunch',price:'££',x:58,y:40},{id:'s21',name:'Dumpling Lane',area:'Shibuya',city:'Tokyo',country:'Japan',cuisine:'Japanese',price:'¥¥',x:50,y:46}
 ];
 
 /* ============ Sample data ============ */
@@ -822,7 +825,12 @@ function sample(me){
   P('p11','u4','Bheja fry','s15','Mains','loved','2026-10-24','Not for everyone. Absolutely for me.','🍳',18,'connections',6),
   P('p12','u4','Pani puri','s14','Street food','loved','2026-10-26','Ask for extra meetha.','🥙',95,'public',13),
   P('p13','u5','Sev puri','s14','Street food','fine','2026-10-23','Good, a little too sweet today.','🥗',70,'public',4),
-  P('p14','u5','Filter coffee','s18','Coffee & tea','loved','2026-10-16','Best ₹40 in Matunga.','☕',30,'public',15)
+  P('p14','u5','Filter coffee','s18','Coffee & tea','loved','2026-10-16','Best ₹40 in Matunga.','☕',30,'public',15),
+  P('p15','u6','Berry French toast','s20','Breakfast','loved',yISO(2),'Thick brioche, berries and a cloud of cream. Weekend sorted.','🍞',30,'public',27),
+  P('p16','u3','Margherita pizza','s19','Mains','loved',yISO(4),'Wood-fired, blistered crust, fresh basil. Simple and perfect.','🍕',20,'public',34),
+  P('p17','u1','Pink sauce penne','s19','Mains','loved',yISO(6),'Creamy, a little tangy, and the garlic bread is a must.','🍝',30,'public',19),
+  P('p18','u5','Hyderabadi chicken biryani','s17','Mains','loved',yISO(3),'Fragrant, fall-apart chicken and a cooling raita. Order the full plate.','🍛',30,'public',29),
+  P('p19','u2','Pan-fried gyoza','s21','Starters','loved',yISO(9),'Crispy bottoms, juicy inside. Tiny place, worth the queue.','🥟',8,'public',21)
  ];
  const dishes=[
   ['d1','Bun maska & Irani chai','s1','Breakfast',true],['d2','Berry pulao','s1','Mains',false],
@@ -830,13 +838,13 @@ function sample(me){
   ['d5','Vada pav','s3','Street food',true],['d6','Bombil fry','s5','Mains',false],
   ['d7','Filter coffee','s6','Coffee & tea',true],['d8','Benne masala dosa','s6','Breakfast',false],
   ['d9','Andhra meals','s8','Mains',false],['d10','Aloo paratha with white butter','s9','Breakfast',true],
-  ['d11','Tres leches','s10','Desserts',false],['d12','Almond croissant','s4','Breakfast',false],
-  ['d13','Cold brew tonic','s7','Drinks',false],['d14','Sol kadhi','s5','Drinks',false],['d16','Ghee podi idli','s12','Breakfast',false]
+  ['d11','Strawberry cheesecake','s10','Desserts',false],['d12','Almond croissant','s4','Breakfast',false],
+  ['d13','Cold brew tonic','s7','Drinks',false],['d14','Sol kadhi','s5','Drinks',false],['d16','Ghee podi idli','s12','Breakfast',false],['d17','Pink sauce penne','s19','Mains',true],['d18','White sauce penne','s19','Mains',false],['d19','Caprese sandwich','s20','Breakfast',false]
  ].map(([id,name,spotId,cat,fav],i)=>({id,name,spotId,cat,fav,created:i}));
  const visits=[],exps=[];let c=0;
  const V=(id,spotId,date,friends,list)=>{visits.push({id,spotId,date,friends});list.forEach(([dishId,reaction,emoji,h,note,vis])=>exps.push({id:'e'+(++c),dishId,visitId:id,date,reaction,photos:emoji?[{emoji,h}]:[],note,vis,created:c}))};
  V('v8','s9','2026-01-26',[],[['d10','loved','🫓',38,'Worth the 40 minute queue. Extra butter.','public']]);
- V('v9','s10','2026-01-27',[],[['d11','fine','🍰',48,'Too sweet for me. Mum loved it though.','private']]);
+ V('v9','s10','2026-01-27',[],[['d11','loved','🍰',48,'Silky, not too sweet, and that strawberry sauce. Mum loved it.','private']]);
  V('v1','s1','2026-03-14',['u1'],[['d1','loved','🍞',36,'Rainy Saturday with Aisha. Dunked till it fell apart.','connections'],['d2','fine','🍛',30,'Nice, but I prefer it a little spicier.','connections']]);
  V('v4','s6','2026-04-02',['u2'],[['d7','loved','☕',26,'Strong, frothy and served in a steel dabara.','public'],['d8','loved','🫓',42,'Crisp edges, butter pooling in the middle.','connections']]);
  V('v7','s8','2026-04-03',['u2'],[['d9','fine','🍱',22,'Unlimited refills. Too much rice for one person!','connections']]);
@@ -850,6 +858,8 @@ function sample(me){
  V('v12','s6','2026-10-05',['u2'],[['d7','loved','☕',24,'Third visit. Back to perfect.','connections']]);
  V('v13','s7',yISO(15),[],[['d13','loved','🍹',28,'Rohan was right about the orange peel.','connections']]);
  V('v17','s3',yISO(8),['u1'],[['d5','loved','🍔',40,'Took Aisha. She finally gets the hype.','connections']]);
+ V('v18','s19',yISO(3),['u1'],[['d17','loved','🍝',30,'First night in Rome. Creamy, tangy, mopped it all up with the garlic bread.','connections'],['d18','fine','🍝',50,'Good, but needed more salt and pepper.','connections']]);
+ V('v19','s20',yISO(5),[],[['d19','loved','🥪',100,'Pesto, mozzarella and heirloom tomatoes on sourdough. Sunny London lunch.','public']]);
  V('v16','s12',yISO(1),['u2'],[['d16','loved','🍙',50,'Dev was right, get there before 9. Crisp edges, so much ghee.','connections']]);
  const saved=[
   {id:'sv1',type:'dish',name:'Butter garlic crab',spotId:'s11',cat:'Mains',photo:{emoji:'🦀',h:12},source:{userId:'u1',postId:'p1'},status:'want',added:'2026-10-28'},
@@ -871,7 +881,13 @@ function emptyState(me){const s=sample(me);s.customSpots=[];s.notifs=[];s.dishes
 /* ============ State ============ */
 const KEY='dishlog-proto-v1';
 let S=load()||{onboarded:false};
-setTimeout(()=>{if(S.onboarded){artify(S);save();render()}},0);
+function addPhotoSeed(st){if(st.photoSeed>=2)return st;try{const f=sample(st.me),has=(arr,id)=>(arr||[]).some(x=>x.id===id);
+ const d11=(st.dishes||[]).find(d=>d.id==='d11'&&d.name==='Tres leches');if(d11)d11.name='Strawberry cheesecake';
+ ['p15','p16','p17','p18','p19'].forEach(id=>{if(!has(st.posts,id))st.posts.unshift(f.posts.find(x=>x.id===id))});
+ if(st.dishes&&st.dishes.length){['d17','d18','d19'].forEach(id=>{if(!has(st.dishes,id))st.dishes.push(f.dishes.find(x=>x.id===id))});
+ ['v18','v19'].forEach(id=>{if(!has(st.visits,id)){st.visits.push(f.visits.find(x=>x.id===id));f.exps.filter(e=>e.visitId===id).forEach(e=>st.exps.push({...e,id:'x'+id+e.dishId}))}})}}catch(e){}
+ st.photoSeed=2;return st}
+setTimeout(()=>{if(S.onboarded){addPhotoSeed(S);artify(S);save();render()}},0);
 function load(){try{const j=localStorage.getItem(KEY);return j?JSON.parse(j):null}catch(e){return null}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!UI.warned){UI.warned=1;toast("Couldn't store changes on this device. They'll last until you close the tab.")}}}
 const UI={tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',showFilters:false,stack:[],modal:null,mapCity:'',mapSel:'',disc:'following',savedSeg:'want',search:{q:'',scope:'all',react:'',fav:false,cuisine:'',city:''},log:null,form:{},ob:0};
@@ -1194,7 +1210,7 @@ function profileHTML(){
   <div class="row" style="justify-content:center;margin-top:10px">${m.profileType==='private'?`<span class="pill">${ic('lock',12)} Private profile</span>`:`<span class="pill">${ic('globe',12)} Public profile</span>`}<button class="btn sm" data-a="editProfile">${ic('edit',14)} Edit</button></div></div>
  <div class="statg"><div><b>${nd}</b><span>Dishes</span></div><div><b>${nv}</b><span>Visits</span></div><div><b>${ns}</b><span>Spots</span></div><div><b>${nc}</b><span>Cities</span></div></div>
  ${(()=>{const G=game(),got=G.badges.filter(b=>b.done);return `<div class="sec"><h2>Progress</h2><button class="tiny" style="font-weight:700;color:var(--lime)" data-a="openGame" data-v="badges">See all</button></div>${lvlCard(G,true)}
- <div class="row" style="gap:8px;margin-top:4px"><button class="btn sm" style="flex:1" data-a="openGame" data-v="passport">🛂 Passport · ${G.cities+G.cuis}</button><button class="btn sm" style="flex:1" data-a="openGame" data-v="league">🏅 Friends league</button></div>`})()}
+ <div class="row" style="gap:8px;margin-top:4px"><button class="btn sm" style="flex:1" data-a="openGame" data-v="passport">🛂 Passport · ${G.countries+G.cities+G.cuis}</button><button class="btn sm" style="flex:1" data-a="openGame" data-v="league">🏅 Friends league</button></div>`})()}
  <div class="sec"><h2>Privacy</h2></div>
  <div class="box">
   <div style="font-weight:600;margin-bottom:6px">Profile type</div>
@@ -1577,10 +1593,11 @@ const ART=(()=>{
 })();
 
 const ARTOF={'Bun maska & Irani chai':'bunmaska','Berry pulao':'berrypulao','Neer dosa & chicken sukka':'neerdosa','Prawn koliwada':'koliwada','Vada pav':'vadapav','Bombil fry':'bombil','Filter coffee':'filtercoffee','Benne masala dosa':'bennedosa','Andhra meals':'andhrameals','Aloo paratha with white butter':'paratha','Tres leches':'tresleches','Almond croissant':'croissant','Cold brew tonic':'coldbrew','Sol kadhi':'solkadhi','Mawa cake':'mawacake','Ghee podi idli':'podiidli','Butter garlic crab':'crab','Kheema pav':'kheema','Masala chai & khari':'chaikhari','Mysore pak':'mysorepak','Pistachio kunafa':'kunafa','Chocolate babka':'babka','Chicken momos':'momos','Bheja fry':'bhejafry','Pani puri':'panipuri','Sev puri':'sevpuri','Ragi mudde':'ragi'};
+const PHOTOOF={'Butter garlic crab':'crab','Kheema pav':'kheemapav','Mysore pak':'mysorepak','Ragi mudde':'ragi','Pistachio kunafa':'kunafa','Chocolate babka':'babka','Bheja fry':'bhejafry','Pani puri':'panipuri','Sev puri':'sevpuri','Berry pulao':'berrypulao','Neer dosa & chicken sukka':'neerdosa','Prawn koliwada':'koliwada','Bombil fry':'bombil','Andhra meals':'andhrameals','Aloo paratha with white butter':'paratha','Ghee podi idli':'podiidli','Cold brew tonic':'coldbrew','Sol kadhi':'solkadhi','Mawa cake':'mawacake','Benne masala dosa':'dosa','Hyderabadi chicken biryani':'biryani','Vada pav':'vadapav','Chicken momos':'momos','Pan-fried gyoza':'momos','Filter coffee':'filtercoffee','Almond croissant':'croissant','Strawberry cheesecake':'cheesecake','Bun maska & Irani chai':'chai','Masala chai & khari':'chaikhari','Pink sauce penne':'pinkpasta','White sauce penne':'whitepasta','Caprese sandwich':'caprese','Berry French toast':'frenchtoast','Margherita pizza':'pizza'};
 const ARTKW=[['samosa',/samosa/],['vadapav',/vada ?pav|pav bhaji/],['panipuri',/pani ?puri|golgappa|puchka/],['sevpuri',/sev ?puri|bhel|dahi puri|chaat/],['momos',/momo|dumpling|dim sum/],['podiidli',/idli/],['neerdosa',/neer|appam/],['bennedosa',/dosa/],['filtercoffee',/filter|kaapi|coffee|cappuccino|latte/],['coldbrew',/cold brew|iced|tonic|mojito|lemonade/],['chai',/chai|tea/],['solkadhi',/kadhi|lassi|sharbat|juice|milkshake/],['berrypulao',/pulao|biryani|rice/],['andhrameals',/meals|thali/],['paratha',/paratha|roti|naan|kulcha/],['kheema',/kheema|keema|curry|masala|gravy|butter chicken|dal/],['crab',/crab|lobster/],['koliwada',/prawn|shrimp|koliwada/],['bombil',/fish|bombil|pomfret|surmai/],['croissant',/croissant|puff|danish/],['babka',/babka|bread|toast|brownie/],['mawacake',/cake|muffin|cupcake/],['tresleches',/pastry|cheesecake|tres|slice/],['kunafa',/kunafa|baklava/],['mysorepak',/pak|barfi|ladoo|laddu|halwa|sweet/],['bunmaska',/bun|maska|pav/]];
 const CATART={'Breakfast':['bennedosa','podiidli','paratha','bunmaska'],'Starters':['koliwada','momos','samosa'],'Mains':['berrypulao','andhrameals','kheema','crab'],'Street food':['vadapav','panipuri','sevpuri','samosa'],'Desserts':['tresleches','kunafa','mawacake','babka'],'Drinks':['coldbrew','solkadhi'],'Coffee & tea':['filtercoffee','chai','chaikhari']};
 function artFor(name,cat){if(ARTOF[name])return ARTOF[name];const n=String(name||'').toLowerCase();for(const [k,re] of ARTKW)if(re.test(n))return k;const pool=CATART[cat]||['generic'];return pool[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%pool.length]}
-function artify(st){const fix=(p,name,cat)=>p&&p.emoji!=null&&!p.src?{art:artFor(name,cat),h:p.h}:p;
+function artify(st){const fix=(p,name,cat)=>p&&!p.src&&!p.data&&PHOTOOF[name]?{img:PHOTOOF[name],h:p.h}:p&&p.emoji!=null&&!p.src?{art:artFor(name,cat),h:p.h}:p;
  (st.posts||[]).forEach(p=>p.photo=fix(p.photo,p.dish,p.cat));
  (st.saved||[]).forEach(s=>s.photo=fix(s.photo,s.name,s.cat));
  (st.exps||[]).forEach(e=>{const d=(st.dishes||[]).find(x=>x.id===e.dishId);if(d&&e.photos)e.photos=e.photos.map(p=>fix(p,d.name,d.cat))});return st}
@@ -1613,12 +1630,13 @@ function addDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+
 function game(){
  const G={n:S.exps.length,cat:{},notes:0,photos:0,nope:0,per:{},withFr:0,tried:0};
  const ex=S.exps.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.created||0)-(b.created||0));
- const sSpot=new Set,sCity=new Set,sCat=new Set,sCuis=new Set,re={},spV={};let xp=0;
+ const sSpot=new Set,sCity=new Set,sCountry=new Set,sCat=new Set,sCuis=new Set,re={},spV={};let xp=0;
  ex.forEach(e=>{const d=dish(e.dishId);if(!d)return;const sp=spot(d.spotId);const r=[['Logged a dish',10]];
   if(e.photos&&e.photos.length){r.push(['Photo',5]);G.photos+=e.photos.length}
   if(e.note){r.push(['Note',5]);G.notes++}
   if(!sSpot.has(sp.id)){sSpot.add(sp.id);r.push(['New spot',15])}
   if(sp.city&&!sCity.has(sp.city)){sCity.add(sp.city);r.push(['New city',40])}
+  const co=countryOf(sp);if(co&&!sCountry.has(co)){sCountry.add(co);if(sCountry.size>1)r.push(['New country',60])}
   if(sp.cuisine&&!sCuis.has(sp.cuisine)){sCuis.add(sp.cuisine);r.push(['New cuisine',10])}
   if(d.cat&&!sCat.has(d.cat)){sCat.add(d.cat);r.push(['New category',10])}
   re[d.id]=(re[d.id]||0)+1;if(re[d.id]===3)r.push(['Regular',10]);
@@ -1626,7 +1644,7 @@ function game(){
   const x=r.reduce((a,b)=>a+b[1],0);G.per[e.id]={xp:x,r};xp+=x});
  S.visits.forEach(v=>{spV[v.spotId]=(spV[v.spotId]||0)+1;if(v.friends&&v.friends.length)G.withFr++});
  S.saved.forEach(s=>{xp+=2;if(s.status==='tried'){xp+=20;G.tried++}});xp+=S.collections.length*10;
- G.spots=sSpot.size;G.cities=sCity.size;G.cuis=sCuis.size;G.cityList=[...sCity];G.cuisList=[...sCuis];
+ G.spots=sSpot.size;G.countries=sCountry.size;G.countryList=[...sCountry];G.cities=sCity.size;G.cuis=sCuis.size;G.cityList=[...sCity];G.cuisList=[...sCuis];
  G.maxRe=Math.max(0,...Object.values(re));G.maxSpot=Math.max(0,...Object.values(spV));
  // weekly streak
  const wk=new Set(S.exps.map(e=>weekStart(e.date))),cur=weekStart(todayISO());
@@ -1668,14 +1686,17 @@ const SHAPES=['rect','circ','oval','rect','circ','tag'];
 const STAMPPAL=[['#2F5BEA','#E6ECFF','#1D3FB8'],['#FF4B3E','#FFE6E3','#C42A1F'],['#FFC83D','#FFF6DA','#8A6300'],['#2FBF63','#E2F7E9','#17803D'],['#FF7AB8','#FFE8F3','#C2336F'],['#FF8A3D','#FFEEDF','#B4520E'],['#8B5CF6','#EFE8FF','#5B30C2']];
 function badgeHTML(b,i=0){const k=[...b.id].reduce((a,c)=>a+c.charCodeAt(0),0)%STAMPPAL.length,[c,pale,ink]=STAMPPAL[k];return `<button class="bdg stampx ${b.done?'on':''}" style="--sc:${c};--sp:${pale};--si:${ink}" data-a="badgeInfo" data-id="${b.id}" aria-label="${esc(b.t)}${b.done?', unlocked':', locked, '+b.c+' of '+b.g}"><span class="sin"><span class="sart"><span class="bi">${b.e}</span><i class="sdots"></i></span><span class="bt">${b.t}</span>${b.done?'':`<span class="bp"><i style="width:${Math.round(b.c/b.g*100)}%"></i></span>`}</span></button>`}
 const STAMPC=['#FF4B4B','#3D6BFF','#1FA855','#FF8DC7','#FF6B2C','#8B5CF6','#C8A200'];
-function stamp(label,sub,on,i){const ink=INKS[i%INKS.length],sh=SHAPES[i%SHAPES.length],tilt=on?((i*37)%11)-5:0;return `<div class="psk ${sh} ${on?'on':''}" style="--ink:${ink};--tilt:${tilt}deg"><span class="pskin"><small class="ptop">${on?'✈ ARRIVAL ✈':'NOT YET'}</small><b class="bt">${esc(label)}</b><small class="pbot">${on?esc(sub).toUpperCase():'· · ·'}</small></span></div>`}
+function stamp(label,sub,on,i,top){const ink=INKS[i%INKS.length],sh=SHAPES[i%SHAPES.length],tilt=on?((i*37)%11)-5:0;return `<div class="psk ${sh} ${on?'on':''}" style="--ink:${ink};--tilt:${tilt}deg"><span class="pskin"><small class="ptop">${on?'✈ '+esc(top||'ARRIVAL').toUpperCase()+' ✈':'NOT YET'}</small><b class="bt">${esc(label)}</b><small class="pbot">${on?esc(sub).toUpperCase():'· · ·'}</small></span></div>`}
 function passportHTML(G){
- const firstCity={},firstCuis={};S.exps.slice().sort((a,b)=>a.date<b.date?-1:1).forEach(e=>{const d=dish(e.dishId);if(!d)return;const sp=spot(d.spotId);if(sp.city&&!firstCity[sp.city])firstCity[sp.city]=e.date;if(sp.cuisine&&!firstCuis[sp.cuisine])firstCuis[sp.cuisine]=e.date});
- const cities=[...new Set([...Object.keys(firstCity),...CITYLIST])];
- const cuis=[...new Set([...Object.keys(firstCuis),...DIR.map(s=>s.cuisine)])];
- return `<div class="pass"><div class="row between"><div><div class="eyebrow" style="color:#776E66">Food passport</div><h2 style="font-size:24px">${esc(S.me.name.split(' ')[0])}'s stamps</h2></div><div class="pnum"><b>${G.cities+G.cuis}</b><small>stamps</small></div></div>
-  <div class="label" style="margin-top:12px">Cities · ${G.cities}/${cities.length}</div><div class="stamps">${cities.map((c,i)=>stamp(c,firstCity[c]?fmtShort(firstCity[c])+' '+firstCity[c].slice(2,4):'',!!firstCity[c],i)).join('')}</div>
-  <div class="label" style="margin-top:14px">Cuisines · ${G.cuis}/${cuis.length}</div><div class="stamps">${cuis.map((c,i)=>stamp(c,firstCuis[c]?fmtShort(firstCuis[c]):'',!!firstCuis[c],i+3)).join('')}</div></div>`;
+ const first={city:{},country:{},cuis:{}},cityCo={};S.exps.slice().sort((a,b)=>a.date<b.date?-1:1).forEach(e=>{const d=dish(e.dishId);if(!d)return;const sp=spot(d.spotId),co=countryOf(sp);if(sp.city&&!first.city[sp.city]){first.city[sp.city]=e.date;cityCo[sp.city]=co}if(co&&!first.country[co])first.country[co]=e.date;if(sp.cuisine&&!first.cuis[sp.cuisine])first.cuis[sp.cuisine]=e.date});
+ const dt=d=>fmtShort(d)+' '+d.slice(2,4),row=(o,sub,off,top)=>Object.entries(o).sort((a,b)=>a[1]<b[1]?1:-1).map(([k,d],i)=>stamp(k,sub(k,d),true,i+off,top&&top(k))).join('');
+ const nC=Object.keys(first.country).length,nCi=Object.keys(first.city).length,nCu=Object.keys(first.cuis).length,tot=nC+nCi+nCu;
+ return `<div class="pass"><div class="row between"><div><div class="eyebrow" style="color:#776E66">Food passport</div><h2 style="font-size:24px">${esc(S.me.name.split(' ')[0])}'s stamps</h2></div><div class="pnum"><b>${tot}</b><small>stamps</small></div></div>
+  ${tot?'':`<p class="small" style="margin-top:12px;opacity:.85">Log a dish somewhere new and a stamp lands here.</p>`}
+  ${nC?`<div class="label" style="margin-top:12px">Countries · ${nC}</div><div class="stamps">${row(first.country,(k,d)=>dt(d),5)}</div>`:''}
+  ${nCi?`<div class="label" style="margin-top:14px">Cities · ${nCi}</div><div class="stamps">${row(first.city,(k,d)=>dt(d),0,k=>cityCo[k]||'')}</div>`:''}
+  ${nCu?`<div class="label" style="margin-top:14px">Cuisines · ${nCu}</div><div class="stamps">${row(first.cuis,(k,d)=>fmtShort(d),3)}</div>`:''}
+  <p class="tiny" style="margin-top:14px;opacity:.8;text-align:center">New cities and countries get a stamp the first time you log a dish there.</p></div>`;
 }
 function leagueHTML(G){
  const rows=[{u:user('u1'),xp:146},{u:user('u6'),xp:118},{u:user('u3'),xp:72},{u:user('u2'),xp:40},{u:user('u5'),xp:22}].filter(r=>r.u).concat([{me:1,u:meU(),xp:G.weekXP}]).sort((a,b)=>b.xp-a.xp);
@@ -1826,9 +1847,9 @@ function fuzzyHas(text,q){
 
 
 /* orbiting food intro */
-const ORB=[[124,26,['samosa','vadapav','momos','chai','croissant'],1],[168,40,['kunafa','panipuri','filtercoffee','babka','podiidli','mysorepak','@star','@dot'],-1],[218,60,['coldbrew','tresleches','paratha','sevpuri','crab','berrypulao','@puff','@star','@dot','@puff'],1]];
+const ORB=[[124,26,['vadapav','momos','chai','croissant','dosa'],1],[168,40,['pizza','biryani','filtercoffee','cheesecake','podiidli','frenchtoast','@star','@dot'],-1],[218,60,['coldbrew','pinkpasta','paratha','koliwada','caprese','berrypulao','@puff','@star','@dot','@puff'],1]];
 const DECO={star:'<span class="odeco ost">✦</span>',dot:'<span class="odeco odot"></span>',puff:'<span class="odeco opuf"><span class="puff"></span></span>'};
-function orbitHTML(){return `<div class="orbit" aria-hidden="true">${ORB.map(([r,t,items,dir],ri)=>`<div class="oring" style="--rr:${r}px;--ot:${t}s;--dir:${dir}">${items.map((k,i)=>{const a=(360/items.length)*i+ri*17,sz=ri===0?54:ri===1?50:46;return `<span class="oit" style="--a:${a}deg"><span class="oup" style="--bd:-${(i*0.7)%3}s">${k[0]==='@'?DECO[k.slice(1)]:`<img src="${ART.url(k,1)}" alt="" style="width:${sz}px;height:${sz}px">`}</span></span>`}).join('')}</div>`).join('')}<div class="ohero">${avatar({name:'',av:1})}</div></div>`}
+function orbitHTML(){return `<div class="orbit" aria-hidden="true">${ORB.map(([r,t,items,dir],ri)=>`<div class="oring" style="--rr:${r}px;--ot:${t}s;--dir:${dir}">${items.map((k,i)=>{const a=(360/items.length)*i+ri*17,sz=ri===0?54:ri===1?50:46;return `<span class="oit" style="--a:${a}deg"><span class="oup" style="--bd:-${(i*0.7)%3}s">${k[0]==='@'?DECO[k.slice(1)]:`<img class="ophoto" src="img/${k}.jpg" alt="" style="width:${sz}px;height:${sz}px">`}</span></span>`}).join('')}</div>`).join('')}<div class="ohero">${avatar({name:'',av:1})}</div></div>`}
 /* ============ Splash ============ */
 const FLO_SPLASH=[['img/mango.svg',4,5,110,-14,0],['@samosa',66,3,104,16,.6],['img/jalebi.svg',62,24,96,10,1.2],['@chai',2,26,92,-10,.3],['img/jalebi.svg',4,60,88,-20,.9],['@samosa',70,58,86,-24,1.6],['img/mango.svg',56,78,96,24,.4],['@chai',12,80,84,8,1.1]];
 const FLO_OB=FLO_SPLASH.filter(f=>f[2]<20);
