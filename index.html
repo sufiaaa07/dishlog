@@ -875,6 +875,16 @@ h1.big{line-height:1}
 @keyframes ctkIn{0%{opacity:0;transform:translateY(120px) rotate(-10deg) scale(.7)}100%{opacity:1;transform:none}}
 @keyframes ctkStamp{0%{opacity:0;transform:rotate(12deg) scale(2.6)}100%{opacity:1;transform:rotate(12deg) scale(1)}}
 @keyframes ctkUp{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:none}}
+
+/* stamping animation */
+.psk.stamping{animation:stampSlam .48s cubic-bezier(.5,0,.6,1.4) var(--sd,0ms) both}
+.psk.stamping.hero{animation:stampHero .62s cubic-bezier(.5,0,.6,1.5) var(--sd,0ms) both;z-index:3}
+@keyframes stampSlam{0%{opacity:0;transform:rotate(calc(var(--tilt,0deg) - 18deg)) scale(2.2) translateY(-18px);filter:drop-shadow(0 30px 24px rgba(0,0,0,.35))}70%{opacity:1;transform:rotate(var(--tilt,0deg)) scale(.92)}100%{opacity:1;transform:rotate(var(--tilt,0deg)) scale(1)}}
+@keyframes stampHero{0%{opacity:0;transform:rotate(calc(var(--tilt,0deg) + 25deg)) scale(3.2) translateY(-40px);filter:drop-shadow(0 40px 30px rgba(0,0,0,.4))}62%{opacity:1;transform:rotate(var(--tilt,0deg)) scale(.86)}82%{transform:rotate(var(--tilt,0deg)) scale(1.06)}100%{opacity:1;transform:rotate(var(--tilt,0deg)) scale(1)}}
+.pass.thud{animation:passThud .4s ease}
+@keyframes passThud{0%,100%{transform:none}20%{transform:translate(2px,3px)}40%{transform:translate(-3px,-1px)}60%{transform:translate(2px,-2px)}80%{transform:translate(-1px,1px)}}
+.inkring{position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--ink);opacity:.7;pointer-events:none;animation:inkRing .6s ease-out forwards}
+@keyframes inkRing{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.7);opacity:0}}
 </style>
 <script>(function(){function sc(cx,cy,r,n,b){let d='';for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,am=(a0+a1)/2;if(!i)d+=`M${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)}`;d+=`Q${(cx+(r+b)*Math.cos(am)).toFixed(1)} ${(cy+(r+b)*Math.sin(am)).toFixed(1)} ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)}`}return d+'Z'}
 const d=sc(50,50,33,9,13);const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='38%' cy='30%' r='75%'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#F4F7FF'/><stop offset='1' stop-color='#C9D5F2'/></radialGradient><radialGradient id='h' cx='35%' cy='28%' r='30%'><stop offset='0' stop-color='#fff' stop-opacity='.95'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><path d='${d}' fill='url(#g)'/><path d='${d}' fill='url(#h)'/></svg>`;
@@ -1620,6 +1630,14 @@ function saveLog(force){
  {const G1=game(),pe=G1.per[eid],qd=G1.quests.filter(q=>q.done&&!G0.quests.find(o=>o.id===q.id).done);const rs=(pe?pe.r.filter(x=>x[0]!=='Logged a dish'&&x[0]!=='Photo'&&x[0]!=='Note').map(x=>x[0]+'!'):[]).concat(qd.map(q=>'Quest: '+q.t));xpBurst(G1.xp-G0.xp,rs.length?rs:[n>1?'Revisit logged':'Memory saved']);const nc=G1.cityList.filter(c=>!G0.cityList.includes(c));if(nc.length)setTimeout(()=>cityTicket(nc[0],d,eid,G1),1100)}
  toast(`${n>1?'Visit '+n+' added':'Saved'} · ${secs<60?secs+'s':Math.floor(secs/60)+'m '+(secs%60)+'s'}${conv.length?' · moved to Tried':''}`,{label:'Add another dish',fn:()=>openLog({mode:'new',spot:d.spotId,date})});
 }
+function stampIn(hero){
+ const pass=document.querySelector('.pass');if(!pass)return;const all=[...pass.querySelectorAll('.psk')];
+ const h=all.find(x=>x.dataset.k===hero),rest=all.filter(x=>x!==h);let t=150;
+ rest.forEach((x,i)=>{x.style.setProperty('--sd',(t+i*70)+'ms');x.classList.add('stamping')});t+=rest.length*70+300;
+ if(h){h.style.setProperty('--sd',t+'ms');h.classList.add('stamping','hero');setTimeout(()=>h.scrollIntoView({behavior:'smooth',block:'center'}),Math.max(0,t-700));
+  setTimeout(()=>{pass.classList.add('thud');const r=document.createElement('i');r.className='inkring';r.style.setProperty('--ink',getComputedStyle(h).getPropertyValue('--ink'));h.appendChild(r);setTimeout(()=>{pass.classList.remove('thud');r.remove()},700)},t+380)}
+ setTimeout(()=>all.forEach(x=>x.classList.remove('stamping','hero')),t+1400);
+}
 function cityTicket(city,d,eid,G){
  const ph=document.querySelector('.phone');if(!ph)return;const sp=spot(d.spotId),co=countryOf(sp),e=S.exps.find(x=>x.id===eid),pic=e&&e.photos&&e.photos[0];
  const n=G.cities,code=('DL-'+city.replace(/[^A-Za-z]/g,'').slice(0,3)+'-'+String(n).padStart(4,'0')).toUpperCase();
@@ -1633,7 +1651,7 @@ function cityTicket(city,d,eid,G){
  <div class="ctk-stamp">+40 XP</div></div>
  <div class="ctk-btns"><button class="btn ctk-pass">See passport</button><button class="btn pri ctk-ok">Nice!</button></div>`;
  const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),350)};
- el.querySelector('.ctk-ok').onclick=close;el.querySelector('.ctk-pass').onclick=()=>{close();A.openGame({v:'passport'})};
+ el.querySelector('.ctk-ok').onclick=close;el.querySelector('.ctk-pass').onclick=()=>{close();A.openGame({v:'passport'});setTimeout(()=>stampIn(city),80)};
  el.addEventListener('click',ev=>{if(ev.target===el)close()});
  ph.appendChild(el);celebrate(true);el.querySelector('.ctk-ok').focus({preventScroll:true});
 }
@@ -1827,7 +1845,7 @@ const SHAPES=['rect','circ','oval','rect','circ','tag'];
 const STAMPPAL=[['#2F5BEA','#E6ECFF','#1D3FB8'],['#FF4B3E','#FFE6E3','#C42A1F'],['#FFC83D','#FFF6DA','#8A6300'],['#2FBF63','#E2F7E9','#17803D'],['#FF7AB8','#FFE8F3','#C2336F'],['#FF8A3D','#FFEEDF','#B4520E'],['#8B5CF6','#EFE8FF','#5B30C2']];
 function badgeHTML(b,i=0){const k=[...b.id].reduce((a,c)=>a+c.charCodeAt(0),0)%STAMPPAL.length,[c,pale,ink]=STAMPPAL[k];return `<button class="bdg stampx ${b.done?'on':''}" style="--sc:${c};--sp:${pale};--si:${ink}" data-a="badgeInfo" data-id="${b.id}" aria-label="${esc(b.t)}${b.done?', unlocked':', locked, '+b.c+' of '+b.g}"><span class="sin"><span class="sart"><span class="bi">${b.e}</span><i class="sdots"></i></span><span class="bt">${b.t}</span>${b.done?'':`<span class="bp"><i style="width:${Math.round(b.c/b.g*100)}%"></i></span>`}</span></button>`}
 const STAMPC=['#FF4B4B','#3D6BFF','#1FA855','#FF8DC7','#FF6B2C','#8B5CF6','#C8A200'];
-function stamp(label,sub,on,i,top){const ink=INKS[i%INKS.length],sh=SHAPES[i%SHAPES.length],tilt=on?((i*37)%11)-5:0;return `<div class="psk ${sh} ${on?'on':''}" style="--ink:${ink};--tilt:${tilt}deg"><span class="pskin"><small class="ptop">${on?'✈ '+esc(top||'ARRIVAL').toUpperCase()+' ✈':'NOT YET'}</small><b class="bt">${esc(label)}</b><small class="pbot">${on?esc(sub).toUpperCase():'· · ·'}</small></span></div>`}
+function stamp(label,sub,on,i,top){const ink=INKS[i%INKS.length],sh=SHAPES[i%SHAPES.length],tilt=on?((i*37)%11)-5:0;return `<div class="psk ${sh} ${on?'on':''}" data-k="${esc(label)}" style="--ink:${ink};--tilt:${tilt}deg"><span class="pskin"><small class="ptop">${on?'✈ '+esc(top||'ARRIVAL').toUpperCase()+' ✈':'NOT YET'}</small><b class="bt">${esc(label)}</b><small class="pbot">${on?esc(sub).toUpperCase():'· · ·'}</small></span></div>`}
 function passportHTML(G){
  const first={city:{},country:{},cuis:{}},cityCo={};S.exps.slice().sort((a,b)=>a.date<b.date?-1:1).forEach(e=>{const d=dish(e.dishId);if(!d)return;const sp=spot(d.spotId),co=countryOf(sp);if(sp.city&&!first.city[sp.city]){first.city[sp.city]=e.date;cityCo[sp.city]=co}if(co&&!first.country[co])first.country[co]=e.date;if(sp.cuisine&&!first.cuis[sp.cuisine])first.cuis[sp.cuisine]=e.date});
  const dt=d=>fmtShort(d)+' '+d.slice(2,4),row=(o,sub,off,top)=>Object.entries(o).sort((a,b)=>a[1]<b[1]?1:-1).map(([k,d],i)=>stamp(k,sub(k,d),true,i+off,top&&top(k))).join('');
