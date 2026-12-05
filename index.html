@@ -1711,7 +1711,7 @@ function saveLog(force){
  UI.log=null;UI.stack=UI.stack.filter(o=>o.type!=='log');const top=UI.stack[UI.stack.length-1];if(!(top&&top.type==='dish'&&top.id===d.id))UI.stack.push({type:'dish',id:d.id});else histDrop(1);
  UI.pop=d.id;UI.rwDelay=2400;save();render();
  if(first)celebrate();
- {const G1=game(),pe=G1.per[eid],qd=G1.quests.filter(q=>q.done&&!G0.quests.find(o=>o.id===q.id).done);const rs=(pe?pe.r.filter(x=>x[0]!=='Logged a dish'&&x[0]!=='Photo'&&x[0]!=='Note').map(x=>x[0]+'!'):[]).concat(qd.map(q=>'Quest: '+q.t));xpBurst(G1.xp-G0.xp,rs.length?rs:[n>1?'Revisit logged':'Memory saved']);const nc=G1.cityList.filter(c=>!G0.cityList.includes(c));if(nc.length)setTimeout(()=>cityTicket(nc[0],d,eid,G1),1100)}
+ {const G1=game(),pe=G1.per[eid],qd=G1.quests.filter(q=>q.done&&!G0.quests.find(o=>o.id===q.id).done);const rs=(pe?pe.r.filter(x=>x[0]!=='Logged a dish'&&x[0]!=='Photo'&&x[0]!=='Note').map(x=>x[0]+'!'):[]).concat(qd.map(q=>'Quest: '+q.t));xpBurst(G1.xp-G0.xp,rs.length?rs:[n>1?'Revisit logged':'Memory saved']);const nk=G1.countryList.filter(c=>!G0.countryList.includes(c)),nc=G1.cityList.filter(c=>!G0.cityList.includes(c)),q=[];if(nk.length)q.push([nk[0],'country']);if(nc.length)q.push([nc[0],'city']);if(q.length)setTimeout(()=>placeTickets(q,d,eid,G1),1100)}
  toast(`${n>1?'Visit '+n+' added':'Saved'} · ${secs<60?secs+'s':Math.floor(secs/60)+'m '+(secs%60)+'s'}${conv.length?' · moved to Tried':''}`,{label:'Add another dish',fn:()=>openLog({mode:'new',spot:d.spotId,date})});
 }
 function stampIn(hero){
@@ -1722,20 +1722,21 @@ function stampIn(hero){
   setTimeout(()=>{pass.classList.add('thud');const r=document.createElement('i');r.className='inkring';r.style.setProperty('--ink',getComputedStyle(h).getPropertyValue('--ink'));h.appendChild(r);setTimeout(()=>{pass.classList.remove('thud');r.remove()},700)},t+380)}
  setTimeout(()=>all.forEach(x=>x.classList.remove('stamping','hero')),t+1400);
 }
-function cityTicket(city,d,eid,G){
+function placeTickets(q,d,eid,G){if(!q.length)return;const [pl,kind]=q[0];cityTicket(pl,d,eid,G,kind,()=>placeTickets(q.slice(1),d,eid,G))}
+function cityTicket(city,d,eid,G,kind='city',next){const isC=kind==='country';
  const ph=document.querySelector('.phone');if(!ph)return;const sp=spot(d.spotId),co=countryOf(sp),e=S.exps.find(x=>x.id===eid),pic=e&&e.photos&&e.photos[0];
- const n=G.cities,code=('DL-'+city.replace(/[^A-Za-z]/g,'').slice(0,3)+'-'+String(n).padStart(4,'0')).toUpperCase();
+ const n=isC?G.countries:G.cities,code=('DL-'+city.replace(/[^A-Za-z]/g,'').slice(0,3)+'-'+String(n).padStart(4,'0')).toUpperCase();
  const dt=new Date((e&&e.date||new Date().toISOString().slice(0,10))+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
- const el=document.createElement('div');el.className='ctk-wrap';el.setAttribute('role','dialog');el.setAttribute('aria-label','New city unlocked: '+city);
- el.innerHTML=`<div class="ctk"><div class="ctk-art">${pic?photoHTML(pic,d.cat,'ctk-ph'):''}<span class="ctk-tag">New city unlocked</span></div>
- <div class="ctk-body"><div class="ctk-h"><b class="ctk-city">${esc(city)}</b>${co?`<span>${esc(co)}</span>`:''}</div>
+ const el=document.createElement('div');el.className='ctk-wrap';el.setAttribute('role','dialog');el.setAttribute('aria-label',(isC?'New country unlocked: ':'New city unlocked: ')+city);
+ el.innerHTML=`<div class="ctk"><div class="ctk-art">${pic?photoHTML(pic,d.cat,'ctk-ph'):''}<span class="ctk-tag">${isC?'New country unlocked':'New city unlocked'}</span></div>
+ <div class="ctk-body"><div class="ctk-h"><b class="ctk-city">${esc(city)}</b>${isC?(sp.city?`<span>${esc(sp.city)}</span>`:''):(co?`<span>${esc(co)}</span>`:'')}</div>
  <div class="ctk-cut"></div>
- <div class="ctk-grid"><div><small>Date</small><b>${dt}</b></div><div class="r"><small>City no.</small><b>#${n}</b></div><div><small>First dish</small><b>${esc(d.name)}</b></div><div class="r"><small>Spot</small><b>${esc(sp.name)}</b></div></div>
+ <div class="ctk-grid"><div><small>Date</small><b>${dt}</b></div><div class="r"><small>${isC?'Country no.':'City no.'}</small><b>#${n}</b></div><div><small>First dish</small><b>${esc(d.name)}</b></div><div class="r"><small>Spot</small><b>${esc(sp.name)}</b></div></div>
  <div class="ctk-cut"></div><div class="ctk-bar"></div><div class="ctk-code">${code}</div></div>
- <div class="ctk-stamp">+40 XP</div></div>
+ <div class="ctk-stamp">${isC?'+60 XP':'+40 XP'}</div></div>
  <div class="ctk-btns"><button class="btn ctk-pass">See passport</button><button class="btn pri ctk-ok">Nice!</button></div>`;
- const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),350)};
- el.querySelector('.ctk-ok').onclick=close;el.querySelector('.ctk-pass').onclick=()=>{close();UI.passTab='cities';A.openGame({v:'passport'});setTimeout(()=>stampIn(city),80)};
+ const close=(go)=>{el.classList.add('out');setTimeout(()=>{el.remove();if(!go&&next)next()},350)};
+ el.querySelector('.ctk-ok').onclick=()=>close();el.querySelector('.ctk-pass').onclick=()=>{close(true);UI.passTab=isC?'countries':'cities';A.openGame({v:'passport'});setTimeout(()=>stampIn(city),80)};
  el.addEventListener('click',ev=>{if(ev.target===el)close()});
  ph.appendChild(el);celebrate(true);el.querySelector('.ctk-ok').focus({preventScroll:true});
 }
