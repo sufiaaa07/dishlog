@@ -23,6 +23,10 @@ Data is sample data, stored only in your browser (localStorage). Use **Profile â
 - **Game layer:** XP and levels, weekly streaks, badges, food passport, weekly quests, friends league
 - **Privacy:** private or public profile, bulk visibility, preview as a friend or a stranger, export, delete
 
+## Design
+
+Clean but fun: a white canvas, heavy display headings, soft grey bento tiles, black pill buttons, small dot chips and a few bright accents. Profile characters sit on a colour blob, and badges are collectible postage stamps. Dark mode by default, with a light mode one tap away on the sun/moon button.
+
 ## Screenshots
 
 Taken from the live prototype on a phone-sized screen, using the built-in sample data.
@@ -75,9 +79,10 @@ See what friends shared, or swipe through Explore: left to skip, right to save i
 
 ### A quiet game layer
 
-One level card on the Diary, with a weekly (not daily) streak. Badges, quests and the league are one tap away.
+Three small tiles on the Diary: dishes, a weekly (not daily) streak and your level. Tap the level for Awards, a sheet of postage-stamp badges, plus the passport, quests and league.
 
-<p align="center"><img src="screenshots/09-level-card.png" width="260" alt="Level card with XP and a 3-week streak"></p>
+<p align="center"><img src="screenshots/09-level-card.png" width="260" alt="Tiles for dishes, a 3-week streak and level 5">
+<img src="screenshots/14-awards.png" width="260" alt="Awards: badges as postage stamps"></p>
 
 ## Files
 
