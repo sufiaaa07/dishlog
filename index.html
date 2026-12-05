@@ -966,6 +966,7 @@ body{letter-spacing:-.01em}
 
 .xsug{margin:0}.xsug:not(.open){display:none}
 .xsug .fpwrap{margin:6px 0 0}
+.fpo.fpown{display:flex;justify-content:flex-start;align-items:center;gap:8px;color:#95E329;font-weight:700}
 </style>
 <script>(function(){function sc(cx,cy,r,n,b){let d='';for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,am=(a0+a1)/2;if(!i)d+=`M${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)}`;d+=`Q${(cx+(r+b)*Math.cos(am)).toFixed(1)} ${(cy+(r+b)*Math.sin(am)).toFixed(1)} ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)}`}return d+'Z'}
 const d=sc(50,50,33,9,13);const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='38%' cy='30%' r='75%'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#F4F7FF'/><stop offset='1' stop-color='#C9D5F2'/></radialGradient><radialGradient id='h' cx='35%' cy='28%' r='30%'><stop offset='0' stop-color='#fff' stop-opacity='.95'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><path d='${d}' fill='url(#g)'/><path d='${d}' fill='url(#h)'/></svg>`;
@@ -2331,8 +2332,8 @@ function xThumb(l){const t=l.parentNode.querySelector('.fptrack');if(!t)return;c
 function xSuggest(){document.querySelectorAll('input[list]:not([data-x])').forEach(inp=>{inp.dataset.x='1';const dl=document.getElementById(inp.getAttribute('list'));if(!dl)return;const opts=[...dl.options].map(o=>o.value);inp.removeAttribute('list');
  const box=document.createElement('div');box.className='xsel xsug';inp.after(box);
  const close=()=>{box.classList.remove('open');box.innerHTML=''};
- const show=()=>{const q=inp.value.trim().toLowerCase();let m=opts.filter(o=>!q||o.toLowerCase().includes(q));m.sort((a,b)=>(b.toLowerCase().startsWith(q))-(a.toLowerCase().startsWith(q)));if(q&&m.length===1&&m[0].toLowerCase()===q)m=[];if(!m.length){close();return}
-  box.classList.add('open');box.innerHTML=`<div class="fpwrap"><div class="fplist" role="listbox">${m.map(o=>`<button type="button" class="fpo" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><i class="fptrack"><b class="fpthumb"></b></i></div>`;const l=box.querySelector('.fplist');l.scrollTop=0;xThumb(l);l.addEventListener('scroll',()=>xThumb(l))};
+ const show=()=>{const q=inp.value.trim().toLowerCase();let m=opts.filter(o=>!q||o.toLowerCase().includes(q));m.sort((a,b)=>(b.toLowerCase().startsWith(q))-(a.toLowerCase().startsWith(q)));const exact=opts.some(o=>o.toLowerCase()===q);if(exact&&m.length===1)m=[];if(!m.length&&!(q&&!exact)){close();return}const own=q&&!exact?`<button type="button" class="fpo fpown" data-v="${esc(inp.value.trim())}">${ic('plus',14)} Use “${esc(inp.value.trim())}”</button>`:'';
+  box.classList.add('open');box.innerHTML=`<div class="fpwrap"><div class="fplist" role="listbox">${own}${m.map(o=>`<button type="button" class="fpo" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><i class="fptrack"><b class="fpthumb"></b></i></div>`;const l=box.querySelector('.fplist');l.scrollTop=0;xThumb(l);l.addEventListener('scroll',()=>xThumb(l))};
  inp.addEventListener('focus',show);inp.addEventListener('input',show);
  inp.addEventListener('blur',()=>setTimeout(()=>{if(!box.contains(document.activeElement))close()},150));
  box.addEventListener('mousedown',e=>e.preventDefault());
