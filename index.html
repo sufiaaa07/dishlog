@@ -1199,7 +1199,7 @@ function diaryHTML(){
  }
  const ds=filteredDishes();
  if(!ds.length)return h+`<div class="empty">${emptyArt(6)}<h2>Nothing matches</h2><p>Try another category or clear your filters.</p><br><button class="btn" data-a="clearFilters">Clear filters</button></div>`;
- if(UI.view==='grid')return h+((UI.cat==='All'&&!nf)?onThisDay():'')+`<div class="grid">${ds.map(d=>dishCard(d)).join('')}</div>`;
+ if(UI.view==='grid')return h+`<div class="grid">${ds.map(d=>dishCard(d)).join('')}</div>`;
  // timeline + calendar
  const ids=new Set(ds.map(d=>d.id));const all=S.exps.filter(e=>ids.has(e.dishId)).sort(cmpExp);
  const months=[...new Set(all.map(e=>e.date.slice(0,7)))];
