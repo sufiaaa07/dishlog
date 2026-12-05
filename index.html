@@ -878,7 +878,7 @@ h1.big{line-height:1}
 
 /* stamping animation */
 .psk.stamping{animation:stampSlam .48s cubic-bezier(.5,0,.6,1.4) var(--sd,0ms) both}
-.psk.stamping.hero{animation:stampHero .62s cubic-bezier(.5,0,.6,1.5) var(--sd,0ms) both;z-index:3}
+.psk.stamping.shero{animation:stampHero .62s cubic-bezier(.5,0,.6,1.5) var(--sd,0ms) both;z-index:3}
 @keyframes stampSlam{0%{opacity:0;transform:rotate(calc(var(--tilt,0deg) - 18deg)) scale(2.2) translateY(-18px);filter:drop-shadow(0 30px 24px rgba(0,0,0,.35))}70%{opacity:1;transform:rotate(var(--tilt,0deg)) scale(.92)}100%{opacity:1;transform:rotate(var(--tilt,0deg)) scale(1)}}
 @keyframes stampHero{0%{opacity:0;transform:rotate(calc(var(--tilt,0deg) + 25deg)) scale(3.2) translateY(-40px);filter:drop-shadow(0 40px 30px rgba(0,0,0,.4))}62%{opacity:1;transform:rotate(var(--tilt,0deg)) scale(.86)}82%{transform:rotate(var(--tilt,0deg)) scale(1.06)}100%{opacity:1;transform:rotate(var(--tilt,0deg)) scale(1)}}
 .pass.thud{animation:passThud .4s ease}
@@ -977,6 +977,12 @@ body{letter-spacing:-.01em}
 .fpwrap{position:relative}
 .fpwrap .xsrch+.fplist+.fptrack,.fpwrap .xsrch~.fptrack{top:54px}
 
+/* stamping: bigger, slower, clearer */
+.psk.stamping{animation:stampSlam .55s cubic-bezier(.45,0,.55,1.35) var(--sd,0ms) both}
+.psk.stamping.shero{animation:stampHero .8s cubic-bezier(.45,0,.55,1.45) var(--sd,0ms) both;z-index:5}
+.pass.thud2{animation:passThud2 .45s ease}
+@keyframes passThud2{0%,100%{transform:none}20%{transform:translateY(5px) scale(.985)}45%{transform:translate(-3px,-2px)}70%{transform:translate(2px,1px)}}
+.inkring.big{inset:-14px;border-width:5px;animation-duration:.8s}
 /* add-spot form: only required fields that are actually empty go red */
 .miss .nsbox .field{border-color:var(--line)!important;box-shadow:none!important}
 .nsbox .field.nsbad,.miss .nsbox .field.nsbad{border-color:#FF6B6B!important;box-shadow:0 0 0 3px rgba(255,75,75,.25)!important}
@@ -1733,12 +1739,13 @@ function saveLog(force){
  toast(`${n>1?'Visit '+n+' added':'Saved'} · ${secs<60?secs+'s':Math.floor(secs/60)+'m '+(secs%60)+'s'}${conv.length?' · moved to Tried':''}`,{label:'Add another dish',fn:()=>openLog({mode:'new',spot:d.spotId,date})});
 }
 function stampIn(hero){
- const pass=document.querySelector('.pass');if(!pass)return;const all=[...pass.querySelectorAll('.psk')];
- const h=all.find(x=>x.dataset.k===hero),rest=all.filter(x=>x!==h);let t=150;
- rest.forEach((x,i)=>{x.style.setProperty('--sd',(t+i*70)+'ms');x.classList.add('stamping')});t+=rest.length*70+300;
- if(h){h.style.setProperty('--sd',t+'ms');h.classList.add('stamping','hero');setTimeout(()=>h.scrollIntoView({behavior:'smooth',block:'center'}),Math.max(0,t-700));
-  setTimeout(()=>{pass.classList.add('thud');const r=document.createElement('i');r.className='inkring';r.style.setProperty('--ink',getComputedStyle(h).getPropertyValue('--ink'));h.appendChild(r);setTimeout(()=>{pass.classList.remove('thud');r.remove()},700)},t+380)}
- setTimeout(()=>all.forEach(x=>x.classList.remove('stamping','hero')),t+1400);
+ const pass=document.querySelector('.pass');if(!pass)return;const all=[...pass.querySelectorAll('.psk')];if(!all.length)return;
+ all.forEach(x=>x.classList.remove('stamping','shero'));void pass.offsetWidth;
+ const h=hero?all.find(x=>x.dataset.k===hero):null,rest=all.filter(x=>x!==h);let t=60;const gap=rest.length>8?90:150;
+ const thud=(el,big)=>{pass.classList.remove('thud','thud2');void pass.offsetWidth;pass.classList.add(big?'thud2':'thud');const r=document.createElement('i');r.className='inkring'+(big?' big':'');r.style.setProperty('--ink',getComputedStyle(el).getPropertyValue('--ink'));el.appendChild(r);setTimeout(()=>{r.remove()},800);setTimeout(()=>pass.classList.remove('thud','thud2'),450)};
+ rest.forEach((x,i)=>{const d=t+i*gap;x.style.setProperty('--sd',d+'ms');x.classList.add('stamping');if(i<10)setTimeout(()=>thud(x,false),d+300)});t+=rest.length*gap+(h?450:0);
+ if(h){h.scrollIntoView({behavior:'smooth',block:'center'});h.style.setProperty('--sd',t+'ms');h.classList.add('stamping','shero');setTimeout(()=>thud(h,true),t+420)}
+ setTimeout(()=>all.forEach(x=>x.classList.remove('stamping','shero')),t+1500);
 }
 function placeTickets(q,d,eid,G){if(!q.length)return;const [pl,kind]=q[0];cityTicket(pl,d,eid,G,kind,()=>placeTickets(q.slice(1),d,eid,G))}
 function cityTicket(city,d,eid,G,kind='city',next){const isC=kind==='country';
@@ -1754,7 +1761,7 @@ function cityTicket(city,d,eid,G,kind='city',next){const isC=kind==='country';
  <div class="ctk-stamp">${isC?'+60 XP':'+40 XP'}</div></div>
  <div class="ctk-btns"><button class="btn ctk-pass">See passport</button><button class="btn pri ctk-ok">Nice!</button></div>`;
  const close=(go)=>{el.classList.add('out');setTimeout(()=>{el.remove();if(!go&&next)next()},350)};
- el.querySelector('.ctk-ok').onclick=()=>close();el.querySelector('.ctk-pass').onclick=()=>{close(true);UI.passTab=isC?'countries':'cities';A.openGame({v:'passport'});setTimeout(()=>stampIn(city),80)};
+ el.querySelector('.ctk-ok').onclick=()=>close();el.querySelector('.ctk-pass').onclick=()=>{close(true);UI.passTab=isC?'countries':'cities';document.querySelectorAll('.confetti').forEach(x=>x.remove());A.openGame({v:'passport',quiet:1});setTimeout(()=>stampIn(city),420)};
  el.addEventListener('click',ev=>{if(ev.target===el)close()});
  ph.appendChild(el);celebrate(true);el.querySelector('.ctk-ok').focus({preventScroll:true});
 }
@@ -2188,9 +2195,9 @@ const A={
  clearDraft:()=>{UI.log=null;UI.stack.pop();UI.hist&&histDrop(1);openLog({mode:'new'})},
  scrim:(ds,el,ev)=>{if(ev.target===el){UI.modal=null;render()}},
  closeModal:()=>{UI.modal=null;render()},
- passTab:ds=>{UI.passTab=ds.v;render()},
- openGame:ds=>push({type:'game',id:ds.v||'badges'}),
- gameTab:ds=>{const o=UI.stack[UI.stack.length-1];if(o&&o.type==='game'){o.id=ds.v;render()}},
+ passTab:ds=>{UI.passTab=ds.v;render();setTimeout(()=>stampIn(null),60)},
+ openGame:ds=>{push({type:'game',id:ds.v||'badges'});if(ds.v==='passport'&&!ds.quiet)setTimeout(()=>stampIn(null),380)},
+ gameTab:ds=>{const o=UI.stack[UI.stack.length-1];if(o&&o.type==='game'){o.id=ds.v;render();if(ds.v==='passport')setTimeout(()=>stampIn(null),60)}},
  badgeInfo:ds=>{const b=game().badges.find(x=>x.id===ds.id);if(b)toast(b.e+' '+b.t+': '+(b.done?'unlocked! ':'')+b.d+(b.done?'':' ('+b.c+'/'+b.g+')'))},
  rewardSee:()=>{UI.modal=null;const o=UI.stack[UI.stack.length-1];if(o&&o.type==='game'){o.id='badges';render()}else push({type:'game',id:'badges'})},
  modalOk:()=>{const f=UI.modal.onOk;UI.modal=null;f&&f();save();render()},
