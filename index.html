@@ -1058,7 +1058,7 @@ function appHTML(){
 }
 
 /* ----- Diary ----- */
-function topHTML(eyebrow,title,right){const dk=document.querySelector('.phone')?.classList.contains('dk');return `<div class="topbar"><span class="brandpill"><i></i>dishlog</span><div class="row"><button class="icon" data-a="toggleTheme" aria-label="${dk?'Switch to light mode':'Switch to dark mode'}">${ic(dk?'sun':'moon',18)}</button>${bellBtn()}${right||`<button class="icon" data-a="openSearch" aria-label="Search">${ic('search',18)}</button>`}</div></div><div class="hdr"><h1 class="big">${title}</h1><div class="sub">${esc(eyebrow)}</div></div>`}
+function topHTML(eyebrow,title,right){const dk=document.querySelector('.phone')?.classList.contains('dk');return `<div class="topbar"><span class="brandpill"><i></i>dishlog</span><div class="row"><button class="icon" data-a="toggleTheme" aria-label="${dk?'Switch to light mode':'Switch to dark mode'}">${ic(dk?'sun':'moon',18)}</button>${bellBtn()}${right||`<button class="icon" data-a="openSearch" aria-label="Search">${ic('search',18)}</button>`}</div></div><div class="hdr"><h1 class="big">${title}</h1>${eyebrow?`<div class="sub">${esc(eyebrow)}</div>`:''}</div>`}
 function greet(){const h=new Date().getHours();return(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', '+(S.me.name||'').split(' ')[0]}
 function filteredDishes(){
  return S.dishes.filter(d=>{const L=latest(d.id);if(!L)return false;
@@ -1151,7 +1151,7 @@ function mapHTML(){
 
 /* ----- Discover ----- */
 function discoverHTML(){
- let h=topHTML('From people you trust','Discover');
+ let h=topHTML('','Discover');
  S.incoming.forEach(id=>{const u=user(id);h+=`<div class="banner">${avatar(u)}<div class="grow small"><b>${esc(u.name)}</b> wants to see your food memories</div><button class="btn sm dark" data-a="approve" data-id="${id}">Approve</button><button class="btn sm" data-a="decline" data-id="${id}">Decline</button></div>`});
  h+=`<div class="seg"><button class="${UI.disc==='following'?'on':''}" data-a="disc" data-v="following">Following</button><button class="${UI.disc==='explore'?'on':''}" data-a="disc" data-v="explore">Explore</button></div>`;
  if(UI.disc==='following'){
