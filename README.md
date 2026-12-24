@@ -25,7 +25,7 @@ Data is sample data, stored only in your browser (localStorage). Use **Profile â
 
 ## Design
 
-Clean but fun: a white canvas, heavy display headings, soft grey bento tiles, black pill buttons, small dot chips and a few bright accents. Tiles and buttons are glossy and slightly puffy, with a vivid blue accent, a white cloud-shaped badge on the log button and level tile, and rounded bold numbers. Profile characters sit on a colour blob, and badges are collectible postage stamps. The intro screen has your character in the middle with dishes slowly orbiting around it. Dark mode by default, with a light mode one tap away on the sun/moon button.
+Frosted glass over a soft, fixed backdrop: translucent tiles with a hairline edge, and real blur on the layers that float (navigation, sheets, dropdowns, messages). Lime is the one accent, used for the selected tab, the log button and progress. Heavy display headings, black or white pill buttons, and badges as collectible postage stamps. The map is a soft illustrated city that fades into the page, with square pins, a line through the spots in the order you visited, and a list below. The intro screen has your character in the middle with dishes slowly orbiting around it. Dark mode by default, with a light mode one tap away on the sun/moon button.
 
 ## Screenshots
 
