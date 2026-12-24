@@ -1085,13 +1085,14 @@ position:relative;aspect-ratio:1/1.06;margin:-26px -16px 0;border-radius:0;overf
 .plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .plate .pl0{filter:saturate(.75) blur(9px) brightness(.6);transform:scale(1.15)}
 .plate i{position:absolute;background:rgba(255,255,255,.34)}.plate i:nth-of-type(1){left:0;right:0;top:calc(50% - .75px);height:1.5px}.plate i:nth-of-type(2){top:0;bottom:0;left:calc(50% - .75px);width:1.5px}
-.qht{min-width:0}.qht small,.lgh small{font-size:12.5px;font-weight:500;color:var(--ink2)}
+.qht{min-width:0}.lgh small{font-size:12.5px;font-weight:500;color:var(--ink2)}
 .qht h2{font-size:22px;margin:3px 0 5px;text-wrap:balance}.qht p{font-size:13px;line-height:1.35;color:var(--ink2)}
 .qxp{display:block;margin-top:8px;font-size:13px;font-weight:700;color:var(--limetx)}
+.qwhy{margin:6px 2px 14px;font-size:14px;line-height:1.4;color:var(--ink2);text-wrap:pretty}.qwhy b{color:var(--fg);font-weight:600}.qsm em{font-style:normal;font-weight:700;color:var(--limetx);white-space:nowrap}
 .qlist{margin-top:10px;padding:2px 14px}
 .qst{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 12px;padding:14px 0}
 .qst+.qst{border-top:1px solid var(--line)}
-.qsm{order:1;min-width:0}.qsm b{display:block;font:700 16px/1.2 var(--fd);letter-spacing:-.02em}.qsm span{display:block;font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:3px}
+.qsm{order:1;min-width:0}.qsm b{display:block;font:700 16px/1.2 var(--fd);letter-spacing:-.02em}.qsm span{display:block;font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:3px;text-wrap:balance}
 .qsl{order:2;display:flex}.qsl i{width:42px;height:42px;border-radius:50%;overflow:hidden;font-style:normal;flex:none;border:1.5px dashed var(--ink3)}
 .qsl i+i{margin-left:6px}.qsl i>*{width:100%;height:100%;border-radius:0;--fs:18px}.qsl .ph small{display:none}
 .qsl i.on{border:2px solid #7CC41C}.phone.dk .qsl i.on{border-color:#95E329}.qsl i.tip .ph{opacity:.5;filter:grayscale(.5)}
@@ -2330,18 +2331,19 @@ function questHint(q,G){
   if(s)return{t:`${esc(s.type==='dish'?s.name:spot(s.spotId).name)} is on your list`,ph:s.photo?photoHTML(s.photo,s.cat):'',a:`data-a="openLog" data-mode="saved" data-id="${s.id}"`,l:'I tried it'};
   return{t:'Save a dish first, then go and try it',a:'data-a="tab" data-t="discover"',l:'Find one'};
  }
- if(q.id==='q4'){const e=G.wk.q1.find(x=>!x.note),d=e&&dish(e.dishId);if(d)return{t:`Add one to ${esc(d.name)}`,a:`data-a="editExp" data-id="${e.id}"`,l:'Write note'};return{...log,t:'A line about how it tasted is enough'}}
+ if(q.id==='q4'){const e=G.wk.q1.find(x=>!x.note),d=e&&dish(e.dishId);if(d)return{t:`Add one to ${esc(d.name)}`,a:`data-a="editExp" data-id="${e.id}"`,l:'Write note'};return{...log,t:'One line is enough'}}
  return{...log,t:q.c?`${q.g-q.c} more to go`:'Anything you eat this week counts'};
 }
 function questsHTML(G){
- const n=G.quests.length,done=G.quests.filter(q=>q.done).length,all=done===n,left=(n-done)*QXP;
+ const n=G.quests.length,done=G.quests.filter(q=>q.done).length,all=done===n;
  const card=q=>{
   const h=q.done?null:questHint(q,G),got=G.wk[q.id].slice(0,q.g).map(x=>{const d=dish(x.dishId),ph=x.photos?x.photos[0]:d&&cover(d)||x.photo;return `<i class="on">${photoHTML(ph,d?d.cat:x.cat)}</i>`});
   const rest=Array.from({length:Math.max(0,q.g-got.length)},(_,i)=>`<i class="${h&&h.ph&&!i?'tip':''}">${h&&h.ph&&!i?h.ph:''}</i>`);
   return `<div class="qst ${q.done?'done':''}"><div class="qsl" role="img" aria-label="${q.c} of ${q.g} done">${got.concat(rest).join('')}</div>
-  <div class="qsm"><b>${q.t}</b><span>${q.done?`Done, +${QXP} XP earned`:h.t}</span></div>
+  <div class="qsm"><b>${q.t}</b><span>${q.done?`Done, +${QXP} XP earned`:`<em>+${QXP} XP</em> · ${h.t}`}</span></div>
   ${q.done?`<span class="qok">${ic('check',18)}</span>`:`<button class="qgo" ${h.a}>${h.l}</button>`}</div>`};
- return `<section class="qhero ${all?'all':''} ${firstLook('quests',G.quests.map(q=>q.c).join())}">${plateHTML(G)}<div class="qht"><small>Resets in ${G.daysLeft} day${G.daysLeft===1?'':'s'}</small><h2>${all?esc(weekDish().name):done?`${done} of ${n} uncovered`:'What\'s on the plate?'}</h2><p>${all?'You uncovered the whole plate. A new dish arrives on Monday.':`Each quest uncovers a quarter of this week's dish.`}</p><span class="qxp">${all?`+${n*QXP} XP earned`:`${left} XP to earn`}</span></div></section>
+ return `<div class="lgh"><h2>Weekly quests</h2><span class="pill">${G.daysLeft===1?'Last day':`${G.daysLeft} days left`}</span></div><p class="qwhy">Small food challenges. Each one you finish earns <b>${QXP} XP</b>, which raises your level and helps you climb the League.</p>
+ <section class="qhero ${all?'all':''} ${firstLook('quests',G.quests.map(q=>q.c).join())}">${plateHTML(G)}<div class="qht"><h2>${all?esc(weekDish().name):done?`${done} of ${n} uncovered`:'What\'s on the plate?'}</h2><p>${all?'You uncovered the whole plate. A new dish arrives on Monday.':`Each quest also uncovers a quarter of a hidden dish.`}</p><span class="qxp">${all?`All ${n*QXP} XP earned`:`${done*QXP} of ${n*QXP} XP earned`}</span></div></section>
  <div class="qlist">${G.quests.map(card).join('')}</div>`;
 }
 const awardSVG=b=>AWARDART.svg(b.id,b.done?null:b);
