@@ -46,11 +46,12 @@ Every dish you've logged, as a photo grid, a month calendar, or a map of your fo
 
 ### Log a dish in under a minute
 
-Only three things are required: the dish, the spot and how it was. Three one-tap reactions replace 5-star ratings.
+It starts with the photo and one tap for how it was, then the dish and the place, with recent ones a tap away. Date, friends, visibility and category are filled in for you and can be changed.
+
 
 <p align="center">
-<img src="screenshots/03-log-a-dish.png" width="260" alt="New memory screen with photo, dish and food spot">
-<img src="screenshots/07-three-reactions.png" width="260" alt="Three reactions: Loved it, It was fine, Not for me">
+<img src="screenshots/03-log-a-dish.png" width="260" alt="New memory screen: a photo of the dish, then how it was">
+<img src="screenshots/07-dish-and-place.png" width="260" alt="Second page with the dish, place, note and details">
 </p>
 
 ### Revisits never overwrite

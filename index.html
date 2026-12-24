@@ -64,7 +64,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .pill svg{width:12px;height:12px}
 .pill.red{background:#FFD9E9;color:#C2185B}.pill.amb{background:#FFF0B8;color:#8A5A00}.pill.grn{background:#DDF7B0;color:#2F6B00}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 18px;border-radius:999px;font-weight:700;background:var(--soft);border:1px solid var(--line);color:var(--fg);font-size:14.5px;transition:transform .1s}
-.btn:active,.chip:active,.rx:active,.nav button:active{transform:scale(.96)}
+.btn:active,.chip:active,.nav button:active{transform:scale(.96)}
 .btn.pri{background:linear-gradient(180deg,#E0FF6A,#B4E52A 60%,#9CD414);color:#15110F;border:0;box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(0,0,0,.12),0 8px 20px rgba(170,230,40,.28)}
 .btn.dark{background:var(--invbg);border-color:var(--invbg);color:var(--invfg)}
 .btn.ghost{background:transparent;border-color:transparent}
@@ -152,16 +152,6 @@ img.ph{object-fit:cover;display:block}
 .modal .field:focus,.box .field:focus{border-color:#15110F}
 select.field option{color:#15110F}
 textarea.field{resize:none;min-height:80px}
-.miss .field,.miss.chips .chip,.miss .rx{border-color:#FF6B6B!important;box-shadow:0 0 0 3px rgba(255,75,75,.25)}
-/* squishy reaction tiles */
-.rxs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.rx{padding:14px 4px 12px;border-radius:24px;text-align:center;font-size:12.5px;font-weight:700;color:#15110F;border:3px solid transparent;box-shadow:inset 0 3px 0 rgba(255,255,255,.7),inset 0 -5px 0 rgba(0,0,0,.08),inset 0 0 18px rgba(255,255,255,.5);transition:transform .12s}
-.rx b{display:block;font-size:34px;margin-bottom:3px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.2))}
-.rx.loved{background:radial-gradient(circle at 50% 30%,#FFE1F0,#FF9CCF 70%)}
-.rx.fine{background:radial-gradient(circle at 50% 30%,#FFF4C2,#FFD45A 70%)}
-.rx.nope{background:radial-gradient(circle at 50% 30%,#EAF8C6,#A9E35A 70%)}
-.rx.on{border-color:#fff;transform:scale(1.04);box-shadow:inset 0 3px 0 rgba(255,255,255,.7),0 0 0 4px rgba(255,255,255,.18),0 10px 22px rgba(0,0,0,.35)}
-.rxs:has(.on) .rx:not(.on){opacity:.5}
 .ptile{width:88px;height:88px;border-radius:20px;flex:none;overflow:hidden;position:relative;--fs:40px}
 .ptile>.ph,.ptile>img{width:100%;height:100%}
 .ptile.add{border:2px dashed rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--ink2);background:var(--bg2)}
@@ -285,7 +275,7 @@ h1.big{font-size:clamp(34px,11vw,46px)}
 .stats::-webkit-scrollbar{display:none}
 .stats .pill{flex:none}
 .chips:not(.wrap){margin-right:-16px;padding-right:16px}
-.ng button,.fab,.icon,.btn,.chip,.rx{min-height:40px}
+.ng button,.fab,.icon,.btn,.chip{min-height:40px}
 .chip.sm,.btn.sm{min-height:34px}
 @media (max-width:380px){
  .main{padding-left:14px;padding-right:14px}.ovb{padding-left:14px;padding-right:14px}
@@ -294,7 +284,6 @@ h1.big{font-size:clamp(34px,11vw,46px)}
  .grid{gap:10px}.cname{font-size:13.5px}
  .seg button{font-size:13px;padding:9px 4px}
  .statg{gap:6px}.statg b{font-size:21px}.statg span{font-size:10.5px}
- .rx b{font-size:28px}.rx{font-size:11.5px}
  .tlc .tt{width:100px}.tlc .tx{padding:13px}
  .hero{--fs:120px}.wm{font-size:58px}
  .li .t{font-size:14px}.thumb{width:52px;height:52px}
@@ -316,9 +305,6 @@ h1.big{font-size:clamp(34px,11vw,46px)}
 .ng button.on{width:auto;padding:0 16px 0 13px;gap:6px;border-radius:999px}
 .ng button.on .nl{display:inline}
 @media (max-width:360px){.ng button.on{padding:0 11px 0 9px}.ng button.on .nl{font-size:12px}.nav{gap:6px}.ng{padding:4px;gap:3px}.ng button{width:42px;height:42px}.fab{width:54px;height:54px}}
-.pdrop{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:190px;border-radius:30px;border:2.5px dashed rgba(200,242,58,.55);background:radial-gradient(circle at 50% 30%,rgba(200,242,58,.12),transparent 70%),var(--bg2);text-align:center;padding:18px;color:var(--fg)}
-.pdrop b{font-size:17px}
-.pdi{width:64px;height:64px;border-radius:50%;background:var(--lime);color:#15110F;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -4px 0 rgba(0,0,0,.12),0 8px 18px rgba(170,230,40,.3);margin-bottom:4px}
 .memcard{display:flex;gap:12px;align-items:center;width:100%;background:linear-gradient(135deg,#F4FFD0,#DDF7A0);color:#15110F;border-radius:28px;padding:10px 14px 10px 10px;margin-bottom:14px;text-align:left;--ink2:#5A6B2E;--ink3:#7A8A50}
 .memcard .mt{width:84px;height:84px;border-radius:20px;overflow:hidden;flex:none;--fs:40px;transform:rotate(-4deg);box-shadow:0 6px 14px rgba(0,0,0,.18)}
 .memcard .mt>*{width:100%;height:100%}
@@ -340,7 +326,6 @@ h1.big{font-size:clamp(34px,11vw,46px)}
 .phone.light .nav::before{background:linear-gradient(transparent,rgba(243,238,229,.95) 55%)}
 .phone.light .card,.phone.light .li,.phone.light .post,.phone.light .box,.phone.light .tlc,.phone.light .feat-card,.phone.light .banner{box-shadow:0 2px 10px rgba(60,40,20,.08)}
 .phone.light .ptile.add{border-color:rgba(21,17,15,.25)}
-.phone.light .pdrop{border-color:rgba(94,127,0,.5)}
 .phone.light .tpill .ic{border-color:rgba(21,17,15,.4)}
 .phone.light .field:focus{border-color:#15110F}
 .phone.light :focus-visible{outline-color:#5E7F00}
@@ -549,13 +534,6 @@ h1.big{margin:0}
 .xr,.xr:nth-child(odd){background:var(--red);transform:none;border-radius:999px;font-family:var(--fu);font-weight:700}
 .xpburst .xpbar i{background:var(--green)}
 .wkrow span{background:var(--tile)}
-/* reactions */
-.rx{border-radius:22px;box-shadow:none;border:2px solid transparent}
-.rx.loved{background:#FFE3E0}.rx.fine{background:#FFF3CC}.rx.nope{background:#DDF5E3}
-.rx b{filter:none}
-.rx.on{border-color:#111;transform:none;box-shadow:none}
-.pdrop{border:2px dashed var(--ink3);background:var(--tile)}
-.pdi{background:#111;color:#fff;box-shadow:none}
 .ptile.add{background:var(--tile);border-color:var(--ink3)}
 .opt-row,.ob .opt-row{background:var(--tile);border:2px solid transparent;color:var(--fg)}
 .opt-row.on,.ob .opt-row.on{border-color:var(--fg);box-shadow:none}
@@ -922,18 +900,6 @@ body{letter-spacing:-.01em}
 .swb p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:rgba(255,255,255,.9)}
 .dk-btn.keep{background:#95E329;color:#1F3A08;box-shadow:none}
 
-/* specific missing-field hint */
-.lhint{margin-bottom:10px;text-align:center}
-.lhok{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#95E329}
-.lhh{font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:8px}
-.lhrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.lhi{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;background:var(--tile);border:1px solid rgba(255,122,107,.45);border-radius:14px;padding:7px 11px;color:var(--fg);cursor:pointer}
-.lhi b{font-size:13px;font-weight:700}
-.lhi span{font-size:11.5px;color:var(--ink2)}
-.lhi:active{transform:scale(.97)}
-@keyframes flashMiss{0%,100%{box-shadow:0 0 0 0 rgba(149,227,41,0)}30%{box-shadow:0 0 0 3px rgba(149,227,41,.9)}}
-.flash{animation:flashMiss 1.1s ease 2;border-radius:16px}
-
 .xsug{margin:0}.xsug:not(.open){display:none}
 .xsug .fpwrap{margin:6px 0 0}
 .fpo.fpown{display:flex;justify-content:flex-start;align-items:center;gap:8px;color:#95E329;font-weight:700}
@@ -948,8 +914,7 @@ body{letter-spacing:-.01em}
 .fpwrap .xsrch+.fplist+.fptrack,.fpwrap .xsrch~.fptrack{top:54px}
 
 /* add-spot form: only required fields that are actually empty go red */
-.miss .nsbox .field{border-color:var(--line)!important;box-shadow:none!important}
-.nsbox .field.nsbad,.miss .nsbox .field.nsbad{border-color:#FF6B6B!important;box-shadow:0 0 0 3px rgba(255,75,75,.25)!important}
+.nsbox .field.nsbad{border-color:#FF6B6B!important;box-shadow:0 0 0 3px rgba(255,75,75,.25)!important}
 
 /* suggestion lists float over content so nothing jumps when they close */
 .xsug{position:relative;height:0}
@@ -1149,6 +1114,44 @@ position:relative;aspect-ratio:1/1.06;margin:-26px -16px 0;border-radius:0;overf
 .pflv{display:block;width:100%;padding:14px 0;text-align:left}.pflv b{font-size:16px;font-weight:600}.pflv small{display:block;font-size:12.5px;color:var(--ink2)}
 .pfwk{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:600}.pfwk svg{width:13px;height:15px}
 .pflv .lbar{margin:11px 0 8px}.pflv .lbar i{background:#7CC41C}.phone.dk .pflv .lbar i{background:#95E329}
+/* ===== adding a dish: the photo and how it was on one page, then the dish and place ===== */
+.lgs{outline:0}
+.lgs.shot{display:flex;flex-direction:column;gap:14px;min-height:100%}
+.ovb:has(>.lgs.shot){padding-bottom:calc(22px + var(--sab))}
+.lgp{flex:1;min-height:250px;position:relative;display:flex}
+.lgdrop{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;border-radius:30px;background:var(--tile);box-shadow:var(--gsh);font-size:20px;font-weight:600;letter-spacing:-.02em}
+.lgdrop i{width:84px;height:84px;border-radius:50%;background:#95E329;color:#16280A;display:flex;align-items:center;justify-content:center}
+.lgsmp{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);min-height:44px;padding:0 16px;font-size:15px;font-weight:500;color:var(--ink2);white-space:nowrap}
+.lgreel{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:30px}.lgreel::-webkit-scrollbar{display:none}
+.lgshot{position:relative;flex:0 0 100%;min-width:0;border-radius:30px;overflow:hidden;scroll-snap-align:center;background:var(--tile);--fs:110px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;font-size:16px}
+.lgshot:not(:only-child){flex-basis:88%}
+.lgshot>.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lgx,.lgmore{position:absolute;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:99px;background:rgba(18,22,20,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-size:15px;font-weight:600}
+.lgx{top:12px;right:12px;width:44px}.lgmore{left:12px;bottom:12px;padding:0 16px 0 13px}
+.lgq{font:600 20px/1.2 var(--fd);letter-spacing:-.025em;text-align:center;margin:4px 0 0}
+.lgr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lgr button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:96px;padding:8px 4px;border-radius:24px;background:var(--tile);box-shadow:var(--gsh);font-size:15px;font-weight:600;text-align:center}
+.lgr b{font-size:36px;line-height:1;font-weight:400}
+.lgr button:active{transform:scale(.95)}
+.lgr button.on{box-shadow:inset 0 0 0 2px var(--fg)}
+.lgr.sm{margin:14px 0}.lgr.sm button{flex-direction:row;gap:6px;min-height:46px;border-radius:99px;font-size:14px;white-space:nowrap}.lgr.sm b{font-size:19px}
+.lgr.sm:has(.on) button:not(.on){color:var(--ink2)}.lgr.sm:has(.on) button:not(.on) b{opacity:.6}
+.lgs .ptile .x{width:30px;height:30px}.lgs .ptile .x::after{content:'';position:absolute;inset:-5px -5px -9px -9px}.lgs .ptile .x svg{width:14px;height:14px}.lgs .ptile.add{font-size:13px;border:0;box-shadow:var(--gsh)}
+.lgin{display:block;width:100%;background:none;border:0;outline:0;resize:none;color:var(--fg);font:500 17px/1.4 var(--fu);padding:15px 0;letter-spacing:-.01em}
+.lgin::placeholder{color:var(--ink2);opacity:1}
+#logName{font-size:21px;font-weight:600;letter-spacing:-.025em}
+.lgsec+.lgsec{border-top:1px solid var(--line)}
+.lgsec .chips{margin:0 -14px;padding:0 14px 14px}.lgsec .chips:empty{display:none}.lgsec .chip{min-height:44px;font-size:15px;padding:8px 15px;box-shadow:inset 0 0 0 1px var(--line)}
+.lgs .strow,.lgpl{min-height:54px;font-size:16px}.lgs .strow em{font-size:16px;margin-left:auto}
+.lgpl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 0}.lgpl>svg{flex:none;color:var(--ink2)}.lgpl .go{transform:rotate(180deg);color:var(--ink3)}
+.lgpl b{display:block;font-size:17px;font-weight:600}.lgpl small{display:block;font-size:14px;color:var(--ink2)}
+.lgpl .ask{font-size:17px;font-weight:500;color:var(--ink2)}
+.lgerr{color:#C8261C;font-size:15px;font-weight:500;padding:0 0 13px}.phone.dk .lgerr{color:#FF8A7E}.lgerr:empty{display:none}
+.lgnext{min-height:44px;margin:-3px 0;padding:0 6px 0 12px;font-size:17px;font-weight:600;color:#3F7A12}.phone.dk .lgnext{color:#95E329}
+.lgfly{position:absolute;z-index:45;object-fit:cover;pointer-events:none}
+.lgplace{height:min(520px,62vh)}.lgplace .sug button{min-height:60px}.lgplace .sug .tiny{font-size:14px}.lgplace .sug button .grow>div:first-child{font-size:16px!important}.lgplace .nsl{font-size:14px}.lgplace .field{min-height:48px}
+@media(max-width:374px){.lgr.sm{gap:6px}.lgr.sm button{font-size:13px;gap:4px;padding:8px 2px}.lgr.sm b{font-size:16px}}
+.modal .opt-row.lgo{align-items:center;min-height:54px;font-size:16px;font-weight:600;text-align:left}
 </style>
 <script>(function(){function sc(cx,cy,r,n,b){let d='';for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,am=(a0+a1)/2;if(!i)d+=`M${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)}`;d+=`Q${(cx+(r+b)*Math.cos(am)).toFixed(1)} ${(cy+(r+b)*Math.sin(am)).toFixed(1)} ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)}`}return d+'Z'}
 const d=sc(50,50,33,9,13);const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='38%' cy='30%' r='75%'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#F4F7FF'/><stop offset='1' stop-color='#C9D5F2'/></radialGradient><radialGradient id='h' cx='35%' cy='28%' r='30%'><stop offset='0' stop-color='#fff' stop-opacity='.95'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><path d='${d}' fill='url(#g)'/><path d='${d}' fill='url(#h)'/></svg>`;
@@ -1386,7 +1389,7 @@ const meU=()=>({name:S.me.name,av:S.me.avatar!=null?S.me.avatar:11});
 const markSVG=()=>`<svg class="mark" viewBox="0 0 44 44">${[['#C8F23A',14,13,-20],['#FF4B4B',27,11,15],['#FFD84D',33,22,60],['#3D6BFF',28,33,-10],['#2BCB6B',15,32,30],['#FF8DC7',10,22,80],['#fff',22,22,0]].map(([c,x,y,r],i)=>`<ellipse cx="${x}" cy="${y}" rx="${i===6?5:6.5}" ry="${i===6?5:5}" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`).join('')}<ellipse cx="20" cy="21" rx="1" ry="1.4" fill="#15110F"/><ellipse cx="24" cy="21" rx="1" ry="1.4" fill="#15110F"/></svg>`;
 
 /* ============ Icons ============ */
-const IC={more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',share:'<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',back:'<path d="M15 18l-6-6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+const IC={cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',share:'<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',back:'<path d="M15 18l-6-6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',
 book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
 bookmark:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
 heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',
@@ -1827,7 +1830,7 @@ function pickModal(k){
 /* ============ Overlays ============ */
 function ovHTML(o,i){
  const k=`o${i}-${o.type}-${o.type==='game'?'':o.id||''}`;
- const back=`<button class="icon" data-a="back" aria-label="Back">${ic(o.type==='log'?'x':'back')}</button>`;
+ const back=`<button class="icon" data-a="back" aria-label="Back">${ic(o.type==='log'&&!logBackTo()?'x':'back')}</button>`;
  let head='',body='',foot='';
  if(o.type==='dish'){const d=dish(o.id);if(!d)return '';[head,body]=dishOv(d)}
  else if(o.type==='spot'){[head,body]=spotOv(spot(o.id))}
@@ -1982,67 +1985,101 @@ function yISO(n){const d=new Date();d.setDate(d.getDate()-n);return d.getFullYea
 const CATKW=[['Street food',/vada ?pav|pav bhaji|chaat|pani ?puri|golgappa|sev puri|bhel|momo|frankie|kathi|samosa|kachori|tikki|dabeli|kheema pav|pav/],['Coffee & tea',/coffee|chai|\btea\b|kaapi|latte|cappuccino|espresso|matcha|khari/],['Drinks',/juice|lassi|soda|shake|smoothie|tonic|kadhi|mojito|lemonade|nimbu|cocktail|beer|cold brew|sharbat|buttermilk|chaas/],['Desserts',/cake|ice ?cream|kulfi|halwa|jalebi|gulab|brownie|pastry|kunafa|babka|mysore pak|tres leches|rasmalai|barfi|ladoo|falooda|sundae|cookie|payasam|kheer|pudding|tart|donut|doughnut|mithai|rasgulla/],['Breakfast',/dosa|idli|poha|upma|paratha|omelette|\beggs?\b|toast|pancake|croissant|bun maska|pongal|appam|uttapam|waffle|granola|thepla/],['Starters',/tikka|kebab|kabab|koliwada|\b65\b|pakora|bhaji|soup|wings|fries|nachos|bruschetta|cutlet/],['Mains',/biryani|curry|thali|meals|pulao|rice|butter chicken|dal|naan|fish|mutton|chicken|paneer|sukka|noodles|pasta|pizza|burger|fry|roti|kulcha|mudde|khichdi|sandwich/]];
 function guessCat(n){n=String(n||'').toLowerCase();for(const [c,re] of CATKW)if(re.test(n))return c;return ''}
 function openLog(ds,inPlace){
- const L={mode:ds.mode||'new',name:'',spotId:ds.spot||'',spotQ:'',cat:'',catAuto:true,reaction:'',note:'',photos:[],friends:[],vis:S.me.defaultVis,hideLoc:false,date:ds.date||todayISO(),started:Date.now(),dishId:null,savedId:null,expId:null,showMiss:false,adding:false};
+ const L={mode:ds.mode||'new',name:'',spotId:ds.spot||'',spotQ:'',cat:'',catAuto:true,reaction:'',note:'',photos:[],friends:[],vis:S.me.defaultVis,hideLoc:false,date:ds.date||todayISO(),started:Date.now(),dishId:null,savedId:null,expId:null,showMiss:false,adding:false,step:ds.mode==='edit'?'info':'shot'};
  if(L.mode==='revisit'){const d=dish(ds.id);L.dishId=d.id;L.name=d.name;L.spotId=d.spotId;L.cat=d.cat;L.catAuto=false;const p=latest(d.id);if(p)L.vis=p.vis}
  if(L.mode==='saved'){const s=S.saved.find(x=>x.id===ds.id);L.savedId=s.id;L.spotId=s.spotId;if(s.type==='dish'){L.name=s.name;L.cat=s.cat||guessCat(s.name);const ex=inDiary(s.name,s.spotId);if(ex){L.mode='revisit';L.dishId=ex.id}}}
  if(L.mode==='edit'){const e=S.exps.find(x=>x.id===ds.id),d=dish(e.dishId),v=visit(e.visitId);Object.assign(L,{expId:e.id,dishId:d.id,name:d.name,spotId:d.spotId,cat:d.cat||'',catAuto:false,reaction:e.reaction,note:e.note||'',photos:e.photos.map(p=>p.src||p.pid?{status:'ok',src:p.src||PH.src.get(p.pid),pid:p.pid}:{status:'ok',mock:p}),friends:v?[...(v.friends||[])]:[],vis:e.vis,hideLoc:!!e.hideLoc,date:e.date})}
  if(L.mode==='new'&&!ds.spot&&!ds.date&&UI.draft){Object.assign(L,UI.draft,{started:Date.now(),restored:true});UI.draft=null}
  if(ds.dare)L.dare=ds.dare;
  UI.log=L;UI.form={};if(inPlace)render();else push({type:'log'});
- if(L.mode==='new'&&!L.name&&!L.restored)setTimeout(()=>{const f=$('#logName');if(f&&!('ontouchstart' in window))f.focus()},260);
 }
 function logMissing(){const L=UI.log,m=[];if(L.mode!=='revisit'){if(!L.name.trim())m.push('dish name');if(!L.spotId)m.push('food spot')}if(!L.reaction)m.push('how it was');return m}
-function logCatsHTML(){const L=UI.log;return CATS.map(c=>`<button class="chip ${L.cat===c?'on':''}" data-a="logCat" data-v="${c}" aria-pressed="${L.cat===c}">${CATICON[c]} ${c}</button>`).join('')}
+const rxBtns=()=>Object.entries(REACT).map(([k,r])=>`<button role="radio" aria-checked="${UI.log.reaction===k}" class="${UI.log.reaction===k?'on':''}" data-a="logReact" data-v="${k}"><b aria-hidden="true">${r.e}</b>${r.l}</button>`).join('');
+const logDay=d=>d===todayISO()?'Today':d===yISO(1)?'Yesterday':fmtD(d);
+const logPals=()=>S.users.filter(u=>u.rel==='connected'||u.rel==='following'||S.followers.includes(u.id));
+/* Two pages. "shot" has the photo and how it was, and choosing how it was moves on. "info" has the dish, the place and
+   everything optional. Nothing is marked as missing until the person has tried to save. */
 function logOv(){
- const L=UI.log,miss=L.showMiss?logMissing():[],mc=k=>miss.includes(k)?'miss':'';
- const title={revisit:'Add a revisit',saved:'Log what you tried',edit:'Edit memory',new:'New memory'}[L.mode];
- const head=`<div class="ttl">${title}</div><span class="pill">${ic('spark',11)} ${L.date===todayISO()?'Today':L.date===yISO(1)?'Yesterday':fmtShort(L.date)}</span>`;
- let b='';
- {const dr=L.dare&&curDare();if(dr&&dr.id===L.dare&&!dareExp(dr))b+=`<div class="note" style="margin-top:2px">${ic('spark')}<span>Your dare: <b>${dareText(dr.id).t}</b></span></div>`}
- if(L.restored)b+=`<div class="note" style="margin-top:2px">${ic('info')}<span>We kept your unsaved draft. <button data-a="clearDraft" style="font-weight:700;text-decoration:underline">Start fresh</button></span></div>`;
- if(L.mode==='revisit'){const d=dish(L.dishId),p=latest(d.id);b+=`<div class="li" style="margin-top:4px"><div class="thumb">${photoHTML(cover(d),d.cat)}</div><div class="grow"><div class="t">${esc(d.name)}</div><div class="s">${esc(spot(d.spotId).name)}</div><div class="tiny muted" style="margin-top:3px">Last time, ${fmtShort(p.date)}: ${REACT[p.reaction].e} ${REACT[p.reaction].l}</div></div></div><div class="note">${ic('info')}<span>This adds a new visit. Your earlier photos, notes and reactions stay as they are.</span></div>`}
- if(L.mode==='edit'){const n=expsOf(L.dishId).length;b+=`<div class="note" style="margin-top:2px">${ic('info')}<span>You're editing the ${fmtD(L.date)} visit.${n>1?` Your other ${n-1} visit${n>2?'s':''} stay as they are. Changing the dish name or category updates it everywhere.`:''}</span></div>`}
- if(L.mode==='saved'){const s=S.saved.find(x=>x.id===L.savedId);if(s&&s.source)b+=`<div class="note" style="margin-top:4px">${ic('bookmark')}<span>Recommended by <b>${esc(user(s.source.userId).name)}</b>. Once you save this, it moves to Tried.</span></div>`}
- b+=`<div id="logPhotos" style="margin-top:12px">${logPhotosHTML()}</div>`;
+ const L=UI.log,shot=L.step==='shot',title={revisit:'Add a revisit',saved:'Log what you tried',edit:'Edit memory',new:'New memory'}[L.mode];
+ const head=`<div class="ttl">${title}</div>${shot&&L.reaction?`<button class="lgnext" data-a="logNext">Next</button>`:''}`;
+ let n='';
+ {const dr=L.dare&&curDare();if(dr&&dr.id===L.dare&&!dareExp(dr))n+=`<div class="note" style="margin:0 0 12px;font-size:14px">${ic('spark')}<span>Your dare: <b>${dareText(dr.id).t}</b></span></div>`}
+ if(L.restored)n+=`<div class="note" style="margin:0 0 12px;font-size:14px;align-items:center">${ic('info')}<span class="grow">We kept your unsaved draft.</span><button data-a="clearDraft" style="font-weight:700;min-height:44px;margin:-11px 0">Start fresh</button></div>`;
+ if(shot)return [head,`<div class="lgs shot" data-k="lg-shot" tabindex="-1">${n?`<div style="margin-bottom:-12px">${n}</div>`:''}<div id="logPhotos" class="lgp">${logPhotosHTML()}</div><h2 class="lgq">How was it?</h2><div class="lgr" role="radiogroup" aria-label="How was it?">${rxBtns()}</div></div>`];
+ const go=ic('back',16).replace('class="i"','class="i go"'),many=L.mode==='edit'&&expsOf(L.dishId).length>1;
+ const row=(i,id,l,v)=>`<button class="strow" data-a="logPick" data-v="${id}">${ic(i,20)}<span class="grow">${l}</span><em class="ell">${v}</em>${go}</button>`;
+ if(many)n+=`<div class="note" style="margin:0 0 12px;font-size:14px">${ic('info')}<span>You're editing the ${fmtD(L.date)} visit. A new dish name or category changes all ${expsOf(L.dishId).length} visits.</span></div>`;
+ if(L.mode==='saved'){const s=S.saved.find(x=>x.id===L.savedId);if(s&&s.source)n+=`<div class="note" style="margin:0 0 12px;font-size:14px">${ic('bookmark')}<span>Recommended by <b>${esc(user(s.source.userId).name)}</b></span></div>`}
+ let b=n+`<div id="logPhotos">${logPhotosHTML()}</div><div class="lgr sm" role="radiogroup" aria-label="How was it?">${rxBtns()}</div>`;
+ if(L.mode==='revisit'){const d=dish(L.dishId),p=latest(d.id);b+=`<div class="li" style="margin-bottom:14px"><div class="thumb">${photoHTML(cover(d),d.cat)}</div><div class="grow"><div class="t">${esc(d.name)}</div><div class="s">${esc(spot(d.spotId).name)}</div><div class="s">Last time, ${fmtShort(p.date)}: ${REACT[p.reaction].e} ${REACT[p.reaction].l}</div></div></div>`}
+ b+='<div class="stg">';
  if(L.mode!=='revisit'){
-  const names=[...new Set(S.dishes.map(d=>d.name).concat(S.posts.map(p=>p.dish),S.saved.filter(s=>s.type==='dish').map(s=>s.name)))].sort();
-  b+=`<div class="label"><label for="logName">Dish <span class="req">*</span></label></div><div class="${mc('dish name')}"><input class="field" id="logName" data-lf="name" list="dishNames" placeholder="e.g. Butter chicken, Filter coffee" value="${esc(L.name)}" autocomplete="off"><datalist id="dishNames">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
-  <div class="label"><span>Food spot <span class="req">*</span></span></div><div class="${mc('food spot')}">${L.mode==='edit'&&expsOf(L.dishId).length>1?`<div class="picked"><span style="color:var(--accent)">${ic('pin')}</span><div class="grow"><div style="font-weight:600">${esc(spot(L.spotId).name)}</div><div class="tiny muted">The place is shared by all visits of this dish</div></div></div>`:logSpotHTML()}</div>`;
-  if(L.mode==='new'&&L.spotId){const had=dishesAt(L.spotId);if(had.length)b+=`<div class="tiny muted" style="margin:10px 2px 6px;font-weight:600">Had one of these again?</div><div class="chips">${had.map(d=>`<button class="chip sm" data-a="toRevisit" data-id="${d.id}">${ic('redo',13)} ${esc(d.name)}</button>`).join('')}</div>`}
-  b+=`<div class="label"><span>Category</span><span class="opt">${L.catAuto&&L.cat?'suggested · ':''}optional</span></div><div class="chips wrap" id="logCats">${logCatsHTML()}</div>`;
+  const s=L.spotId&&spot(L.spotId),fixed=many||L.mode==='saved'&&s;
+  b+=`<div class="lgsec"><input class="lgin" id="logName" data-lf="name" aria-label="Dish name" aria-describedby="errName" placeholder="What did you have?" value="${esc(L.name)}" autocomplete="off" enterkeyhint="done"><div class="lgerr" id="errName" role="alert">${logErr('dish name')}</div><div class="chips" id="nameSug">${nameSugHTML()}</div></div>
+  <div class="lgsec"><button class="lgpl" ${fixed?'disabled':'data-a="logPick" data-v="logSpot"'}>${ic('pin',20)}<span class="grow">${s?`<b class="ell">${esc(s.name)}</b><small class="ell">${esc(s.area)}, ${esc(s.city||s.country||'')}</small>`:'<span class="ask">Where was it?</span>'}</span>${fixed?'':go}</button><div class="lgerr" role="alert">${logErr('food spot')}</div>${s?'':`<div class="chips">${recentSpots().map(s=>`<button class="chip" data-a="pickSpot" data-id="${s.id}">${esc(s.name)}</button>`).join('')}</div>`}</div>`;
  }
- b+=`<div class="label"><span>How was it? <span class="req">*</span></span></div><div class="rxs ${mc('how it was')}" role="radiogroup" aria-label="How was it?">${Object.entries(REACT).map(([k,r])=>`<button class="rx ${k} ${L.reaction===k?'on':''}" role="radio" aria-checked="${L.reaction===k}" data-a="logReact" data-v="${k}"><b aria-hidden="true">${r.e}</b>${r.l}</button>`).join('')}</div>
- <div class="label"><span>When</span></div><div class="row" style="flex-wrap:wrap"><button class="chip ${L.date===todayISO()?'on':''}" data-a="logDate" data-v="0">Today</button><button class="chip ${L.date===yISO(1)?'on':''}" data-a="logDate" data-v="1">Yesterday</button><label class="chip ${L.date!==todayISO()&&L.date!==yISO(1)?'on':''}" style="position:relative">${ic('spark',13)} ${L.date!==todayISO()&&L.date!==yISO(1)?fmtD(L.date):'Pick a date'}<input type="date" data-ld="date" max="${todayISO()}" value="${L.date}" aria-label="Pick a date" style="position:absolute;inset:0;opacity:0;width:100%;cursor:pointer"></label></div>
- <div class="label"><label for="logNote">Note</label><span class="opt">Optional</span></div><textarea class="field" id="logNote" data-lf="note" placeholder="What made it memorable? What would you order next time?">${esc(L.note)}</textarea>`;
- const friends=S.users.filter(u=>u.rel==='connected'||u.rel==='following'||S.followers.includes(u.id));
- if(friends.length)b+=`<div class="label"><span>Who were you with?</span><span class="opt">Optional</span></div><div class="chips wrap">${friends.map(u=>`<button class="chip ${L.friends.includes(u.id)?'on':''}" data-a="logFriend" data-v="${u.id}" aria-pressed="${L.friends.includes(u.id)}">${avatar(u,'xs').replace('class="av xs"','class="av xs" style="width:22px;height:22px;border-radius:7px;box-shadow:none"')} ${esc(u.name.split(' ')[0])}</button>`).join('')}</div>${L.friends.length?`<p class="tiny muted" style="margin-top:2px">Tagged friends get a notification and can remove themselves from the memory.</p>`:''}`;
- b+=`<div class="label"><span>Who can see this memory</span></div><div class="seg" style="margin-bottom:4px">${Object.entries(VIS).map(([k,v])=>`<button class="${L.vis===k?'on':''}" data-a="logVis" data-v="${k}" aria-pressed="${L.vis===k}">${ic(v.ic,14)} ${v.l}</button>`).join('')}</div>
- <p class="tiny muted">${VIS[L.vis].d}${L.vis==='public'&&S.me.profileType==='private'?' Your profile is private, so only approved friends will actually see it.':''}</p>
- ${L.vis!=='private'?`<button class="setrow" data-a="logHideLoc" style="border:0;padding-top:10px"><div><div style="font-weight:600;font-size:14px">Hide the exact place</div><div class="tiny muted">Others see the dish and city, not the food spot</div></div><span class="tog ${L.hideLoc?'on':''}"></span></button>`:''}<div style="height:10px"></div>`;
- const foot=`<div id="logHint" class="lhint" role="status">${logHint()}</div><button class="btn pri full" data-a="saveLog">${ic('check')} ${L.mode==='edit'?'Save changes':'Save to my diary'}</button>`;
- return [head,b,foot];
+ b+=`<div class="lgsec"><textarea class="lgin" id="logNote" data-lf="note" rows="2" aria-label="Note" placeholder="Add a note">${esc(L.note)}</textarea></div></div>
+ <div class="stg" style="margin-top:14px">${row('cal','logWhen','When',logDay(L.date))}${logPals().length?row('users','logWith','With',L.friends.length?esc(L.friends.map(f=>user(f).name.split(' ')[0]).join(', ')):'Add friends'):''}${row(VIS[L.vis].ic,'logSee','Who can see it',VIS[L.vis].l)}${L.mode==='revisit'?'':row('grid','logCat','Category',`<span id="logCatV">${L.cat||'None'}</span>`)}</div>`;
+ return [head,`<div class="lgs" data-k="lg-info" tabindex="-1">${b}</div>`,`<button class="btn pri full" style="min-height:52px;font-size:17px" data-a="saveLog">${L.mode==='edit'?'Save changes':'Save to my diary'}</button>`];
 }
-const MISSTXT={'dish name':['Name the dish','Like Butter chicken'],'food spot':['Pick where you ate it','Search or add a spot'],'how it was':['Tell us how it was','Loved it, It was fine or Not for me']};
-function logHint(){const m=logMissing();if(!m.length)return `<span class="lhok">${ic('check',14)} Ready to save</span>`;return `<div class="lhh">${m.length===1?'One thing left':m.length+' things left'} before you can save</div><div class="lhrow">${m.map(k=>`<button class="lhi" data-a="goMiss" data-v="${k}"><b>${MISSTXT[k][0]}</b><span>${MISSTXT[k][1]}</span></button>`).join('')}</div>`}
-function updateLogHint(){const h=$('#logHint');if(h)h.innerHTML=logHint()}
+const logErr=k=>UI.log.showMiss&&logMissing().includes(k)?{'dish name':'Add the dish name to save','food spot':'Add the place to save'}[k]:'';
+const recentSpots=()=>[...new Set(S.visits.slice().sort((a,b)=>a.date<b.date?1:-1).map(v=>v.spotId))].slice(0,5).map(spot);
+/* one-tap dish names: what was had at this place (or lately) before typing, then matches */
+function nameSugHTML(){
+ const L=UI.log,t=L.name.trim().toLowerCase(),lately=S.dishes.slice().sort((a,b)=>latest(a.id).date<latest(b.id).date?1:-1);
+ let m;if(!t)m=[...(L.spotId?dishesAt(L.spotId):[]),...lately].map(d=>d.name);
+ else{m=S.dishes.map(d=>d.name).concat(S.posts.map(p=>p.dish),S.saved.filter(s=>s.type==='dish').map(s=>s.name)).filter(x=>x.toLowerCase().includes(t));if(m.some(x=>x.toLowerCase()===t))m=[];else m.sort((a,b)=>b.toLowerCase().startsWith(t)-a.toLowerCase().startsWith(t))}
+ return [...new Set(m)].slice(0,6).map(x=>`<button class="chip" data-a="logName" data-v="${esc(x)}">${esc(x)}</button>`).join('');
+}
+function setLogName(v){
+ const L=UI.log;L.name=v;if(L.catAuto){L.cat=guessCat(v);const c=$('#logCatV');if(c)c.textContent=L.cat||'None'}
+ const e=$('#errName');if(e)e.textContent=logErr('dish name');const n=$('#nameSug');if(n)n.innerHTML=nameSugHTML();
+}
+/* between the two pages: they slide past each other while the photo itself travels to its new place */
+function logGo(step){
+ const L=UI.log,ov=[...document.querySelectorAll('.ov:not(.leave)')].pop(),box=ov.querySelector('.ovb'),old=box.querySelector('.lgs'),dir=step==='info'?1:-1,pic=()=>{const all=[...ov.querySelectorAll('#logPhotos .ph:not(.none)')],w=box.getBoundingClientRect();return all.find(x=>{const r=x.getBoundingClientRect();return r.left>=w.left-2&&r.left<w.right-40})||all[0]};
+ const p0=pic(),r0=p0&&p0.getBoundingClientRect(),idx=p0&&[...ov.querySelectorAll('#logPhotos .ph:not(.none)')].indexOf(p0);
+ L.step=step;box.scrollTop=0;render();const now=box.querySelector('.lgs');now.focus({preventScroll:true});if(REDUCE())return;
+ now.animate([{opacity:0,transform:`translateX(${36*dir}px)`},{opacity:1,transform:'none'}],{duration:380,easing:EASE});
+ const foot=ov.querySelector('.ovf');if(foot)foot.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:380,easing:EASE});
+ const p1=p0&&ov.querySelectorAll('#logPhotos .ph:not(.none)')[idx];if(!p1||p1.nodeName!=='IMG')return;
+ now.getAnimations().forEach(a=>a.currentTime=380);const r1=p1.getBoundingClientRect();now.getAnimations().forEach(a=>a.currentTime=0); // measure where it lands, not where the slide starts
+ const o=ov.getBoundingClientRect(),f=p1.cloneNode();f.className='lgfly';f.loading='eager';ov.append(f);p1.style.visibility='hidden';
+ const at=(r,rad)=>({left:r.left-o.left+'px',top:r.top-o.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:rad+'px'}),big=30,sm=20;
+ f.animate([at(r0,dir>0?big:sm),at(r1,dir>0?sm:big)],{duration:420,easing:EASE,fill:'both'}).onfinish=()=>{p1.style.visibility='';f.remove()};
+}
+function logSheet(t){
+ const L=UI.log,opt=(a,v,on,h,ico='')=>`<button class="opt-row lgo ${on?'on':''}" aria-pressed="${!!on}" data-a="${a}" data-v="${v}">${ico}<div class="grow">${h}</div>${on?ic('check'):''}</button>`,done='<button class="btn pri full" style="margin-top:6px;min-height:50px" data-a="closeModal">Done</button>';
+ if(t==='logSpot')return `<div class="lgplace"><h2 style="margin-bottom:12px">${L.adding?'Add a place':'Where was it?'}</h2>${logSpotHTML()}</div>`;
+ if(t==='logWhen'){const other=L.date!==todayISO()&&L.date!==yISO(1);return `<h2 style="margin-bottom:14px">When did you have it?</h2>${opt('logDate',0,L.date===todayISO(),'Today')}${opt('logDate',1,L.date===yISO(1),'Yesterday')}<label class="opt-row lgo ${other?'on':''}" style="position:relative"><div class="grow">${other?fmtD(L.date):'Another day'}</div>${ic(other?'check':'cal')}<input type="date" data-ld="date" max="${todayISO()}" value="${L.date}" aria-label="Another day" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer"></label>`}
+ if(t==='logWith')return `<h2 style="margin-bottom:6px">Who were you with?</h2><p class="muted" style="margin-bottom:14px">They get a notification and can remove themselves.</p>${logPals().map(u=>opt('logFriend',u.id,L.friends.includes(u.id),esc(u.name),avatar(u,'sm'))).join('')}<div style="position:sticky;bottom:0">${done}</div>`;
+ if(t==='logSee')return `<h2 style="margin-bottom:14px">Who can see it?</h2>${Object.entries(VIS).map(([k,v])=>opt('logVis',k,L.vis===k,v.l+`<div class="muted" style="font-size:14px;font-weight:500">${{private:'Nobody else sees it',connections:'People you approved',public:S.me.profileType==='private'?'Your profile is private, so still only friends':'Anyone on Dishlog'}[k]}</div>`,`<span class="oi">${ic(v.ic)}</span>`)).join('')}${L.vis!=='private'?`<button class="setrow" role="switch" aria-checked="${L.hideLoc}" data-a="logHideLoc" style="border:0"><div><div style="font-weight:600;font-size:16px">Hide the exact place</div><div class="muted" style="font-size:14px">Others see the dish and city only</div></div><span class="tog ${L.hideLoc?'on':''}"></span></button>`:''}${done}`;
+ return `<h2 style="margin-bottom:14px">Category</h2>${CATS.map(c=>opt('logCat',c,L.cat===c,c,`<span aria-hidden="true" style="font-size:22px">${CATICON[c]}</span>`)).join('')}`;
+}
 function logPhotosHTML(){
- const L=UI.log;
- if(!L.photos.length)return `<button class="pdrop" data-a="pickPhoto"><span class="pdi">${ic('camera',30)}</span><b>Add a photo of your dish</b><span class="tiny muted">Optional, but it's what brings the memory back</span></button><div style="text-align:center;margin-top:8px"><button class="tiny muted" data-a="samplePhoto" style="font-weight:600;text-decoration:underline;min-height:32px">No photo handy? Use a sample</button></div>`;
- return `<div class="strip" style="margin:0">`+L.photos.map((p,i)=>p.status==='loading'?`<div class="ptile load" role="status" aria-label="Uploading photo"><div class="spin"></div></div>`:p.status==='error'?`<div class="ptile err">Couldn't add photo<button class="btn sm" data-a="retryPhoto" data-i="${i}" style="padding:3px 8px;font-size:11px;min-height:26px">Retry</button><button class="x" data-a="rmPhoto" data-i="${i}" aria-label="Remove">${ic('x')}</button></div>`:`<div class="ptile">${photoHTML(p.src||p.pid?{src:p.src,pid:p.pid}:p.mock,L.cat)}<button class="x" data-a="rmPhoto" data-i="${i}" aria-label="Remove photo">${ic('x')}</button></div>`).join('')+
- (L.photos.length<6?`<button class="ptile add" data-a="pickPhoto">${ic('camera')}Add photo</button><button class="ptile add" data-a="samplePhoto" style="border-style:dotted">${ic('spark')}Sample</button>`:'')+`</div>`;
+ const L=UI.log,img=p=>photoHTML(p.src||p.pid?{src:p.src,pid:p.pid}:p.mock,L.cat).replace(' loading="lazy"','');
+ if(L.step==='shot'){
+  if(!L.photos.length)return `<button class="lgdrop" data-a="pickPhoto"><i>${ic('camera',36)}</i>Add a photo</button><button class="lgsmp" data-a="samplePhoto">Use a sample photo</button>`;
+  return `<div class="lgreel">${L.photos.map((p,i)=>`<div class="lgshot">${p.status==='loading'?'<div class="spin" role="status" aria-label="Adding photo"></div>':p.status==='error'?`This photo couldn't be added<button class="btn" data-a="retryPhoto" data-i="${i}">Try again</button>`:img(p)}<button class="lgx" data-a="rmPhoto" data-i="${i}" aria-label="Remove photo">${ic('x',18)}</button></div>`).join('')}</div>${L.photos.length<6?`<button class="lgmore" data-a="pickPhoto">${ic('plus',18)}Add another</button>`:''}`;
+ }
+ return `<div class="strip" style="margin:0">`+L.photos.map((p,i)=>p.status==='loading'?`<div class="ptile load" role="status" aria-label="Adding photo"><div class="spin"></div></div>`:p.status==='error'?`<div class="ptile err">Couldn't add it<button class="btn sm" data-a="retryPhoto" data-i="${i}" style="padding:3px 8px;font-size:12px;min-height:30px">Retry</button><button class="x" data-a="rmPhoto" data-i="${i}" aria-label="Remove photo">${ic('x')}</button></div>`:`<div class="ptile">${img(p)}<button class="x" data-a="rmPhoto" data-i="${i}" aria-label="Remove photo">${ic('x')}</button></div>`).join('')+
+ (L.photos.length<6?`<button class="ptile add" data-a="pickPhoto">${ic('camera')}Add photo</button>`:'')+`</div>`;
 }
-function renderLogPhotos(){const el=$('#logPhotos');if(el)el.innerHTML=logPhotosHTML()}
+/* added: show the newest photo and let it settle in */
+function renderLogPhotos(added){
+ const el=$('#logPhotos');if(!el)return;const at=el.querySelector('.lgreel')?.scrollLeft||0;el.innerHTML=logPhotosHTML();const reel=el.querySelector('.lgreel');if(!reel)return;
+ reel.scrollLeft=added?reel.scrollWidth:at;if(added&&!REDUCE())reel.lastElementChild.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:360,easing:EASE});
+}
 function logSpotHTML(){
  const L=UI.log;
- if(L.spotId){const s=spot(L.spotId),st=spotStatus(s.id);return `<div class="picked"><span style="color:var(--accent)">${ic('pin')}</span><div class="grow"><div style="font-weight:600">${esc(s.name)}</div><div class="tiny muted">${esc(s.area)}, ${esc(s.city||s.country||'')}${st==='visited'?' · '+visitsAt(s.id).length+' earlier visit'+(visitsAt(s.id).length>1?'s':''):''}</div></div>${L.mode==='saved'?'':`<button class="btn sm" data-a="changeSpot">Change</button>`}</div>`}
- if(L.adding){const f=UI.form,ne=k=>(f.nsErr||[]).includes(k)?'nsbad':'';return `<div class="box nsbox" style="margin:0"><div style="font-weight:600;margin-bottom:8px">Add a food spot</div>
+ if(L.adding){const f=UI.form,ne=k=>(f.nsErr||[]).includes(k)?'nsbad':'';return `<div class="nsbox">
   <div class="nsl">Restaurant name <span class="rq">*</span></div><input class="field ${ne('name')}" data-f="ns_name" placeholder="e.g. Olive &amp; Oregano" value="${esc(f.ns_name||'')}">
   <div class="nsl">Country <span class="rq">*</span></div><select class="field" data-f="ns_country">${COUNTRIES.map(c=>`<option ${(f.ns_country||countryOf({city:S.me.city})||'India')===c?'selected':''}>${c}</option>`).join('')}</select>
   <div class="nsl">City <span class="rq">*</span></div><input class="field ${ne('city')}" data-f="ns_city" list="citylist" placeholder="e.g. Rome" value="${esc(f.ns_city||'')}"><datalist id="citylist">${CITYLIST.map(c=>`<option value="${c}">`).join('')}</datalist>
   <div class="nsl">Area <span class="opt">Optional</span></div><input class="field" data-f="ns_area" placeholder="e.g. Bandra" value="${esc(f.ns_area||'')}">
   <div class="nsl">Cuisine <span class="opt">Optional</span></div><input class="field" data-f="ns_cuisine" placeholder="e.g. Italian" value="${esc(f.ns_cuisine||'')}">
-  ${f.dup?`<div class="warn">Looks like <b>${esc(spot(f.dup).name)}</b> (${esc(spot(f.dup).area)}, ${esc(spot(f.dup).city)}) is already on Dishlog. Using it keeps all your visits in one place.<div class="row" style="margin-top:8px"><button class="btn sm dark" data-a="pickSpot" data-id="${f.dup}">Use that one</button><button class="btn sm" data-a="addSpot" data-force="1">It's a different place</button></div></div>`:`<div class="row" style="margin-top:10px"><button class="btn sm dark" data-a="addSpot">Add food spot</button><button class="btn sm ghost" data-a="cancelAdd">Cancel</button></div>`}</div>`}
- return `<input class="field" id="spotQ" data-in="spotQ" placeholder="Search food spots" value="${esc(L.spotQ)}" autocomplete="off"><div id="spotSug">${spotSugHTML()}</div>`;
+  ${f.dup?`<div class="warn">Looks like <b>${esc(spot(f.dup).name)}</b> (${esc(spot(f.dup).area)}, ${esc(spot(f.dup).city)}) is already on Dishlog. Using it keeps all your visits in one place.<div class="row" style="margin-top:8px"><button class="btn sm dark" data-a="pickSpot" data-id="${f.dup}">Use that one</button><button class="btn sm" data-a="addSpot" data-force="1">It's a different place</button></div></div>`:`<div class="row" style="margin-top:10px"><button class="btn dark" data-a="addSpot" style="flex:1;min-height:50px;font-size:16px">Add place</button><button class="btn ghost" data-a="cancelAdd" style="min-height:50px">Cancel</button></div>`}</div>`}
+ return `<input class="field" id="spotQ" data-in="spotQ" placeholder="Search places" aria-label="Search places" value="${esc(L.spotQ)}" autocomplete="off"><div id="spotSug">${spotSugHTML()}</div>`;
 }
 function spotSugHTML(){
  const L=UI.log,t=L.spotQ.trim().toLowerCase();
@@ -2055,15 +2092,15 @@ function spotSugHTML(){
  ${t&&!list.length?'':''}</div>`;
 }
 function addFiles(files){
- [...files].forEach(f=>{const slot={status:'loading'};UI.log.photos.push(slot);renderLogPhotos();
-  processFile(f).then(async src=>{try{slot.pid=await phPut(src)}catch(e){}slot.src=src;slot.status='ok'}).catch(()=>{slot.status='error'}).finally(renderLogPhotos)});
+ [...files].forEach(f=>{const slot={status:'loading'};UI.log.photos.push(slot);renderLogPhotos(true);
+  processFile(f).then(async src=>{try{slot.pid=await phPut(src)}catch(e){}slot.src=src;slot.status='ok'}).catch(()=>{slot.status='error'}).finally(()=>renderLogPhotos())});
 }
 function processFile(f){return new Promise((res,rej)=>{if(!f.type.startsWith('image/')||f.size>20e6)return setTimeout(rej,500);const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{try{const m=900,s=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.8))}catch(e){rej(e)}};img.onerror=()=>rej();img.src=url})}
 function snapshot(){return JSON.stringify({dishes:S.dishes,visits:S.visits,exps:S.exps,saved:S.saved,collections:S.collections,customSpots:S.customSpots})}
 function restore(snap){Object.assign(S,JSON.parse(snap))}
 function saveLog(force){
  const L=UI.log,m=logMissing();
- if(m.length){L.showMiss=true;render();toast('Add '+m.join(', ')+' to save');return}
+ if(m.length){L.showMiss=true;if(m[0]==='how it was'&&m.length===1){logGo('shot');return}render();const f=m[0]==='dish name'?$('#logName'):document.querySelector('[data-v=logSpot]');if(f){f.focus({preventScroll:true});f.scrollIntoView({behavior:REDUCE()?'auto':'smooth',block:'center'})}return}
  if(L.photos.some(p=>p.status==='loading'))return toast('Hang on, a photo is still uploading');
  if(L.photos.some(p=>p.status==='error')&&!force){UI.modal={type:'confirm',title:'A photo didn\'t upload',body:'You can retry it, or save this memory without it.',ok:'Save without it',onOk:()=>saveLog(true)};return render()}
  if(L.mode!=='revisit'&&L.mode!=='edit'&&!L.dishId){const ex=inDiary(L.name,L.spotId);if(ex&&!L.separate){UI.modal={type:'dupDish',id:ex.id};return render()}}
@@ -2479,6 +2516,7 @@ function xpBurst(delta,reasons){
 function modalHTML(){
  const M=UI.modal,f=UI.form;
  if(M.type==='leaveLog'){const ed=UI.log&&UI.log.mode==='edit',nw=UI.log&&UI.log.mode==='new';return `<h2>${ed?'Discard your changes?':'Leave this memory?'}</h2><p class="muted" style="margin-bottom:16px">${ed?'Your edits to this visit won\'t be saved.':nw?'Keep it as a draft and finish it later, or discard it.':'What you\'ve entered won\'t be saved.'}</p>${nw?`<button class="btn pri full" data-a="keepDraft">Keep as draft</button>`:''}<button class="btn full danger" style="margin-top:8px" data-a="discardLog">Discard</button><button class="btn full ghost" style="margin-top:6px" data-a="closeModal">Keep editing</button>`}
+ if(['logSpot','logWhen','logWith','logSee','logCat'].includes(M.type))return logSheet(M.type);
  if(M.type==='share')return shareModal(M);
  if(M.type==='day'){const es=dayExps(M.v);return `<h2>${fmtD(M.v)}</h2><p class="muted" style="margin-bottom:14px">${es.length} memories. Which one?</p><div class="list">${es.map(e=>{const d=dish(e.dishId);return `<button class="li" data-a="dayPick" data-id="${e.id}"><div class="thumb">${photoHTML(e.photos[0],d.cat)}</div><div class="grow"><div class="t ell">${esc(d.name)}</div><div class="s ell">${esc(spot(d.spotId).name)}</div></div><span style="font-size:22px" role="img" aria-label="${REACT[e.reaction].l}">${REACT[e.reaction].e}</span></button>`}).join('')}</div>`}
  if(M.type==='reward')return rewardModal(M);
@@ -2629,9 +2667,11 @@ function push(o){UI.stack.push(o);histAdd();render()}
 function pop(){const o=UI.stack.pop();if(o&&o.type==='search')rememberSearch();histDrop(1);render()}
 function rememberSearch(){const q=UI.search.q.trim();if(q.length>1){S.recentQ=[q,...(S.recentQ||[]).filter(x=>x.toLowerCase()!==q.toLowerCase())].slice(0,5);save()}}
 function logDirty(){const L=UI.log;return L&&(L.mode==='new'&&(L.name||L.spotId)||L.photos.length||L.note||L.reaction)&&L.mode!=='edit'?true:(L&&L.mode==='edit')}
-function requestBack(){const o=UI.stack[UI.stack.length-1];if(!o)return;if(o.type==='log'&&logDirty()){UI.modal={type:'leaveLog'};return render()}if(o.type==='log')UI.log=null;pop()}
+/* the second page of adding a dish goes back to the first; editing only has the one page */
+function logBackTo(){const L=UI.log;return !!L&&L.step==='info'&&L.mode!=='edit'}
+function requestBack(){const o=UI.stack[UI.stack.length-1];if(!o)return;if(o.type==='log'&&logBackTo())return logGo('shot');if(o.type==='log'&&logDirty()){UI.modal={type:'leaveLog'};return render()}if(o.type==='log')UI.log=null;pop()}
 window.addEventListener('popstate',ev=>{if(UI.skip>0){UI.skip--;return}UI.still=!!ev.hasUAVisualTransition;queueMicrotask(()=>UI.still=false); /* a swipe back is already animated by the phone */
- UI.hist=Math.max(0,(UI.hist||0)-1);if(UI.modal){UI.modal=null;histAdd();return render()}if(!UI.stack.length)return;const o=UI.stack[UI.stack.length-1];if(o.type==='log'&&logDirty()){histAdd();UI.modal={type:'leaveLog'};return render()}if(o.type==='log')UI.log=null;if(o.type==='search')rememberSearch();UI.stack.pop();render()});
+ UI.hist=Math.max(0,(UI.hist||0)-1);if(UI.modal){UI.modal=null;histAdd();return render()}if(!UI.stack.length)return;const o=UI.stack[UI.stack.length-1];if(o.type==='log'&&logBackTo()){histAdd();return logGo('shot')}if(o.type==='log'&&logDirty()){histAdd();UI.modal={type:'leaveLog'};return render()}if(o.type==='log')UI.log=null;if(o.type==='search')rememberSearch();UI.stack.pop();render()});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(UI.modal){UI.modal=null;render()}else if(UI.stack.length)requestBack();return}
  if(ev.key==='Tab'){const box=document.querySelector('.modal')||[...document.querySelectorAll('.ov:not(.leave)')].pop();if(!box)return;const f=[...box.querySelectorAll('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])')].filter(e=>!e.disabled&&e.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus()}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus()}else if(!box.contains(document.activeElement)){ev.preventDefault();first.focus()}}});
 const A={
@@ -2744,26 +2784,26 @@ const A={
  // log
  openLog:ds=>openLog(ds),
  editExp:ds=>openLog({mode:'edit',id:ds.id}),
- toRevisit:ds=>{const d=dish(ds.id),L=UI.log;Object.assign(L,{mode:'revisit',dishId:d.id,name:d.name,spotId:d.spotId,cat:d.cat,catAuto:false});render()},
- logDate:ds=>{UI.log.date=yISO(+ds.v);render()},
+ logPick:ds=>{UI.log.adding=false;UI.log.spotQ='';UI.modal={type:ds.v};render()},
+ logNext:()=>logGo('info'),
+ logName:ds=>{setLogName(ds.v);render()},
+ logDate:ds=>{UI.log.date=yISO(+ds.v);UI.modal=null;render()},
  logHideLoc:()=>{UI.log.hideLoc=!UI.log.hideLoc;render()},
- logCat:ds=>{UI.log.cat=UI.log.cat===ds.v?'':ds.v;UI.log.catAuto=false;render()},
- logReact:ds=>{UI.log.reaction=ds.v;render()},
+ logCat:ds=>{UI.log.cat=UI.log.cat===ds.v?'':ds.v;UI.log.catAuto=false;UI.modal=null;render()},
+ logReact:ds=>{const L=UI.log;L.reaction=ds.v;if(L.step==='shot')logGo('info');else render()},
  logVis:ds=>{UI.log.vis=ds.v;render()},
  logFriend:ds=>{const f=UI.log.friends,i=f.indexOf(ds.v);i>=0?f.splice(i,1):f.push(ds.v);render()},
- pickSpot:ds=>{UI.log.spotId=ds.id;UI.log.adding=false;UI.form={};render()},
- changeSpot:()=>{UI.log.spotId='';UI.focus='#spotQ';render()},
+ pickSpot:ds=>{UI.log.spotId=ds.id;UI.log.adding=false;UI.form={};UI.modal=null;render()},
  startAdd:()=>{UI.log.adding=true;UI.form={ns_name:UI.log.spotQ.trim(),ns_city:S.me.city};render()},
  cancelAdd:()=>{UI.log.adding=false;UI.form={};render()},
  addSpot:ds=>{const f=UI.form;const country=f.ns_country||countryOf({city:S.me.city})||'India';const city=(f.ns_city||'').trim();const err=[];if(!(f.ns_name||'').trim())err.push('name');if(!city)err.push('city');f.nsErr=err;if(err.length){render();return toast(err.length===2?'Add the restaurant name and city':err[0]==='name'?'Add the restaurant name':'Add the city')}
   if(!ds.force){const dup=similarSpot(f.ns_name,city);if(dup){f.dup=dup.id;return render()}}
   const s={id:uid('s'),name:f.ns_name.trim(),area:(f.ns_area||'').trim()||city||country,city,country,cuisine:(f.ns_cuisine||'').trim()||'Food spot',price:'',x:30+Math.random()*40,y:30+Math.random()*40,custom:true};
-  S.customSpots.push(s);UI.log.spotId=s.id;UI.log.adding=false;UI.form={};save();render();toast('Food spot added')},
+  S.customSpots.push(s);UI.log.spotId=s.id;UI.log.adding=false;UI.form={};UI.modal=null;save();render();toast('Place added')},
  pickPhoto:()=>{UI.retry=null;$('#file').click()},
  retryPhoto:ds=>{UI.log.photos.splice(+ds.i,1);renderLogPhotos();$('#file').click()},
  rmPhoto:ds=>{UI.log.photos.splice(+ds.i,1);renderLogPhotos()},
- goMiss:ds=>{const sel={'dish name':'[data-lf="name"]','food spot':'[data-in="spotQ"]','how it was':'.rxs'}[ds.v];const el=sel&&document.querySelector(sel);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');if(el.focus&&el.tagName==='INPUT')setTimeout(()=>el.focus({preventScroll:true}),350)},
- samplePhoto:()=>{const L=UI.log,SP=['chicken65','brownie','treslecheslime'];const have=L.photos.map(p=>p.mock&&p.mock.img);const k=SP.find(x=>!have.includes(x))||SP[L.photos.length%SP.length];L.photos.push({status:'ok',mock:{img:k,h:30}});renderLogPhotos()},
+ samplePhoto:()=>{const L=UI.log,SP=['chicken65','brownie','treslecheslime'];const have=L.photos.map(p=>p.mock&&p.mock.img);const k=SP.find(x=>!have.includes(x))||SP[L.photos.length%SP.length];L.photos.push({status:'ok',mock:{img:k,h:30}});renderLogPhotos(true)},
  saveLog:()=>saveLog(),
  dupRevisit:()=>{const id=UI.modal.id;UI.modal=null;UI.log.dishId=id;UI.log.mode='revisit';saveLog()},
  dupSeparate:()=>{UI.modal=null;UI.log.separate=true;saveLog()},
@@ -2807,14 +2847,14 @@ document.addEventListener('click',ev=>{
 document.addEventListener('input',ev=>{
  const el=ev.target,d=el.dataset;
  if(d.f){UI.form[d.f]=el.type==='checkbox'?el.checked:el.value;if(UI.form.nsErr&&el.value){const k=d.f==='ns_name'?'name':d.f==='ns_city'?'city':'';if(k){UI.form.nsErr=UI.form.nsErr.filter(x=>x!==k);el.classList.remove('nsbad')}}if(d.f==='ns_name'||d.f==='ns_city')UI.form.dup=null}
- if(d.lf){UI.log[d.lf]=el.value;if(d.lf==='name'&&UI.log.catAuto){const g=guessCat(el.value);if(g!==UI.log.cat){UI.log.cat=g;const c=$('#logCats');if(c)c.innerHTML=logCatsHTML()}}updateLogHint()}
+ if(d.lf==='name')setLogName(el.value);else if(d.lf)UI.log[d.lf]=el.value;
  if(d.in==='spotQ'){UI.log.spotQ=el.value;const s=$('#spotSug');if(s)s.innerHTML=spotSugHTML()}
  if(d.in==='search'){UI.search.q=el.value;const r=$('#sres');if(r)r.innerHTML=searchResults()}
 });
 document.addEventListener('change',ev=>{
  const el=ev.target,d=el.dataset;
  if(el.id==='file'){if(UI.log&&el.files.length)addFiles(el.files);el.value='';return}
- if(d.ld==='date'&&UI.log){if(el.value&&el.value<=todayISO())UI.log.date=el.value;render()}
+ if(d.ld==='date'&&UI.log){if(el.value&&el.value<=todayISO()){UI.log.date=el.value;UI.modal=null}render()}
  if(d.ch==='fSpot'){UI.fSpot=el.value;render()}
  if(d.ch==='bulkScope'){UI.form.scope=el.value;render()}
  if(d.ch==='svCity'){UI.svCity=el.value;render()}
