@@ -1131,7 +1131,13 @@ position:relative;aspect-ratio:1/1.06;margin:-26px -16px 0;border-radius:0;overf
 .pfhd .av.lg{width:88px;height:88px;border-radius:28px;margin:0;box-shadow:none}
 .pfhd button{text-align:center;min-height:56px}.pfhd b{display:block;font:700 21px/1.15 var(--fd);letter-spacing:-.03em}.pfhd button span{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
 .pfhd+.pname{font-size:18px;margin:12px 0 2px}.pfbio{font-size:14px;line-height:1.4}
-.pfbt{gap:8px;margin:14px 0 18px}.pfbt .btn{flex:1;min-height:40px;border-radius:14px;font-size:14px;box-shadow:var(--gsh)}
+.pfbt{gap:8px;margin:14px 0 18px}.pfbt .btn{flex:1;min-height:44px;border-radius:14px;font-size:15px;box-shadow:var(--gsh)}
+.pfn{text-align:center}.pfn span{display:block;font-size:14px;color:var(--ink2);margin-top:2px}
+/* photo grid, on people's profiles and anywhere else that shows posts as photos */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:0 -16px}
+.pgrid button{position:relative;aspect-ratio:1;min-width:0;overflow:hidden;background:var(--tile2)}
+.pgrid .ph{position:absolute;inset:0;width:100%;height:100%;border-radius:0;object-fit:cover;--fs:44px;transition:opacity .15s}.pgrid button:active .ph{opacity:.7}
+.pgrid button:focus-visible{outline:3px solid var(--fg);outline-offset:-3px}
 .stg{background:var(--tile);border-radius:22px;box-shadow:var(--gsh);padding:0 14px}
 .stl{font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--ink2);margin:20px 4px 8px}
 .strow{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;font-size:15px;text-align:left}
@@ -1220,12 +1226,12 @@ const DIR=[
 /* ============ Sample data ============ */
 function sample(me){
  const users=[
-  {id:'u1',name:'Aisha Khan',handle:'aisha.bites',city:'Mumbai',type:'public',rel:'following',h:340,bio:'Coastal food, always.'},
-  {id:'u2',name:'Rohan Iyer',handle:'rohan.tiffin',city:'Bengaluru',type:'private',rel:'connected',h:200,bio:'Breakfast is the best meal.'},
-  {id:'u3',name:'Meher Kapoor',handle:'meher.desserts',city:'Delhi',type:'public',rel:'none',h:290,bio:'Baker. Dessert diary.'},
-  {id:'u4',name:'Kabir Shah',handle:'kabir.k',city:'Mumbai',type:'private',rel:'none',h:30,bio:'Late night food runs.'},
-  {id:'u5',name:'Zoya Mirza',handle:'zoya.eats',city:'Mumbai',type:'public',rel:'none',h:160,bio:'Trying every chaat in Bandra.'},
-  {id:'u6',name:'Dev Nair',handle:'dev.on.a.plate',city:'Bengaluru',type:'public',rel:'following',h:110,bio:'Weekend café hopper.'}
+  {id:'u1',name:'Aisha Khan',handle:'aisha.bites',city:'Mumbai',type:'public',rel:'following',h:340,bio:'Coastal food, always.',fans:1248,follows:312},
+  {id:'u2',name:'Rohan Iyer',handle:'rohan.tiffin',city:'Bengaluru',type:'private',rel:'connected',h:200,bio:'Breakfast is the best meal.',fans:86,follows:104},
+  {id:'u3',name:'Meher Kapoor',handle:'meher.desserts',city:'Delhi',type:'public',rel:'none',h:290,bio:'Baker. Dessert diary.',fans:3406,follows:218},
+  {id:'u4',name:'Kabir Shah',handle:'kabir.k',city:'Mumbai',type:'private',rel:'none',h:30,bio:'Late night food runs.',fans:142,follows:167},
+  {id:'u5',name:'Zoya Mirza',handle:'zoya.eats',city:'Mumbai',type:'public',rel:'none',h:160,bio:'Trying every chaat in Bandra.',fans:529,follows:401},
+  {id:'u6',name:'Dev Nair',handle:'dev.on.a.plate',city:'Bengaluru',type:'public',rel:'following',h:110,bio:'Weekend café hopper.',fans:874,follows:263}
  ];
  const P=(id,userId,dish,spotId,cat,reaction,date,note,emoji,h,vis,likes)=>({id,userId,dish,spotId,cat,reaction,date,note,photo:{emoji,h},vis,likes});
  const posts=[
@@ -1247,7 +1253,31 @@ function sample(me){
   P('p16','u3','Margherita pizza','s19','Mains','loved',yISO(4),'Wood-fired, blistered crust, fresh basil. Simple and perfect.','🍕',20,'public',34),
   P('p17','u1','Pink sauce penne','s19','Mains','loved',yISO(6),'Creamy, a little tangy, and the garlic bread is a must.','🍝',30,'public',19),
   P('p18','u5','Hyderabadi chicken biryani','s17','Mains','loved',yISO(3),'Fragrant, fall-apart chicken and a cooling raita. Order the full plate.','🍛',30,'public',29),
-  P('p19','u2','Pan-fried gyoza','s21','Starters','loved',yISO(9),'Crispy bottoms, juicy inside. Tiny place, worth the queue.','🥟',8,'public',21)
+  P('p19','u2','Pan-fried gyoza','s21','Starters','loved',yISO(9),'Crispy bottoms, juicy inside. Tiny place, worth the queue.','🥟',8,'public',21),
+  P('p20','u1','Bombil fry','s5','Mains','loved','2026-10-04','So light it almost floats. Squeeze the lime.','🐟',32,'public',41),
+  P('p21','u1','Prawn koliwada','s2','Starters','loved','2026-09-27','Order two plates. One is never enough.','🍤',18,'public',36),
+  P('p22','u1','Sol kadhi','s5','Drinks','loved','2026-09-19','The only way to end a coastal lunch.','🥤',330,'public',17),
+  P('p23','u1','Vada pav','s3','Street food','loved','2026-09-08','Extra dry garlic chutney, always.','🍔',40,'public',52),
+  P('p24','u1','Berry pulao','s1','Mains','loved','2026-08-23','Sweet, sour and buttery in one spoon.','🍛',30,'public',28),
+  P('p25','u1','Chocolate brownie','s4','Desserts','loved','2026-08-11','Warm, with the ice cream melting in.','🍫',20,'public',33),
+  P('p26','u2','Benne masala dosa','s6','Breakfast','loved','2026-10-18','Crisp to the last bite.','🫓',42,'connections',12),
+  P('p27','u2','Filter coffee','s6','Coffee & tea','loved','2026-10-03','The first one of the day is the best one.','☕',26,'connections',9),
+  P('p28','u2','Neer dosa & chicken sukka','s2','Mains','loved','2026-09-21','Soft, lacy, and gone in a minute.','🥞',44,'connections',14),
+  P('p29','u2','Aloo paratha with white butter','s9','Breakfast','loved','2026-09-12','Worth the flight to Delhi.','🫓',38,'connections',16),
+  P('p30','u2','Andhra meals','s8','Mains','fine','2026-08-30','Go with an empty stomach.','🍱',22,'connections',8),
+  P('p31','u2','Chicken 65','s8','Starters','loved','2026-08-16','Curry leaves in every bite.','🍗',14,'connections',11),
+  P('p32','u6','Almond croissant','s7','Breakfast','loved','2026-10-19','Bigger than my face. No regrets.','🥐',34,'public',38),
+  P('p33','u6','Cold brew tonic','s7','Drinks','loved','2026-10-08','Bitter, fizzy and very cold.','🍹',28,'public',16),
+  P('p34','u6','Caprese sandwich','s20','Breakfast','loved','2026-09-28','Good bread does all the work.','🥪',100,'public',25),
+  P('p35','u6','Strawberry cheesecake','s10','Desserts','loved','2026-09-13','Came for coffee, stayed for this.','🍰',48,'public',47),
+  P('p36','u6','Bun maska & Irani chai','s1','Breakfast','loved','2026-09-02','A slow morning in Mumbai.','🍞',36,'public',22),
+  P('p37','u6','White sauce penne','s19','Mains','fine','2026-08-20','Comforting. Needed more pepper.','🍝',50,'public',13),
+  P('p38','u3','Tres leches','s10','Desserts','loved','2026-10-15','Three milks, zero leftovers.','🍰',48,'public',58),
+  P('p39','u3','Mysore pak','s12','Desserts','loved','2026-10-02','All ghee, no apologies.','🍬',45,'public',31),
+  P('p40','u3','Mawa cake','s1','Desserts','loved','2026-09-18','Still warm when I got there.','🧁',36,'public',44),
+  P('p41','u5','Pani puri','s14','Street food','loved','2026-10-11','Six in a row, no breaks.','🥙',95,'public',26),
+  P('p42','u5','Kheema pav','s15','Street food','loved','2026-09-30','Midnight food at its best.','🍲',25,'public',21),
+  P('p43','u5','Bheja fry','s15','Mains','loved','2026-09-16','Trust me on this one.','🍳',18,'public',12)
  ];
  const dishes=[
   ['d1','Bun maska & Irani chai','s1','Breakfast',true],['d2','Berry pulao','s1','Mains',false],
@@ -1298,12 +1328,13 @@ function emptyState(me){const s=sample(me);s.customSpots=[];s.notifs=[];s.dishes
 /* ============ State ============ */
 const KEY='dishlog-proto-v1';
 let S=load()||{onboarded:false};
-function addPhotoSeed(st){if(st.photoSeed>=2)return st;try{const f=sample(st.me),has=(arr,id)=>(arr||[]).some(x=>x.id===id);
+function addPhotoSeed(st){if(st.photoSeed>=3)return st;if(!(st.photoSeed>=2))try{const f=sample(st.me),has=(arr,id)=>(arr||[]).some(x=>x.id===id);
  const d11=(st.dishes||[]).find(d=>d.id==='d11'&&d.name==='Tres leches');if(d11)d11.name='Strawberry cheesecake';
  ['p15','p16','p17','p18','p19'].forEach(id=>{if(!has(st.posts,id))st.posts.unshift(f.posts.find(x=>x.id===id))});
  if(st.dishes&&st.dishes.length){['d17','d18','d19'].forEach(id=>{if(!has(st.dishes,id))st.dishes.push(f.dishes.find(x=>x.id===id))});
  ['v18','v19'].forEach(id=>{if(!has(st.visits,id)){st.visits.push(f.visits.find(x=>x.id===id));f.exps.filter(e=>e.visitId===id).forEach(e=>st.exps.push({...e,id:'x'+id+e.dishId}))}})}}catch(e){}
- st.photoSeed=2;return st}
+ try{const f=sample(st.me);f.posts.forEach(p=>{if(!st.posts.some(x=>x.id===p.id))st.posts.push(p)});st.users.forEach(u=>{const g=f.users.find(x=>x.id===u.id);if(g&&u.fans==null){u.fans=g.fans;u.follows=g.follows}})}catch(e){}
+ st.photoSeed=3;return st}
 setTimeout(()=>{if(S.onboarded){addPhotoSeed(S);artify(S);save();render()}},0);
 function load(){try{const j=localStorage.getItem(KEY);return j?JSON.parse(j):null}catch(e){return null}}
 /* Returns false when the browser refused the write; the notice runs after the caller's own toast so "Saved" never hides it. */
@@ -1849,6 +1880,7 @@ function ovHTML(o,i){
  else if(o.type==='log'){[head,body,foot]=logOv()}
  else if(o.type==='search'){[head,body]=searchOv()}
  else if(o.type==='user'){[head,body]=userOv(user(o.id))}
+ else if(o.type==='post'){const r=postOv(o);if(!r)return '';[head,body]=r}
  else if(o.type==='col'){const c=S.collections.find(c=>c.id===o.id);if(!c)return '';[head,body]=colOv(c)}
  else if(o.type==='preview'){[head,body]=previewOv(o.id)}
  else if(o.type==='export'){[head,body]=exportOv()}
@@ -1900,16 +1932,32 @@ function spotOv(s){
  if(!ds.length&&!friendPosts.length)b+=`<div class="note" style="margin-top:16px">${ic('info')}<span>No memories here yet. When you try something, log it and it'll stay connected to this spot.</span></div>`;
  return [head,b];
 }
+/* the top of anyone's profile, laid out like your own */
+const handleTtl=(priv,h)=>`<div class="ttl">${ic(priv?'lock':'globe',14)} ${esc(h)}</div>`;
+function pfTop(u,n,fans,follows,line){
+ const c=(v,one,more)=>`<div class="pfn"><b>${v.toLocaleString('en-IN')}</b><span>${v===1?one:more}</span></div>`;
+ return `<div class="pfhd">${avatar(u,'lg')}${c(n,'Dish','Dishes')}${c(fans,'Follower','Followers')}${c(follows,'Following','Following')}</div>
+ <h1 class="pname">${esc(u.name)}</h1>${u.bio?`<p class="pfbio">${esc(u.bio)}</p>`:''}<p class="pfbio muted">${line}</p>`;
+}
+/* posts as photos. With uid, a tap opens that person's posts at the one tapped; without, just that post */
+const photoGrid=(ps,uid)=>`<div class="pgrid">${ps.map(p=>`<button data-a="openPost" data-id="${p.id}"${uid?` data-uid="${uid}"`:''} aria-label="${esc(p.dish)} at ${esc(spot(p.spotId).name)}">${photoHTML(p.photo,p.cat)}</button>`).join('')}</div>`;
+const postsOf=id=>S.posts.filter(p=>p.userId===id&&canSee(p)).sort((a,b)=>a.date<b.date?1:-1);
+function postOv(o){
+ const ps=o.uid?postsOf(o.uid):S.posts.filter(p=>p.id===o.id&&canSee(p));if(!ps.length)return null;
+ return [`<div class="ttl">${esc(user(ps[0].userId).name.split(' ')[0])}'s ${o.uid?'dishes':'dish'}</div>`,ps.map(p=>postHTML(p).replace('<div class="post"',`<div class="post" data-post="${p.id}"`)).join('')];
+}
+function openPost(id,uid){
+ push({type:'post',id,uid});
+ const ov=[...document.querySelectorAll('.ov:not(.leave)')].pop(),el=ov&&ov.querySelector(`[data-post="${id}"]`),box=el&&el.closest('.ovb');
+ if(box)box.scrollTop=el.offsetTop-box.firstElementChild.offsetTop;
+}
 function userOv(u){
- const head=`<div class="ttl">@${esc(u.handle)}</div>`;
- const locked=u.type==='private'&&u.rel!=='connected';
- const ps=S.posts.filter(p=>p.userId===u.id&&canSee(p)).sort((a,b)=>a.date<b.date?1:-1);
- const follower=S.followers.includes(u.id);
- let b=`<div style="text-align:center;padding:10px 0">${blobWrap(avatar(u,'lg'),['#4A7CF7','#FF8DC7','#FFC83D','#F9A27E'][u.id.length%4])}<h1 class="pname">${esc(u.name)}</h1><div class="muted small">@${esc(u.handle)} · ${esc(u.city)}</div><p class="small" style="margin-top:6px">${esc(u.bio)}</p>
- <div class="row" style="justify-content:center;margin-top:10px">${u.type==='private'?`<span class="pill">${ic('lock',12)} Private</span>`:`<span class="pill">${ic('globe',12)} Public</span>`}${follower?'<span class="pill">Follows you</span>':''}${relBtn(u)}</div></div>`;
- if(locked)return [head,b+`<div class="lock">${ic('lock')}<h2>This profile is private</h2><p class="small muted" style="margin-top:6px">${u.rel==='requested'?`Request sent. You'll see ${esc(u.name.split(' ')[0])}'s food memories once they approve.`:`Request to connect to see the memories ${esc(u.name.split(' ')[0])} shares with friends.`}</p></div>`];
- if(!ps.length)return [head,b+`<p class="muted small" style="text-align:center;margin-top:20px">No memories shared with you yet.</p>`];
- return [head,b+`<div class="sec"><h2>Shared with you</h2><span class="tiny muted">${ps.length}</span></div>`+ps.map(postHTML).join('')];
+ const priv=u.type==='private',locked=priv&&u.rel!=='connected',mine=u.rel==='following'||u.rel==='connected',ps=postsOf(u.id),nm=esc(u.name.split(' ')[0]);
+ const n=locked?S.posts.filter(p=>p.userId===u.id&&p.vis!=='private').length:ps.length;
+ const b=pfTop(u,n,(u.fans||0)+(mine?1:0),u.follows||0,esc(u.city)+(S.followers.includes(u.id)?' · Follows you':''))+`<div class="row pfbt">${relBtn(u)}</div>`;
+ const none=(i,h,p)=>`<div class="lock">${ic(i)}<h2>${h}</h2><p class="small muted" style="margin-top:6px">${p}</p></div>`;
+ return [handleTtl(priv,u.handle),b+(locked?none('lock','This profile is private',u.rel==='requested'?`Request sent. You'll see ${nm}'s dishes once they approve.`:`Send a request to see the dishes ${nm} shares with friends.`)
+  :ps.length?photoGrid(ps,u.id):none('camera','No dishes yet',`When ${nm} shares a dish with you, it shows up here.`))];
 }
 function colOv(c){
  const head=`<div class="ttl"></div><button class="icon" data-a="share" data-t="col" data-id="${c.id}" aria-label="Share collection">${ic('share')}</button><button class="icon" data-a="editCol" data-id="${c.id}" aria-label="Edit">${ic('edit')}</button>`;
@@ -1929,14 +1977,14 @@ function colOv(c){
 function previewOv(as){
  const head=`<div class="ttl">Preview: ${as==='friend'?'a friend':'anyone else'}</div>`;
  const allowed=as==='friend'?['public','connections']:['public'];
- const m=S.me;
- let b=`<div class="note" style="margin-top:0">${ic('eye')}<span>This is what ${as==='friend'?'an approved friend':'someone who isn\'t connected to you'} sees. Only you can see this preview.</span></div>
- <div style="text-align:center;padding:16px 0">${avatar(meU(),'lg')}<h1 style="margin-top:10px;font-size:22px">${esc(m.name)}</h1><div class="muted small">@${esc(m.username)}</div></div>`;
- if(as==='public'&&m.profileType==='private')return [head,b+`<div class="lock">${ic('lock')}<h2>Private profile</h2><p class="small muted" style="margin-top:6px">They see your name and photo, and can request to connect. None of your memories are visible, even ones marked Everyone.</p></div>`];
+ const m=S.me,shut=as==='public'&&m.profileType==='private';
  const cards=S.dishes.map(d=>({d,ex:expsOf(d.id).filter(e=>allowed.includes(e.vis))})).filter(x=>x.ex.length).sort((a,b)=>cmpExp(a.ex[0],b.ex[0]));
+ let b=`<div class="note" style="margin:0 0 16px">${ic('eye')}<span>This is what ${as==='friend'?'an approved friend':'someone who isn\'t connected to you'} sees. Only you can see this preview.</span></div>
+ `+pfTop({...meU(),bio:m.bio},cards.length,S.followers.length,S.users.filter(u=>u.rel==='following'||u.rel==='connected').length,esc(m.city));
+ if(shut)return [head,b+`<div class="lock">${ic('lock')}<h2>Private profile</h2><p class="small muted" style="margin-top:6px">They see your name and photo, and can request to connect. None of your memories are visible, even ones marked Everyone.</p></div>`];
  const hidden=S.exps.filter(e=>!allowed.includes(e.vis)).length;
- b+=`<div class="row" style="justify-content:center;margin-bottom:12px"><span class="pill grn">${S.exps.length-hidden} memories visible</span><span class="pill">${ic('lock',11)} ${hidden} hidden</span></div>`;
- b+=cards.length?`<div class="grid">${cards.map(x=>dishCard(x.d,x.ex)).join('')}</div>`:'<p class="muted small" style="text-align:center">Nothing visible.</p>';
+ b+=`<div class="row" style="margin:12px 0 16px"><span class="pill grn">${S.exps.length-hidden} memories visible</span><span class="pill">${ic('lock',11)} ${hidden} hidden</span></div>`;
+ b+=cards.length?`<div class="pgrid">${cards.map(({d,ex})=>`<button data-a="openDish" data-id="${d.id}" aria-label="${esc(d.name)}">${photoHTML(cover(d,ex),d.cat)}</button>`).join('')}</div>`:'<p class="muted small" style="text-align:center">Nothing visible.</p>';
  return [head,b];
 }
 function exportData(){
@@ -2243,7 +2291,7 @@ const ART=(()=>{
 })();
 
 const ARTOF={'Bun maska & Irani chai':'bunmaska','Berry pulao':'berrypulao','Neer dosa & chicken sukka':'neerdosa','Prawn koliwada':'koliwada','Vada pav':'vadapav','Bombil fry':'bombil','Filter coffee':'filtercoffee','Benne masala dosa':'bennedosa','Andhra meals':'andhrameals','Aloo paratha with white butter':'paratha','Tres leches':'tresleches','Almond croissant':'croissant','Cold brew tonic':'coldbrew','Sol kadhi':'solkadhi','Mawa cake':'mawacake','Ghee podi idli':'podiidli','Butter garlic crab':'crab','Kheema pav':'kheema','Masala chai & khari':'chaikhari','Mysore pak':'mysorepak','Pistachio kunafa':'kunafa','Chocolate babka':'babka','Chicken momos':'momos','Bheja fry':'bhejafry','Pani puri':'panipuri','Sev puri':'sevpuri','Ragi mudde':'ragi'};
-const PHOTOOF={'Butter garlic crab':'crab','Kheema pav':'kheemapav','Mysore pak':'mysorepak','Ragi mudde':'ragi','Pistachio kunafa':'kunafa','Chocolate babka':'babka','Bheja fry':'bhejafry','Pani puri':'panipuri','Sev puri':'sevpuri','Berry pulao':'berrypulao','Neer dosa & chicken sukka':'neerdosa','Prawn koliwada':'koliwada','Bombil fry':'bombil','Andhra meals':'andhrameals','Aloo paratha with white butter':'paratha','Ghee podi idli':'podiidli','Cold brew tonic':'coldbrew','Sol kadhi':'solkadhi','Mawa cake':'mawacake','Benne masala dosa':'dosa','Hyderabadi chicken biryani':'biryani','Vada pav':'vadapav','Chicken momos':'momos','Pan-fried gyoza':'momos','Filter coffee':'filtercoffee','Almond croissant':'croissant','Strawberry cheesecake':'cheesecake','Bun maska & Irani chai':'chai','Masala chai & khari':'chaikhari','Pink sauce penne':'pinkpasta','White sauce penne':'whitepasta','Caprese sandwich':'caprese','Berry French toast':'frenchtoast','Margherita pizza':'pizza'};
+const PHOTOOF={'Butter garlic crab':'crab','Kheema pav':'kheemapav','Mysore pak':'mysorepak','Ragi mudde':'ragi','Pistachio kunafa':'kunafa','Chocolate babka':'babka','Bheja fry':'bhejafry','Pani puri':'panipuri','Sev puri':'sevpuri','Berry pulao':'berrypulao','Neer dosa & chicken sukka':'neerdosa','Prawn koliwada':'koliwada','Bombil fry':'bombil','Andhra meals':'andhrameals','Aloo paratha with white butter':'paratha','Ghee podi idli':'podiidli','Cold brew tonic':'coldbrew','Sol kadhi':'solkadhi','Mawa cake':'mawacake','Benne masala dosa':'dosa','Hyderabadi chicken biryani':'biryani','Vada pav':'vadapav','Chicken momos':'momos','Pan-fried gyoza':'momos','Filter coffee':'filtercoffee','Almond croissant':'croissant','Strawberry cheesecake':'cheesecake','Bun maska & Irani chai':'chai','Masala chai & khari':'chaikhari','Pink sauce penne':'pinkpasta','White sauce penne':'whitepasta','Caprese sandwich':'caprese','Berry French toast':'frenchtoast','Margherita pizza':'pizza','Chocolate brownie':'brownie','Chicken 65':'chicken65','Tres leches':'treslecheslime'};
 const ARTKW=[['samosa',/samosa/],['vadapav',/vada ?pav|pav bhaji/],['panipuri',/pani ?puri|golgappa|puchka/],['sevpuri',/sev ?puri|bhel|dahi puri|chaat/],['momos',/momo|dumpling|dim sum/],['podiidli',/idli/],['neerdosa',/neer|appam/],['bennedosa',/dosa/],['filtercoffee',/filter|kaapi|coffee|cappuccino|latte/],['coldbrew',/cold brew|iced|tonic|mojito|lemonade/],['chai',/chai|tea/],['solkadhi',/kadhi|lassi|sharbat|juice|milkshake/],['berrypulao',/pulao|biryani|rice/],['andhrameals',/meals|thali/],['paratha',/paratha|roti|naan|kulcha/],['kheema',/kheema|keema|curry|masala|gravy|butter chicken|dal/],['crab',/crab|lobster/],['koliwada',/prawn|shrimp|koliwada/],['bombil',/fish|bombil|pomfret|surmai/],['croissant',/croissant|puff|danish/],['babka',/babka|bread|toast|brownie/],['mawacake',/cake|muffin|cupcake/],['tresleches',/pastry|cheesecake|tres|slice/],['kunafa',/kunafa|baklava/],['mysorepak',/pak|barfi|ladoo|laddu|halwa|sweet/],['bunmaska',/bun|maska|pav/]];
 const CATART={'Breakfast':['bennedosa','podiidli','paratha','bunmaska'],'Starters':['koliwada','momos','samosa'],'Mains':['berrypulao','andhrameals','kheema','crab'],'Street food':['vadapav','panipuri','sevpuri','samosa'],'Desserts':['tresleches','kunafa','mawacake','babka'],'Drinks':['coldbrew','solkadhi'],'Coffee & tea':['filtercoffee','chai','chaikhari']};
 function artFor(name,cat){if(ARTOF[name])return ARTOF[name];const n=String(name||'').toLowerCase();for(const [k,re] of ARTKW)if(re.test(n))return k;const pool=CATART[cat]||['generic'];return pool[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%pool.length]}
@@ -2666,7 +2714,8 @@ const A={
  clearFilters:()=>{UI.fReact='';UI.fFav=false;UI.fSpot='';UI.cat='All';UI.showFilters=false;render()},
  openDish:ds=>push({type:'dish',id:ds.id}),
  openSpot:ds=>push({type:'spot',id:ds.id}),
- openUser:ds=>push({type:'user',id:ds.uid||ds.id}),
+ openUser:ds=>{const id=ds.uid||ds.id,a=UI.stack[UI.stack.length-1],b=UI.stack[UI.stack.length-2];if(a&&a.type==='post'&&b&&b.type==='user'&&b.id===id)return pop();push({type:'user',id})},
+ openPost:ds=>openPost(ds.id,ds.uid),
  openCol:ds=>push({type:'col',id:ds.id}),
  openSearch:()=>{UI.focus='#sq';push({type:'search'})},
  pick:ds=>{UI.modal={type:'pick',id:ds.v};render()},
