@@ -79,7 +79,7 @@ See what friends shared, or swipe through Explore: left to skip, right to save i
 
 ### A quiet game layer
 
-Three small tiles on the Diary: dishes, a weekly (not daily) streak and your level. Tap the level for Awards, a sheet of postage-stamp badges, plus the passport, quests and league. In the passport every country and city has its own illustrated stamp (the Taj Mahal for India, the Gateway of India for Mumbai), pressed in once, the first time you see it after unlocking it. Cuisines have food stamps in the same style.
+Three small tiles on the Diary: dishes, a weekly (not daily) streak and your level. Tap the level for Awards, a sheet of postage-stamp badges, plus the passport, quests and league. In the passport every country and city has its own illustrated stamp (the Taj Mahal for India, the Gateway of India for Mumbai), pressed in once, the first time you see it after unlocking it. Cuisines have food stamps in the same style. Weekly quests share one plate: each finished quest uncovers a quarter of that week's dish, and every quest suggests a next step from your own diary, saves or friends. The league puts the top three on a podium of their latest dishes and shows how much XP you need to pass the next friend.
 
 <p align="center"><img src="screenshots/09-level-card.png" width="260" alt="Tiles for dishes, a 3-week streak and level 5">
 <img src="screenshots/14-awards.png" width="260" alt="Awards: badges as postage stamps"></p>
