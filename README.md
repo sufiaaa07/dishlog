@@ -11,7 +11,7 @@ It's a single static page with no build step and no dependencies.
 - Open `index.html` in a browser, or
 - serve the folder (`npx serve .` or `python3 -m http.server`) and open it on your phone.
 
-Data is sample data, stored only in your browser (localStorage). Use **Profile → Reset sample data** to start over.
+Data is sample data, stored only in your browser (localStorage, with your own photos in IndexedDB). Use **Profile → Reset sample data** to start over.
 
 ## What's in it
 
@@ -25,7 +25,7 @@ Data is sample data, stored only in your browser (localStorage). Use **Profile �
 
 ## Design
 
-Frosted glass over a soft, fixed backdrop: translucent tiles with a hairline edge, and real blur on the layers that float (navigation, sheets, dropdowns, messages). Lime is the one accent, used for the selected tab, the log button and progress. Heavy display headings, black or white pill buttons, and badges as collectible postage stamps. The map is a soft illustrated city that fades into the page, with square pins, a line through the spots in the order you visited, and a list below. The intro screen has your character in the middle with dishes slowly orbiting around it. Dark mode by default, with a light mode one tap away on the sun/moon button.
+Frosted glass over a soft, fixed backdrop: translucent tiles with a hairline edge, and real blur on the layers that float (navigation, sheets, dropdowns, messages). Lime is the one accent, used for the selected tab, the log button and progress. Heavy display headings, black or white pill buttons, and badges as collectible postage stamps. The map is a soft illustrated city that fades into the page, with your food photos as square pins, a line through the spots in the order you visited, and a list below. The intro screen has your character in the middle with dishes slowly orbiting around it. Dark mode by default, with a light mode one tap away on the sun/moon button.
 
 ## Screenshots
 

@@ -1047,16 +1047,20 @@ button,.chip,.btn,.li,.fpo,.seg button{transition:transform .15s ease,background
 .fab svg{stroke-width:2.4}
 
 /* ===== Map: soft faded map, square pins, route and list ===== */
-.map{--mw:#A9DDFB;--ml:#E3F0DB;--mp:#C6E4BB;--mr:#fff;--mh:#F3CB62;--mt:#6B7076;--mhalo:rgba(255,255,255,.85);--msea:#4FAFE3;--mrt:#7E8BA0;
-position:relative;aspect-ratio:1/1;margin:-22px -16px 0;border-radius:0;overflow:visible;background:none}
-.phone.dk .map{--mw:#1D4A66;--ml:#23352A;--mp:#2D4B34;--mr:#47594D;--mh:#A98A3C;--mt:#B9C2BB;--mhalo:rgba(18,28,22,.8);--msea:#6FB6DD;--mrt:#C3CEDD}
-.map svg.bg{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(56% 53% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(56% 53% at 50% 50%,#000 58%,transparent 100%)}
+.map{--mw:#A6DBFD;--mw2:#C9EAFE;--ml:#E5F1E0;--mp:#CBE6C2;--mp2:#D9ECD2;--mu:#F3F6F0;--mr:#fff;--mh:#F6CB50;--mh2:#F3A765;--mhc:#E9B93E;--mt:#6F757B;--mhalo:rgba(255,255,255,.9);--msea:#4DB4EC;--mb:#A9A6DA;--mrt:#7C89A0;
+position:relative;aspect-ratio:1/1.06;margin:-26px -16px 0;border-radius:0;overflow:visible;background:none}
+.map svg.bg{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(54% 52% at 50% 50%,#000 52%,rgba(0,0,0,.55) 76%,transparent 100%);mask-image:radial-gradient(54% 52% at 50% 50%,#000 52%,rgba(0,0,0,.55) 76%,transparent 100%)}
+/* on a dark page a round fade looks like a spotlight, so only the top and bottom fade */
+.phone.dk .map svg.bg{-webkit-mask-image:linear-gradient(transparent 1%,rgba(0,0,0,.5) 12%,#000 26%,#000 78%,rgba(0,0,0,.45) 91%,transparent);mask-image:linear-gradient(transparent 1%,rgba(0,0,0,.5) 12%,#000 26%,#000 78%,rgba(0,0,0,.45) 91%,transparent);filter:brightness(.94)}
 .map svg.rt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .map svg text{font-family:'Inter Tight',-apple-system,'Helvetica Neue',Arial,sans-serif;font-weight:500;text-anchor:middle;fill:var(--mt);stroke:var(--mhalo);stroke-width:.7px;paint-order:stroke;stroke-linejoin:round}
+.map svg text.reg{font-weight:700;letter-spacing:.5px;fill:#8A9095}
+.map svg text.shd{font-weight:700;stroke:none;fill:#555B61}
 .map svg text.sea{fill:var(--msea);stroke:none;font-style:italic;letter-spacing:.35px}
-.pin{width:46px;height:46px;padding:4px;border-radius:15px;background:#fff;transform:translate(-50%,-50%);box-shadow:0 8px 20px rgba(40,60,90,.24);transition:transform .18s ease;z-index:1}
+.pin{width:54px;height:54px;padding:4px;border-radius:18px;background:#fff;transform:translate(-50%,-50%);box-shadow:0 8px 20px rgba(40,60,90,.24);transition:transform .18s ease;z-index:1}
 .phone.dk .pin{box-shadow:0 8px 20px rgba(0,0,0,.45)}
-.pin b,.pin.saved b,.pin.sel b{width:100%;height:100%;min-width:0;padding:0;border:0;border-radius:11px;background:var(--pt);color:#111;font-size:21px;box-shadow:none;transform:none}
+.pin b,.pin.saved b,.pin.sel b{width:100%;height:100%;min-width:0;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--pt);color:#111;font-size:24px;box-shadow:none;transform:none}
+.pin .ph{width:100%;height:100%;border-radius:0;--fs:24px}
 .pin em{position:absolute;right:-5px;top:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#fff;color:#111;font:700 10.5px/18px var(--fu);text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .pin em svg{display:block;margin:4px auto;fill:currentColor}
 .pin.sel,.pin:active{transform:translate(-50%,-50%) scale(1.16);z-index:3}
@@ -1213,7 +1217,28 @@ function addPhotoSeed(st){if(st.photoSeed>=2)return st;try{const f=sample(st.me)
  st.photoSeed=2;return st}
 setTimeout(()=>{if(S.onboarded){addPhotoSeed(S);artify(S);save();render()}},0);
 function load(){try{const j=localStorage.getItem(KEY);return j?JSON.parse(j):null}catch(e){return null}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!UI.warned){UI.warned=1;toast("Couldn't store changes on this device. They'll last until you close the tab.")}}}
+/* Returns false when the browser refused the write; the notice runs after the caller's own toast so "Saved" never hides it. */
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S,slimPhoto));return true}catch(e){setTimeout(()=>toast("Not saved. This browser's storage is full or blocked, so this change will be lost when you close the tab."),0);return false}}
+/* Uploaded photos live in IndexedDB, because localStorage only holds about 5 MB. A photo is {pid,src}; once its pid is
+   safely stored, src stays in memory and is left out of localStorage. If IndexedDB is unavailable, src stays in localStorage as before. */
+const PH={src:new Map(),ready:false};
+function slimPhoto(k,v){return k==='src'&&this.pid&&PH.src.has(this.pid)?undefined:v}
+let phDB=null;
+function phOpen(){return phDB||(phDB=new Promise((res,rej)=>{const r=indexedDB.open('dishlog-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}).catch(e=>{phDB=null;throw e}))}
+async function phTx(mode,fn){const db=await phOpen();return new Promise((res,rej)=>{const t=db.transaction('photos',mode),q=fn(t.objectStore('photos'));t.oncomplete=()=>res(q&&q.result);t.onerror=t.onabort=()=>rej(t.error)})}
+const phId=()=>'ph'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,9);
+async function phPut(src){const pid=phId();await phTx('readwrite',o=>{o.put(src,pid)});PH.src.set(pid,src);return pid}
+function phClear(){PH.src.clear();phTx('readwrite',o=>{o.clear()}).catch(()=>{})}
+const userPhotos=()=>(S.exps||[]).flatMap(e=>e.photos||[]).filter(p=>p.src||p.pid);
+/* On start: load stored photos, move any still in localStorage across, and drop leftovers from deleted memories. */
+async function phInit(){
+ try{
+  const [keys,vals]=await Promise.all([phTx('readonly',o=>o.getAllKeys()),phTx('readonly',o=>o.getAll())]);keys.forEach((k,i)=>PH.src.set(k,vals[i]));
+  for(const p of userPhotos()){if(p.pid){if(!p.src&&PH.src.has(p.pid))p.src=PH.src.get(p.pid);if(PH.src.has(p.pid)||!p.src)continue}p.pid=await phPut(p.src)}
+  if(S.onboarded){save();const used=new Set(userPhotos().map(p=>p.pid)),old=keys.filter(k=>!used.has(k)&&Date.now()-parseInt(k.slice(2),36)>864e5);if(old.length){await phTx('readwrite',o=>{old.forEach(k=>o.delete(k))});old.forEach(k=>PH.src.delete(k))}}
+ }catch(e){}
+ PH.ready=true;if(S.onboarded&&userPhotos().length&&!UI.log)render();
+}
 const UI={tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',showFilters:false,stack:[],modal:null,mapCity:'',mapSel:'',disc:'following',savedSeg:'want',search:{q:'',scope:'all',react:'',fav:false,cuisine:'',city:''},log:null,form:{},ob:0};
 
 /* ============ Helpers ============ */
@@ -1244,7 +1269,7 @@ function canSee(p){const u=user(p.userId);if(!u||p.vis==='private')return false;
 const initials=n=>String(n||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
 const blobWrap=(inner,c='#95E329')=>`<div class="blobwrap" style="--sc:${c}"><svg class="blob fz" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="fzg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${c}" stop-opacity="1"/><stop offset=".6" stop-color="${c}" stop-opacity=".9"/><stop offset="1" stop-color="${c}" stop-opacity=".55"/></radialGradient></defs><path d="${scallop(50,50,40,10,9)}" fill="url(#fzg)"/></svg>${inner}</div>`;
 const avatar=(u,cls='')=>`<div class="av ${cls}" role="img" aria-label="${esc(u.name)}">${avSVG(avIndex(u))}</div>`;
-function photoHTML(p,cat,cls=''){if(p&&p.art)return `<img class="ph ${cls}" src="${ART.url(p.art)}" alt="">`;if(p&&p.img)return `<img class="ph ${cls}" src="img/${p.img}.jpg" alt="" loading="lazy">`;if(!p)return `<div class="ph none ${cls}"><span>${CATICON[cat]||'🍽️'}</span><small>No photo</small></div>`;if(p.src)return `<img class="ph ${cls}" src="${p.src}" alt="">`;return `<div class="ph ${cls}" style="--h:${p.h}"><span>${p.emoji}</span></div>`}
+function photoHTML(p,cat,cls=''){if(p&&p.art)return `<img class="ph ${cls}" src="${ART.url(p.art)}" alt="">`;if(p&&p.img)return `<img class="ph ${cls}" src="img/${p.img}.jpg" alt="" loading="lazy">`;if(p&&p.pid&&!p.src){if(PH.src.has(p.pid))p={src:PH.src.get(p.pid)};else if(!PH.ready)return `<div class="ph none ${cls}"></div>`;else p=null}if(!p)return `<div class="ph none ${cls}"><span>${CATICON[cat]||'🍽️'}</span><small>No photo</small></div>`;if(p.src)return `<img class="ph ${cls}" src="${p.src}" alt="">`;return `<div class="ph ${cls}" style="--h:${p.h}"><span>${p.emoji}</span></div>`}
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let prev=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur}return prev[n]}
 const STOP=/(the|cafe|restaurant|hotel|and|co)/g;
 function similarSpot(name,city){const n=norm(name).replace(STOP,'');if(n.length<3)return null;return allSpots().find(s=>{if(city&&s.city!==city)return false;const m=norm(s.name).replace(STOP,'');return m===n||(n.length>4&&(m.includes(n)||n.includes(m)))||lev(m,n)<=2})}
@@ -1412,26 +1437,26 @@ function dishCard(d,list){
 /* ----- Map ----- */
 /* Drawn maps, 100x100 units matching each spot's x/y. land: outlines on water, or none for an inland city. */
 const CITYMAPS={
- Mumbai:{land:[[[30,-4],[26,12],[31,26],[31,38],[33,47],[39,50],[41,58],[42,66],[46,75],[50,85],[55,95],[59,98],[63,91],[62,82],[61,72],[65,63],[74,56],[79,44],[78,24],[84,-4]],[[104,-4],[93,-4],[91,18],[94,38],[89,54],[95,70],[104,80]]],
+ Mumbai:{reg:['MUMBAI',55,33],shields:[['48',38,21],['160',69,21],['66',94,28]],border:[[57,-4],[60,14],[58,30],[56,46],[52,60],[50,72]],far:[['Borivali',40,7],['Mulund',74,10],['Thane',90,9],['Belapur',94,62],['Chembur',70,51],['Colaba',62,97],['Juhu',36,33],['Uran',88,84]],land:[[[30,-4],[26,12],[31,26],[31,38],[33,47],[39,50],[41,58],[42,66],[46,75],[50,85],[55,95],[59,98],[63,91],[62,82],[61,72],[65,63],[74,56],[79,44],[78,24],[84,-4]],[[104,-4],[93,-4],[91,18],[94,38],[89,54],[95,70],[104,80]]],
   parks:[[[42,-3],[58,-3],[61,8],[52,14],[44,9]],[[66,42],[74,40],[75,48],[68,50]],[[46,61],[51,61],[51,65],[47,65]]],water:[[[59,16],[64,15],[65,20],[60,21]]],
   hwy:[[[38,-3],[37,14],[38,30],[42,44],[48,56],[53,70],[57,84],[58,94]],[[72,-3],[70,14],[67,30],[61,44],[55,58],[54,72]],[[67,30],[78,27],[93,28],[104,32]]],
   road:[[[31,30],[42,31],[55,33],[67,30]],[[34,42],[46,43],[61,44],[76,47]],[[42,59],[50,57],[60,58]],[[45,71],[53,70],[61,72]],[[29,12],[37,14],[50,20],[70,14]],[[46,-3],[48,16],[47,32],[50,46]],[[51,82],[57,84],[62,83]]],
-  labels:[['Andheri',46,25],['Bandra',46,38],['Ghatkopar',72,38],['Dadar',56,62],['Byculla',55,67.5],['Fort',56,88],['Vashi',95,46],['Powai',70,20]],sea:[['Arabian',17,56],['Sea',17,60.5],['Thane',85,57],['Creek',85,61]]},
- Bengaluru:{parks:[[[47,34],[55,33],[56,41],[48,42]],[[50,60],[57,59],[57,66],[51,67]],[[10,66],[22,62],[26,74],[14,80]],[[76,8],[90,10],[88,20],[77,18]]],water:[[[70,31],[76,29],[79,34],[72,36]],[[82,70],[92,68],[94,77],[85,79]],[[20,36],[25,34],[27,40],[21,42]]],
+  labels:[['Andheri',46,25],['Bandra',46,38],['Ghatkopar',72,38],['Dadar',56,62],['Byculla',55,67.5],['Fort',56,88],['Vashi',95,46],['Powai',70,20]],sea:[['Arabian',17,56],['Sea',17,60.5],['Thane Creek',84,57]]},
+ Bengaluru:{reg:['BENGALURU',50,57],shields:[['44',49,24],['75',80,50],['48',24,24]],border:[[104,16],[88,24],[92,40],[104,46]],far:[['Yelahanka',46,3],['Whitefield',93,42],['Peenya',22,14],['Kengeri',14,86],['Electronic City',74,92],['Hoskote',92,14],['Rajajinagar',26,46]],parks:[[[47,34],[55,33],[56,41],[48,42]],[[50,60],[57,59],[57,66],[51,67]],[[10,66],[22,62],[26,74],[14,80]],[[76,8],[90,10],[88,20],[77,18]]],water:[[[70,31],[76,29],[79,34],[72,36]],[[82,70],[92,68],[94,77],[85,79]],[[20,36],[25,34],[27,40],[21,42]]],
   hwy:[[[50,-3],[49,18],[52,36],[51,52],[46,68],[42,84],[38,103]],[[-3,48],[20,50],[40,52],[51,52],[66,54],[84,50],[103,52]],[[24,20],[44,14],[66,17],[82,32],[86,52],[78,72],[58,86],[34,84],[18,68],[15,42],[24,20]]],
   road:[[[52,36],[66,42],[82,32]],[[51,52],[62,62],[78,72]],[[20,50],[34,38],[49,18]],[[46,68],[30,70],[18,68]],[[62,62],[66,78],[64,103]],[[34,38],[36,58],[46,68]],[[66,17],[68,42],[66,54]]],
   labels:[['Malleshwaram',34,30],['MG Road',58,49],['Indiranagar',74,53],['Koramangala',70,72],['Jayanagar',52,86],['Hebbal',53,10],['Bellandur',88,66]],sea:[['Ulsoor Lake',76,39]]},
- Delhi:{parks:[[[24,40],[34,34],[38,46],[30,56],[22,52]],[[44,70],[50,70],[50,75],[45,75]],[[55,46],[61,45],[61,51],[56,52]]],river:[[72,-4],[69,12],[74,26],[72,40],[77,54],[82,66],[80,82],[88,104]],
+ Delhi:{reg:['NEW DELHI',50,57],shields:[['44',41,10],['48',26,86],['9',88,39]],border:[[-4,74],[16,80],[34,84],[52,90],[70,84],[84,70],[86,52],[92,34],[88,14],[92,-4]],far:[['Rohini',26,14],['Ghaziabad',92,22],['Faridabad',74,95],['Najafgarh',6,52],['Saket',56,82],['Narela',22,4]],parks:[[[24,40],[34,34],[38,46],[30,56],[22,52]],[[44,70],[50,70],[50,75],[45,75]],[[55,46],[61,45],[61,51],[56,52]]],river:[[72,-4],[69,12],[74,26],[72,40],[77,54],[82,66],[80,82],[88,104]],
   hwy:[[[36,-3],[42,16],[50,30],[52,48],[46,64],[34,78],[18,92],[6,103]],[[-3,38],[18,40],[38,38],[52,40],[72,42],[103,38]],[[20,24],[40,10],[60,14]],[[14,58],[30,68],[50,76],[68,74],[90,72]]],
   road:[[[50,30],[60,24],[74,24]],[[52,48],[62,58],[68,74]],[[38,38],[36,54],[34,78]],[[18,40],[14,58],[20,76],[18,92]],[[52,48],[70,54],[96,56]],[[60,14],[62,34],[62,58]]],
   labels:[['Karol Bagh',36,32],['Connaught Place',50,45],['Chandni Chowk',58,17],['Hauz Khas',42,84],['Gurugram',28,95],['Noida',90,64],['Dwarka',14,66]],sea:[['Yamuna',82,30]]},
- London:{parks:[[[30,46],[40,45],[41,50],[31,51]],[[40,24],[47,23],[48,30],[41,31]],[[72,28],[78,26],[80,34],[74,36]]],river:[[-4,66],[14,70],[24,62],[36,64],[45,60],[50,53],[60,54],[68,60],[74,54],[78,62],[86,58],[104,60]],
+ London:{reg:['LONDON',42,57],shields:[['A1',52,12],['A4',14,44],['A2',84,48]],border:[],far:[['Hampstead',34,12],['Stratford',84,28],['Wimbledon',22,84],['Croydon',62,95],['Ealing',8,36],['Walthamstow',76,8]],parks:[[[30,46],[40,45],[41,50],[31,51]],[[40,24],[47,23],[48,30],[41,31]],[[72,28],[78,26],[80,34],[74,36]]],river:[[-4,66],[14,70],[24,62],[36,64],[45,60],[50,53],[60,54],[68,60],[74,54],[78,62],[86,58],[104,60]],
   hwy:[[[-3,42],[20,42],[42,42],[58,46],[78,44],[103,38]],[[52,-3],[50,20],[53,40],[52,60],[56,82],[60,103]]],road:[[[20,42],[24,24],[42,14],[62,16],[78,28],[78,44]],[[24,62],[34,78],[56,82],[76,74],[86,58]],[[42,42],[43,60],[34,78]],[[62,16],[58,46]]],
   labels:[['Camden',44,19],['Soho',46,49],['Shoreditch',60,33],['Brixton',50,76],['Greenwich',78,70],['Kensington',26,57]],sea:[['Thames',62,60]]},
- Rome:{parks:[[[48,24],[60,22],[62,32],[51,34]],[[28,56],[34,54],[36,66],[30,68]]],river:[[44,-4],[40,12],[46,24],[38,34],[36,44],[42,54],[40,66],[34,78],[40,104]],
+ Rome:{reg:['ROMA',62,43],shields:[['A90',84,40],['A24',84,62],['SS1',18,62]],border:[],far:[['Monte Mario',20,24],['Tivoli',95,30],['EUR',52,90],['Ostiense',42,82],['Salario',62,12],['Fiumicino',10,88],['Appio',76,76]],parks:[[[48,24],[60,22],[62,32],[51,34]],[[28,56],[34,54],[36,66],[30,68]]],river:[[44,-4],[40,12],[46,24],[38,34],[36,44],[42,54],[40,66],[34,78],[40,104]],
   hwy:[[[14,20],[40,8],[70,12],[88,34],[90,62],[74,86],[46,92],[18,80],[10,50],[14,20]]],road:[[[-3,46],[20,44],[36,42],[56,46],[90,48]],[[56,46],[54,20],[52,-3]],[[56,46],[62,64],[74,86]],[[42,54],[56,60],[90,62]],[[20,44],[28,72],[46,92]]],
   labels:[['Vatican City',25,38],['Centro',54,42],['Trastevere',48,63],['Monti',66,53],['Testaccio',50,74]],sea:[['Tiber',36,86]]},
- Tokyo:{land:[[[-4,-4],[104,-4],[104,50],[90,54],[82,60],[74,58],[68,66],[62,72],[62,84],[56,92],[56,104],[-4,104]]],parks:[[[42,32],[49,31],[50,37],[43,38]],[[63,38],[70,37],[71,45],[64,46]],[[38,48],[44,47],[44,53],[39,54]]],
+ Tokyo:{reg:['TOKYO',56,42],shields:[['246',30,55],['20',14,55],['1',50,88]],border:[[-4,84],[14,80],[30,88],[40,96],[46,104]],far:[['Nerima',20,12],['Adachi',70,6],['Setagaya',20,66],['Kawasaki',28,92],['Edogawa',94,34],['Nakano',20,40],['Haneda',60,97]],land:[[[-4,-4],[104,-4],[104,50],[90,54],[82,60],[74,58],[68,66],[62,72],[62,84],[56,92],[56,104],[-4,104]]],parks:[[[42,32],[49,31],[50,37],[43,38]],[[63,38],[70,37],[71,45],[64,46]],[[38,48],[44,47],[44,53],[39,54]]],
   hwy:[[[-3,56],[24,54],[46,56],[62,54],[80,46],[103,42]],[[46,103],[48,80],[56,64],[62,54],[66,30],[70,-3]]],road:[[[36,14],[56,12],[74,22],[76,42],[62,62],[48,66],[36,52],[34,30],[36,14]],[[-3,28],[34,30],[66,30],[103,20]],[[36,52],[20,74],[8,103]]],
   labels:[['Shinjuku',34,40],['Shibuya',40,60],['Ueno',72,26],['Ginza',70,55],['Ikebukuro',38,20],['Meguro',42,76]],sea:[['Tokyo Bay',80,78]]}
 };
@@ -1442,20 +1467,40 @@ function mapCurve(p){let d=`M${p[0][0]} ${p[0][1]}`;for(let i=0;i<p.length-1;i++
 /* any other city gets a stable layout seeded by its name */
 function mapGeneric(city){const r=mapSeed(city||'city'),j=n=>(r()-.5)*n,at=(x,y)=>[[x-7,y-5],[x+6,y-6],[x+8,y+5],[x-5,y+6]].map(([a,b])=>[a+j(4),b+j(4)]);
  return{parks:[at(24+j(10),30+j(10)),at(70+j(10),68+j(10)),at(66+j(10),20+j(8))],river:[[-4,70+j(20)],[24,64+j(16)],[48,74+j(14)],[74,58+j(16)],[104,64+j(20)]],hwy:[[[-3,40+j(16)],[30,44+j(8)],[60,40+j(8)],[103,34+j(16)]],[[44+j(14),-3],[48,30+j(8)],[52,62],[46+j(14),103]]],road:[[[20,16],[50,10],[80,20],[86,50],[76,80],[48,90],[20,78],[14,46],[20,16]],[[30,44],[36,70],[48,90]],[[60,40],[76,58],[103,74]]],labels:city?[[city,50,51]]:[]}}
-function citySVG(city,at=[]){
- const clear=([t,x,y])=>!at.some(o=>Math.abs(o.x-x)<7+t.length*.8&&Math.abs(o.y-y+1)<8); /* skip place names a pin would cover */
- const m=CITYMAPS[city]||mapGeneric(city),r=mapSeed(city||'x'),W='var(--mw)',P=(d,f)=>`<path d="${d}" fill="${f}"/>`,L=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
- const land=(m.land||[]).map(p=>mapRough(p,r,.3,true));let g='';
- (m.parks||[]).forEach(p=>g+=P(mapRough(p,r,.4,true),'var(--mp)'));
- for(let i=0;i<26;i++){const x=r()*100,y=r()*100,k=1+r()*2.2;g+=P(mapRough([[x-k,y],[x,y-k],[x+k,y],[x,y+k]],r,.6,true),'var(--mp)')}
- (m.water||[]).forEach(p=>g+=P(mapRough(p,r,.35,true),W));
- if(m.river)g+=L(mapRough(m.river,r,.25),W,3.4);
- (m.road||[]).forEach(p=>g+=L(mapCurve(p),'var(--mr)',.7));
- (m.hwy||[]).forEach(p=>{const d=mapCurve(p);g+=L(d,'var(--ml)',1.7)+L(d,'var(--mh)',.8)});
- return `<svg class="bg" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${m.land?W:'var(--ml)'}"/>${land.map(d=>P(d,'var(--ml)')).join('')}${m.land?`<clipPath id="mapland"><path d="${land.join('')}"/></clipPath><g clip-path="url(#mapland)">${g}</g>`:g}${(m.labels||[]).filter(clear).map(([t,x,y])=>`<text x="${x}" y="${y}" font-size="3.1">${esc(t)}</text>`).join('')}${(m.sea||[]).map(([t,x,y])=>`<text class="sea" x="${x}" y="${y}" font-size="3.4">${t}</text>`).join('')}</svg>`;
+/* land, water and roads for one city; the same every time, so it is drawn once and kept */
+const mapBase={};
+function mapDraw(city){
+ if(mapBase[city])return mapBase[city];
+ const m=CITYMAPS[city]||mapGeneric(city),r=mapSeed(city||'x'),W='var(--mw)',P=(d,f)=>`<path d="${d}" fill="${f}"/>`,L=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+ const land=(m.land||[]).map(p=>mapRough(p,r,.42,true)),blob=(x,y,k)=>mapRough([[x-k,y],[x-k*.3,y-k*.8],[x+k,y-k*.2],[x+k*.4,y+k*.8]],r,.75,true);let g='';
+ (m.labels||[]).concat(m.far||[]).forEach(([,x,y])=>g+=P(blob(x,y,2.5+r()*2),'var(--mu)'));
+ for(let i=0;i<14;i++){const x=r()*100,y=r()*100;for(let j=0;j<5;j++)g+=P(blob(x+(r()-.5)*13,y+(r()-.5)*11,.7+r()*2.6),j%2?'var(--mp)':'var(--mp2)')}
+ (m.parks||[]).forEach(p=>g+=P(mapRough(p,r,.6,true),'var(--mp)'));
+ /* creeks run inland from the coast, or into the river */
+ const from=(m.land||[]).flatMap(p=>{const c=p.reduce((a,q)=>[a[0]+q[0]/p.length,a[1]+q[1]/p.length],[0,0]);return p.filter(q=>q[0]>0&&q[0]<100&&q[1]>0&&q[1]<100).map(q=>[q,Math.atan2(c[1]-q[1],c[0]-q[0])])}).concat((m.river||[]).slice(1,-1).flatMap(q=>[[q,r()*6.3],[q,r()*6.3]]));
+ from.forEach(([q,an])=>{let x=q[0],y=q[1],a=an+(r()-.5);const pts=[[x,y]],n=2+Math.floor(r()*3);for(let i=0;i<n;i++){a+=(r()-.5)*1.3;x+=Math.cos(a)*4.2;y+=Math.sin(a)*4.2;pts.push([x,y]);if(r()<.45)g+=L(mapRough([[x,y],[x+Math.cos(a+1)*4,y+Math.sin(a+1)*4]],r,.7),W,.4)}g+=L(mapRough(pts,r,.55),W,.75)});
+ (m.water||[]).forEach(p=>g+=P(mapRough(p,r,.45,true),W));
+ if(m.river)g+=L(mapRough(m.river,r,.35),W,3.4);
+ /* local roads join neighbouring points, then the drawn roads and highways go on top */
+ const pt=Array.from({length:34},()=>[r()*104-2,r()*104-2]).concat((m.labels||[]).map(l=>[l[1],l[2]])),seen={};
+ pt.forEach((q,i)=>pt.map((o,j)=>[Math.hypot(o[0]-q[0],o[1]-q[1]),j]).sort((a,b)=>a[0]-b[0]).slice(1,4).forEach(([,j])=>{const k=Math.min(i,j)+'-'+Math.max(i,j);if(seen[k])return;seen[k]=1;g+=L(mapRough([q,pt[j]],r,.24),'var(--mr)',.45)}));
+ (m.road||[]).forEach(p=>g+=L(mapRough(p,r,.12),'var(--mr)',.8));
+ if(m.border&&m.border.length)g+=L(mapRough(m.border,r,.06),'var(--mb)',.35,'stroke-dasharray="1.8 .8 .4 .8"');
+ (m.hwy||[]).forEach((p,i)=>{const d=mapRough(p,r,.1);g+=L(d,'#fff',1.5)+L(d,i%2?'var(--mhc)':'var(--mh2)',.95)+L(d,i%2?'var(--mh)':'#F8BE85',.6)});
+ return mapBase[city]=`<rect width="100" height="106" fill="${m.land?W:'var(--ml)'}"/>${land.map(d=>L(d,'var(--mw2)',3)).join('')}${land.map(d=>P(d,'var(--ml)')).join('')}${m.land?`<clipPath id="mapland"><path d="${land.join('')}"/></clipPath><g clip-path="url(#mapland)">${g}</g>`:g}`;
 }
+function citySVG(city,at=[]){
+ const m=CITYMAPS[city]||mapGeneric(city),put=at.map(o=>[o.x,o.y,8,7.5]);
+ /* place names never sit under a pin or on each other */
+ const fit=(t,x,y,f)=>{const w=t.length*f*.29,h=f*.55;if(put.some(([a,b,c,d])=>Math.abs(a-x)<c+w&&Math.abs(b-y+f*.3)<d+h))return false;put.push([x,y-f*.3,w,h]);return true};
+ const T=(l,f,c='')=>(l||[]).filter(([t,x,y])=>fit(t,x,y,f)).map(([t,x,y])=>`<text class="${c}" x="${x}" y="${y}" font-size="${f}">${esc(t)}</text>`).join('');
+ const sh=(m.shields||[]).filter(([t,x,y])=>fit(t+'  ',x,y,3)).map(([t,x,y])=>{const w=t.length*1.5+2.4;return `<rect x="${x-w/2}" y="${y-3.1}" width="${w}" height="4.3" rx="1.2" fill="#fff" stroke="#8B9197" stroke-width=".35"/><text class="shd" x="${x}" y="${y}" font-size="2.6">${t}</text>`}).join('');
+ return `<svg class="bg" viewBox="0 0 100 106" preserveAspectRatio="none" aria-hidden="true">${mapDraw(city)}${sh}${T(m.reg&&[m.reg],3.7,'reg')}${T(m.labels,3.3)}${T(m.sea,3.7,'sea')}${T(m.far,3.1)}</svg>`;
+}
+/* route between pins that wanders like a road instead of cutting straight across */
+function mapRoute(p){const r=mapSeed(p.map(q=>q.join()).join()),o=[p[0]];for(let i=1;i<p.length;i++){const[a,b]=p[i-1],[c,d]=p[i],n=Math.max(2,Math.round(Math.hypot(c-a,d-b)/6)),bend=(r()-.5)*.5;for(let k=1;k<n;k++){const t=k/n,w=Math.sin(Math.PI*t)*bend+(r()-.5)*.13;o.push([a+(c-a)*t-(d-b)*w,b+(d-b)*t+(c-a)*w])}o.push([c,d])}return mapCurve(o.map(q=>q.map(v=>+v.toFixed(1))))}
 /* nudge pins apart so close neighbours stay tappable */
-function mapPlace(pins){const q=pins.map(s=>({s,x:s.x,y:s.y})),D=13.5;for(let k=0;k<40;k++)for(let i=0;i<q.length;i++)for(let j=i+1;j<q.length;j++){let dx=q[j].x-q[i].x,dy=q[j].y-q[i].y,d=Math.hypot(dx,dy);if(d>=D)continue;if(d<.01){dx=1;dy=.4;d=1.08}const f=(D-d)/2/d;q[i].x-=dx*f;q[i].y-=dy*f;q[j].x+=dx*f;q[j].y+=dy*f}q.forEach(o=>{o.x=Math.max(8,Math.min(92,o.x));o.y=Math.max(12,Math.min(92,o.y))});return q}
+function mapPlace(pins){const q=pins.map(s=>({s,x:s.x,y:s.y*1.06})),D=17;for(let k=0;k<80;k++)for(let i=0;i<q.length;i++)for(let j=i+1;j<q.length;j++){let dx=q[j].x-q[i].x,dy=q[j].y-q[i].y,d=Math.hypot(dx,dy);if(d>=D)continue;if(d<.01){dx=1;dy=.4;d=1.08}const f=(D-d)/2/d;q[i].x-=dx*f;q[i].y-=dy*f;q[j].x+=dx*f;q[j].y+=dy*f}q.forEach(o=>{o.x=Math.max(9,Math.min(91,o.x));o.y=Math.max(16,Math.min(96,o.y))});return q}
 const PINTINT={'Breakfast':'#FFF6DA','Starters':'#FFEDE2','Mains':'#FFF1E4','Street food':'#E9F8E6','Desserts':'#FFEAF3','Drinks':'#E4F6FD','Coffee & tea':'#F4ECE4'};
 function mapHTML(){
  const rel=allSpots().filter(s=>spotStatus(s.id));
@@ -1464,14 +1509,14 @@ function mapHTML(){
  const pins=rel.filter(s=>s.city===city);
  const loc=S.location==='granted'&&MYLOC[city]&&city===(S.me.city||'Mumbai');
  let h=`<div class="chips">${cities.map(c=>`<button class="chip ${c===city?'on':''}" data-a="mapCity" data-v="${c}">${esc(c)} <span class="n">${rel.filter(s=>s.city===c).length}</span></button>`).join('')}</div>`;
- const first=id=>visitsAt(id).reduce((a,v)=>v.date<a?v.date:a,'9999'),want=id=>S.saved.find(x=>x.spotId===id&&x.status==='want'),plain=x=>x.toFixed(1);
+ const first=id=>visitsAt(id).reduce((a,v)=>v.date<a?v.date:a,'9999'),want=id=>S.saved.find(x=>x.spotId===id&&x.status==='want'),seen=id=>(S.posts.find(p=>p.spotId===id&&p.photo&&canSee(p))||{}).photo,plain=x=>x.toFixed(1);
  const at=mapPlace(pins),been=at.filter(o=>spotStatus(o.s.id)==='visited').sort((a,b)=>first(a.s.id)<first(b.s.id)?-1:1),order=been.concat(at.filter(o=>!been.includes(o)));
- h+=`<div class="map">${citySVG(city,at)}${been.length>1?`<svg class="rt" viewBox="0 0 100 100" aria-hidden="true"><path d="${mapCurve(been.map(o=>[+plain(o.x),+plain(o.y)]))}" fill="none" stroke="var(--mrt)" stroke-width=".65" stroke-linecap="round"/></svg>`:''}${loc?`<div class="me" style="left:${MYLOC[city].x}%;top:${MYLOC[city].y}%"></div>`:''}
- ${order.map(({s,x,y})=>{const ds=dishesAt(s.id),n=ds.length,sv=want(s.id),saved=spotStatus(s.id)==='saved',cat=n?ds[0].cat:sv&&sv.cat,ph=n?cover(ds[0]):sv&&sv.photo;return `<button class="pin ${saved?'saved':''} ${UI.mapSel===s.id?'sel':''}" style="left:${plain(x)}%;top:${plain(y)}%;--pt:${PINTINT[cat]||'#EEF3F6'}" data-a="mapSel" data-id="${s.id}" aria-pressed="${UI.mapSel===s.id}" aria-label="${esc(s.name)}, ${saved?'saved to try':n+' dish'+(n===1?'':'es')}"><b>${esc((ph&&ph.emoji)||CATICON[cat||''])}</b>${saved?`<em>${ic('bookmark',10)}</em>`:n>1?`<em>${n}</em>`:''}</button>`}).join('')}</div>
+ h+=`<div class="map">${citySVG(city,at)}${been.length>1?`<svg class="rt" viewBox="0 0 100 106" preserveAspectRatio="none" aria-hidden="true"><path d="${mapRoute(been.map(o=>[+plain(o.x),+plain(o.y)]))}" fill="none" stroke="var(--mrt)" stroke-width=".7" stroke-linecap="round"/></svg>`:''}${loc?`<div class="me" style="left:${MYLOC[city].x}%;top:${MYLOC[city].y}%"></div>`:''}
+ ${order.map(({s,x,y})=>{const ds=dishesAt(s.id),n=ds.length,sv=want(s.id),saved=spotStatus(s.id)==='saved',cat=n?ds[0].cat:sv&&sv.cat,ph=n?ds.map(d=>cover(d)).find(Boolean):sv&&sv.photo||seen(s.id);return `<button class="pin ${saved?'saved':''} ${UI.mapSel===s.id?'sel':''}" style="left:${plain(x)}%;top:${plain(y/1.06)}%;--pt:${PINTINT[cat]||'#EEF3F6'}" data-a="mapSel" data-id="${s.id}" aria-pressed="${UI.mapSel===s.id}" aria-label="${esc(s.name)}, ${saved?'saved to try':n+' dish'+(n===1?'':'es')}"><b>${ph?photoHTML(ph,cat):CATICON[cat||'']}</b>${saved?`<em>${ic('bookmark',10)}</em>`:n>1?`<em>${n}</em>`:''}</button>`}).join('')}</div>
  <p class="mapcap">Illustrative map${been.length>1?' · the line follows the order you visited':''}</p>`;
  if(UI.mapSel){const s=spot(UI.mapSel);if(s.city===city){const ds=dishesAt(s.id);h+=`<button class="li" data-a="openSpot" data-id="${s.id}"><div class="thumb">${ds.length?photoHTML(cover(ds[0]),ds[0].cat):photoHTML(null,'Mains')}</div><div class="grow"><div class="t ell">${esc(s.name)}</div><div class="s">${esc(s.area)} · ${esc(s.cuisine)}</div><div class="s">${ds.length?ds.length+' dish'+(ds.length>1?'es':'')+' · '+visitsAt(s.id).length+' visit'+(visitsAt(s.id).length>1?'s':''):'Saved, not tried yet'}</div></div>${ic('back',18).replace('class="i"','class="i" style="transform:rotate(180deg)"')}</button>`}}
  const cut=order.length>3&&!UI.mapAll;
- if(order.length)h+=`<h2 class="mlh">${esc(city)} · ${order.length} spot${order.length===1?'':'s'}</h2><div class="mlist ${cut?'cut':''}">${(cut?order.slice(0,3):order).map(({s})=>{const ds=dishesAt(s.id),sv=want(s.id);return `<button class="mrow" data-a="openSpot" data-id="${s.id}"><div class="mth">${ds.length?photoHTML(cover(ds[0]),ds[0].cat):photoHTML(sv&&sv.photo,sv&&sv.cat)}</div><div class="mtx"><b class="ell">${esc(s.name)}</b><span class="ell">${ds.length?esc(ds.map(d=>d.name).join(', ')):'Saved to try'}</span></div></button>`}).join('')}${order.length>3?`<button class="mexp" data-a="mapAll" aria-expanded="${!cut}">${cut?'Expand':'Show less'}</button>`:''}</div>`;
+ if(order.length)h+=`<h2 class="mlh">${esc(city)} · ${order.length} spot${order.length===1?'':'s'}</h2><div class="mlist ${cut?'cut':''}">${(cut?order.slice(0,3):order).map(({s})=>{const ds=dishesAt(s.id),sv=want(s.id);return `<button class="mrow" data-a="openSpot" data-id="${s.id}"><div class="mth">${ds.length?photoHTML(ds.map(d=>cover(d)).find(Boolean),ds[0].cat):photoHTML(sv&&sv.photo||seen(s.id),sv&&sv.cat)}</div><div class="mtx"><b class="ell">${esc(s.name)}</b><span class="ell">${ds.length?esc(ds.map(d=>d.name).join(', ')):'Saved to try'}</span></div></button>`}).join('')}${order.length>3?`<button class="mexp" data-a="mapAll" aria-expanded="${!cut}">${cut?'Expand':'Show less'}</button>`:''}</div>`;
  if(S.location==='granted'&&loc){
   const me=MYLOC[city];const near=pins.map(s=>({s,d:Math.hypot(s.x-me.x,s.y-me.y)*0.14})).sort((a,b)=>a.d-b.d).slice(0,5);
   h+=`<div class="sec"><h2>Near you now</h2><span class="tiny muted">Using location while the app is open</span></div><div class="list">${near.map(({s,d})=>`<button class="li" data-a="openSpot" data-id="${s.id}"><div class="grow"><div class="t ell">${esc(s.name)}</div><div class="s">${spotStatus(s.id)==='saved'?'Saved to try':dishesAt(s.id).map(x=>x.name).slice(0,2).join(', ')}</div></div><span class="pill">${d.toFixed(1)} km</span></button>`).join('')}</div>`;
@@ -1775,7 +1820,7 @@ function openLog(ds){
  const L={mode:ds.mode||'new',name:'',spotId:ds.spot||'',spotQ:'',cat:'',catAuto:true,reaction:'',note:'',photos:[],friends:[],vis:S.me.defaultVis,hideLoc:false,date:ds.date||todayISO(),started:Date.now(),dishId:null,savedId:null,expId:null,showMiss:false,adding:false};
  if(L.mode==='revisit'){const d=dish(ds.id);L.dishId=d.id;L.name=d.name;L.spotId=d.spotId;L.cat=d.cat;L.catAuto=false;const p=latest(d.id);if(p)L.vis=p.vis}
  if(L.mode==='saved'){const s=S.saved.find(x=>x.id===ds.id);L.savedId=s.id;L.spotId=s.spotId;if(s.type==='dish'){L.name=s.name;L.cat=s.cat||guessCat(s.name);const ex=inDiary(s.name,s.spotId);if(ex){L.mode='revisit';L.dishId=ex.id}}}
- if(L.mode==='edit'){const e=S.exps.find(x=>x.id===ds.id),d=dish(e.dishId),v=visit(e.visitId);Object.assign(L,{expId:e.id,dishId:d.id,name:d.name,spotId:d.spotId,cat:d.cat||'',catAuto:false,reaction:e.reaction,note:e.note||'',photos:e.photos.map(p=>p.src?{status:'ok',src:p.src}:{status:'ok',mock:p}),friends:v?[...(v.friends||[])]:[],vis:e.vis,hideLoc:!!e.hideLoc,date:e.date})}
+ if(L.mode==='edit'){const e=S.exps.find(x=>x.id===ds.id),d=dish(e.dishId),v=visit(e.visitId);Object.assign(L,{expId:e.id,dishId:d.id,name:d.name,spotId:d.spotId,cat:d.cat||'',catAuto:false,reaction:e.reaction,note:e.note||'',photos:e.photos.map(p=>p.src||p.pid?{status:'ok',src:p.src||PH.src.get(p.pid),pid:p.pid}:{status:'ok',mock:p}),friends:v?[...(v.friends||[])]:[],vis:e.vis,hideLoc:!!e.hideLoc,date:e.date})}
  if(L.mode==='new'&&!ds.spot&&!ds.date&&UI.draft){Object.assign(L,UI.draft,{started:Date.now(),restored:true});UI.draft=null}
  UI.log=L;UI.form={};push({type:'log'});
  if(L.mode==='new'&&!L.name&&!L.restored)setTimeout(()=>{const f=$('#logName');if(f&&!('ontouchstart' in window))f.focus()},260);
@@ -1816,7 +1861,7 @@ function updateLogHint(){const h=$('#logHint');if(h)h.innerHTML=logHint()}
 function logPhotosHTML(){
  const L=UI.log;
  if(!L.photos.length)return `<button class="pdrop" data-a="pickPhoto"><span class="pdi">${ic('camera',30)}</span><b>Add a photo of your dish</b><span class="tiny muted">Optional, but it's what brings the memory back</span></button><div style="text-align:center;margin-top:8px"><button class="tiny muted" data-a="samplePhoto" style="font-weight:600;text-decoration:underline;min-height:32px">No photo handy? Use a sample</button></div>`;
- return `<div class="strip" style="margin:0">`+L.photos.map((p,i)=>p.status==='loading'?`<div class="ptile load" role="status" aria-label="Uploading photo"><div class="spin"></div></div>`:p.status==='error'?`<div class="ptile err">Couldn't add photo<button class="btn sm" data-a="retryPhoto" data-i="${i}" style="padding:3px 8px;font-size:11px;min-height:26px">Retry</button><button class="x" data-a="rmPhoto" data-i="${i}" aria-label="Remove">${ic('x')}</button></div>`:`<div class="ptile">${photoHTML(p.src?{src:p.src}:p.mock,L.cat)}<button class="x" data-a="rmPhoto" data-i="${i}" aria-label="Remove photo">${ic('x')}</button></div>`).join('')+
+ return `<div class="strip" style="margin:0">`+L.photos.map((p,i)=>p.status==='loading'?`<div class="ptile load" role="status" aria-label="Uploading photo"><div class="spin"></div></div>`:p.status==='error'?`<div class="ptile err">Couldn't add photo<button class="btn sm" data-a="retryPhoto" data-i="${i}" style="padding:3px 8px;font-size:11px;min-height:26px">Retry</button><button class="x" data-a="rmPhoto" data-i="${i}" aria-label="Remove">${ic('x')}</button></div>`:`<div class="ptile">${photoHTML(p.src||p.pid?{src:p.src,pid:p.pid}:p.mock,L.cat)}<button class="x" data-a="rmPhoto" data-i="${i}" aria-label="Remove photo">${ic('x')}</button></div>`).join('')+
  (L.photos.length<6?`<button class="ptile add" data-a="pickPhoto">${ic('camera')}Add photo</button><button class="ptile add" data-a="samplePhoto" style="border-style:dotted">${ic('spark')}Sample</button>`:'')+`</div>`;
 }
 function renderLogPhotos(){const el=$('#logPhotos');if(el)el.innerHTML=logPhotosHTML()}
@@ -1844,7 +1889,7 @@ function spotSugHTML(){
 }
 function addFiles(files){
  [...files].forEach(f=>{const slot={status:'loading'};UI.log.photos.push(slot);renderLogPhotos();
-  processFile(f).then(src=>{slot.status='ok';slot.src=src}).catch(()=>{slot.status='error'}).finally(renderLogPhotos)});
+  processFile(f).then(async src=>{try{slot.pid=await phPut(src)}catch(e){}slot.src=src;slot.status='ok'}).catch(()=>{slot.status='error'}).finally(renderLogPhotos)});
 }
 function processFile(f){return new Promise((res,rej)=>{if(!f.type.startsWith('image/')||f.size>20e6)return setTimeout(rej,500);const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{try{const m=900,s=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.8))}catch(e){rej(e)}};img.onerror=()=>rej();img.src=url})}
 function snapshot(){return JSON.stringify({dishes:S.dishes,visits:S.visits,exps:S.exps,saved:S.saved,collections:S.collections,customSpots:S.customSpots})}
@@ -1855,7 +1900,7 @@ function saveLog(force){
  if(L.photos.some(p=>p.status==='loading'))return toast('Hang on, a photo is still uploading');
  if(L.photos.some(p=>p.status==='error')&&!force){UI.modal={type:'confirm',title:'A photo didn\'t upload',body:'You can retry it, or save this memory without it.',ok:'Save without it',onOk:()=>saveLog(true)};return render()}
  if(L.mode!=='revisit'&&L.mode!=='edit'&&!L.dishId){const ex=inDiary(L.name,L.spotId);if(ex&&!L.separate){UI.modal={type:'dupDish',id:ex.id};return render()}}
- const date=L.date||todayISO(),photos=L.photos.filter(p=>p.status==='ok').map(p=>p.src?{src:p.src}:p.mock);
+ const date=L.date||todayISO(),photos=L.photos.filter(p=>p.status==='ok').map(p=>p.src||p.pid?{src:p.src,pid:p.pid}:p.mock);
  const placeVisit=(spotId)=>{let v=S.visits.find(v=>v.spotId===spotId&&v.date===date);if(!v){v={id:uid('v'),spotId,date,friends:[]};S.visits.push(v)}return v};
  const notifyTags=(prev)=>{L.friends.filter(f=>!(prev||[]).includes(f)).forEach(f=>addNotif('tag',f,`You tagged ${user(f).name.split(' ')[0]}. They were notified and can remove the tag.`))};
  if(L.mode==='edit'){
@@ -2008,7 +2053,7 @@ const PHOTOOF={'Butter garlic crab':'crab','Kheema pav':'kheemapav','Mysore pak'
 const ARTKW=[['samosa',/samosa/],['vadapav',/vada ?pav|pav bhaji/],['panipuri',/pani ?puri|golgappa|puchka/],['sevpuri',/sev ?puri|bhel|dahi puri|chaat/],['momos',/momo|dumpling|dim sum/],['podiidli',/idli/],['neerdosa',/neer|appam/],['bennedosa',/dosa/],['filtercoffee',/filter|kaapi|coffee|cappuccino|latte/],['coldbrew',/cold brew|iced|tonic|mojito|lemonade/],['chai',/chai|tea/],['solkadhi',/kadhi|lassi|sharbat|juice|milkshake/],['berrypulao',/pulao|biryani|rice/],['andhrameals',/meals|thali/],['paratha',/paratha|roti|naan|kulcha/],['kheema',/kheema|keema|curry|masala|gravy|butter chicken|dal/],['crab',/crab|lobster/],['koliwada',/prawn|shrimp|koliwada/],['bombil',/fish|bombil|pomfret|surmai/],['croissant',/croissant|puff|danish/],['babka',/babka|bread|toast|brownie/],['mawacake',/cake|muffin|cupcake/],['tresleches',/pastry|cheesecake|tres|slice/],['kunafa',/kunafa|baklava/],['mysorepak',/pak|barfi|ladoo|laddu|halwa|sweet/],['bunmaska',/bun|maska|pav/]];
 const CATART={'Breakfast':['bennedosa','podiidli','paratha','bunmaska'],'Starters':['koliwada','momos','samosa'],'Mains':['berrypulao','andhrameals','kheema','crab'],'Street food':['vadapav','panipuri','sevpuri','samosa'],'Desserts':['tresleches','kunafa','mawacake','babka'],'Drinks':['coldbrew','solkadhi'],'Coffee & tea':['filtercoffee','chai','chaikhari']};
 function artFor(name,cat){if(ARTOF[name])return ARTOF[name];const n=String(name||'').toLowerCase();for(const [k,re] of ARTKW)if(re.test(n))return k;const pool=CATART[cat]||['generic'];return pool[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%pool.length]}
-function artify(st){const fix=(p,name,cat)=>p&&!p.src&&!p.data&&PHOTOOF[name]?{img:PHOTOOF[name],h:p.h}:p&&p.emoji!=null&&!p.src?{art:artFor(name,cat),h:p.h}:p;
+function artify(st){const fix=(p,name,cat)=>p&&p.pid?p:p&&!p.src&&!p.data&&PHOTOOF[name]?{img:PHOTOOF[name],h:p.h}:p&&p.emoji!=null&&!p.src?{art:artFor(name,cat),h:p.h}:p;
  (st.posts||[]).forEach(p=>p.photo=fix(p.photo,p.dish,p.cat));
  (st.saved||[]).forEach(s=>s.photo=fix(s.photo,s.name,s.cat));
  (st.exps||[]).forEach(e=>{const d=(st.dishes||[]).find(x=>x.id===e.dishId);if(d&&e.photos)e.photos=e.photos.map(p=>fix(p,d.name,d.cat))});return st}
@@ -2448,9 +2493,9 @@ const A={
   try{const b=new Blob([JSON.stringify(exportData(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`dishlog-${S.me.username}-${todayISO()}.json`;document.body.appendChild(a);a.click();a.remove();toast('Download started')}catch(e){toast('Download blocked here. Use Copy instead.')}},
  copyJson:()=>{const txt=JSON.stringify(exportData(),null,2);const fb=()=>{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();toast(ok?'Copied to clipboard':'Copy blocked here')};try{navigator.clipboard.writeText(txt).then(()=>toast('Copied to clipboard')).catch(fb)}catch(e){fb()}},
  deleteAcct:()=>{UI.form={del:''};UI.modal={type:'delete'};render()},
- confirmDelete:()=>{if((UI.form.del||'').trim().toLowerCase()!==S.me.username){toast('Type your username exactly to confirm');return}const n=S.dishes.length;try{localStorage.removeItem(KEY)}catch(e){}S={onboarded:false};resetUI();render();toast(`Account deleted, with ${n} dishes and all related records.`)},
- resetData:()=>{UI.modal={type:'confirm',title:'Reset sample data?',body:'Your profile stays. All dishes, saves and collections go back to the original sample.',ok:'Reset',onOk:()=>{const me=S.me;S=sample(me);resetUI()}};render()},
- signOut:()=>{UI.modal={type:'confirm',title:'Sign out?',body:'In this prototype, signing out clears the data stored in this browser.',ok:'Sign out',danger:true,onOk:()=>{try{localStorage.removeItem(KEY)}catch(e){}S={onboarded:false};resetUI()}};render()},
+ confirmDelete:()=>{if((UI.form.del||'').trim().toLowerCase()!==S.me.username){toast('Type your username exactly to confirm');return}const n=S.dishes.length;try{localStorage.removeItem(KEY)}catch(e){}phClear();S={onboarded:false};resetUI();render();toast(`Account deleted, with ${n} dishes and all related records.`)},
+ resetData:()=>{UI.modal={type:'confirm',title:'Reset sample data?',body:'Your profile stays. All dishes, saves and collections go back to the original sample.',ok:'Reset',onOk:()=>{const me=S.me;phClear();S=sample(me);resetUI()}};render()},
+ signOut:()=>{UI.modal={type:'confirm',title:'Sign out?',body:'In this prototype, signing out clears the data stored in this browser.',ok:'Sign out',danger:true,onOk:()=>{try{localStorage.removeItem(KEY)}catch(e){}phClear();S={onboarded:false};resetUI()}};render()},
  // onboarding
  ob:ds=>{UI.ob=+ds.v;UI.form.err='';render()},
  ob1:()=>{const f=UI.form,u=(f.o_user||'').trim().toLowerCase();if(!(f.o_name||'').trim()){f.err='Add your name';return render()}if(!/^[a-z0-9._]{3,20}$/.test(u)){f.err='Username: 3–20 lowercase letters, numbers, dots or underscores.';return render()}f.err='';f.o_user=u;UI.ob=2;render()},
@@ -2518,6 +2563,7 @@ new MutationObserver(()=>{xEnhance();xSuggest()}).observe(document.body,{childLi
 if(S.onboarded&&!S.notifs){S.notifs=seedNotifs();}
 if(S.onboarded&&S.users)S.users.filter(u=>u.rel==='requested').forEach(u=>scheduleApproval(u.id));
 render();
+phInit();
 (()=>{let seen=false;try{seen=sessionStorage.getItem('dl-splash')}catch(e){}if(!seen){showSplash();try{sessionStorage.setItem('dl-splash','1')}catch(e){}}})();
 </script>
 </body>
