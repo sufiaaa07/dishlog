@@ -209,7 +209,6 @@ textarea.field{resize:none;min-height:80px}
 .pin b{min-width:30px;height:30px;border-radius:15px;background:#FF4B4B;color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center;padding:0 8px;border:2.5px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3),inset 0 -3px 0 rgba(0,0,0,.15)}
 .pin i{width:3px;height:9px;background:#fff}
 .pin.saved b{background:var(--yellow);color:#15110F}
-.pin.sel b{transform:scale(1.25);background:#15110F;color:#fff}
 .me{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--sky);border:3px solid #fff;transform:translate(-50%,-50%);box-shadow:0 0 0 9px rgba(61,107,255,.25)}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--ink2);margin:12px 2px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
@@ -430,8 +429,12 @@ h1.big{font-size:clamp(34px,11vw,46px)}
 .cd.has em{position:absolute;right:2px;bottom:2px;font-style:normal;font-size:9px;font-weight:800;background:var(--red);color:#fff;border-radius:99px;min-width:15px;height:15px;display:flex;align-items:center;justify-content:center}
 .cd .cdot{position:absolute;inset:0;background:var(--lime);opacity:.85}
 .cd.tdy:not(.has){outline:2px dashed var(--ink3);outline-offset:-2px}
-.cd.sel{box-shadow:0 0 0 3px #FFD84D;transform:scale(1.08);z-index:1}
-.calm{display:flex;gap:6px;overflow-x:auto;margin:10px -12px 0;padding:0 12px 2px;scrollbar-width:none}.calm::-webkit-scrollbar{display:none}
+.calt{min-height:44px;color:inherit}.calt b svg{margin-left:4px;color:var(--ink2);vertical-align:-1px;transition:transform .2s ease}.cal.pk .calt b svg{transform:rotate(180deg)}.calt small{display:block}
+.calb{position:relative}.cal.pk .calg{visibility:hidden}.cal.pk .calh>.icon{display:none}.cal.pk .calt{text-align:left;padding-left:8px}
+.whls{position:absolute;inset:0;margin:auto;height:200px;display:flex;justify-content:center;gap:6px}
+.whls::before{content:'';position:absolute;left:4px;right:4px;top:80px;height:40px;border-radius:12px;background:var(--tile2);pointer-events:none}
+.whl{position:relative;flex:1;max-width:170px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;padding:80px 0;scrollbar-width:none;-webkit-mask:linear-gradient(transparent,#000 40%,#000 60%,transparent);mask:linear-gradient(transparent,#000 40%,#000 60%,transparent)}.whl::-webkit-scrollbar{display:none}
+.whl button{display:block;width:100%;height:40px;min-height:0;scroll-snap-align:center;font-size:19px;font-weight:500;color:var(--ink2);text-align:center}.whl button.on{color:var(--fg);font-weight:650}
 .phone.light .cal{background:#fff}
 /* explore swipe deck */
 .deck{position:relative;height:308px;margin:0 2px 16px}
@@ -542,7 +545,7 @@ h1.big{font-size:40px;line-height:.95;text-transform:uppercase;margin:0;letter-s
 .tlc{background:var(--tile);box-shadow:none}
 .tlc .tt{box-shadow:none}
 .cal{background:var(--tile);border:0}
-.cd.has{box-shadow:0 0 0 2px var(--green)}.cd .cdot{background:var(--green)}.cd.sel{box-shadow:0 0 0 3px var(--fg)}.cd.has em{background:var(--red)}
+.cd.has{box-shadow:0 0 0 2px var(--green)}.cd .cdot{background:var(--green)}.cd.has em{background:var(--red)}
 .map{border-radius:26px}
 .lock{background:var(--tile)}
 /* profile blob */
@@ -1059,12 +1062,11 @@ position:relative;aspect-ratio:1/1.06;margin:-26px -16px 0;border-radius:0;overf
 .map svg text.sea{fill:var(--msea);stroke:none;font-style:italic;letter-spacing:.35px}
 .pin{width:54px;height:54px;padding:4px;border-radius:18px;background:#fff;transform:translate(-50%,-50%);box-shadow:0 8px 20px rgba(40,60,90,.24);transition:transform .18s ease;z-index:1}
 .phone.dk .pin{box-shadow:0 8px 20px rgba(0,0,0,.45)}
-.pin b,.pin.saved b,.pin.sel b{width:100%;height:100%;min-width:0;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--pt);color:#111;font-size:24px;box-shadow:none;transform:none}
+.pin b,.pin.saved b{width:100%;height:100%;min-width:0;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--pt);color:#111;font-size:24px;box-shadow:none;transform:none}
 .pin .ph{width:100%;height:100%;border-radius:0;--fs:24px}
 .pin em{position:absolute;right:-5px;top:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#fff;color:#111;font:700 10.5px/18px var(--fu);text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .pin em svg{display:block;margin:4px auto;fill:currentColor}
-.pin.sel,.pin:active{transform:translate(-50%,-50%) scale(1.16);z-index:3}
-.pin.sel{background:#95E329}
+.pin:active{transform:translate(-50%,-50%) scale(1.16);z-index:3}
 .me{z-index:2;width:16px;height:16px;border:3px solid #fff;background:#2F80ED;box-shadow:0 0 0 7px rgba(47,128,237,.22)}
 .mapcap{text-align:center;font-size:11px;color:var(--ink3);margin:-14px 0 14px;position:relative}
 .mlh{font-size:18px;font-weight:600;letter-spacing:-.02em;margin:16px 0 10px}
@@ -1239,7 +1241,7 @@ async function phInit(){
  }catch(e){}
  PH.ready=true;if(S.onboarded&&userPhotos().length&&!UI.log)render();
 }
-const UI={tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',showFilters:false,stack:[],modal:null,mapCity:'',mapSel:'',disc:'following',savedSeg:'want',search:{q:'',scope:'all',react:'',fav:false,cuisine:'',city:''},log:null,form:{},ob:0};
+const UI={tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',showFilters:false,stack:[],modal:null,mapCity:'',disc:'following',savedSeg:'want',search:{q:'',scope:'all',react:'',fav:false,cuisine:'',city:''},log:null,form:{},ob:0};
 
 /* ============ Helpers ============ */
 const $=s=>document.querySelector(s);
@@ -1353,6 +1355,7 @@ function render(){
   if(ghostM){ghostM.classList.remove('enter','swap');ghostM.classList.add('leave');ghostM.removeAttribute('data-a');ghostM.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));root.appendChild(ghostM);setTimeout(()=>ghostM.remove(),260)}
  }
  Object.assign(T,{depth,mtype,topSig,mainSig});
+ if(UI.calPick)whlInit();
  root.querySelectorAll('[data-scroll]').forEach(el=>{if(sc[el.dataset.scroll]!=null)el.scrollTop=sc[el.dataset.scroll]});
  if(sig!==UI.lastSig){UI.lastSig=sig;if(!UI.focus){const box=root.querySelector('.modal')||[...root.querySelectorAll('.ov')].pop();if(box){const f=box.querySelector('.ovh button')||box.querySelector('button,input');if(f)f.focus({preventScroll:true})}}}
  if(UI.pop){const h=root.querySelector('.ov:last-of-type .hero');if(h)h.classList.add('popin');UI.pop=null}
@@ -1406,18 +1409,17 @@ function diaryHTML(){
  if(UI.view==='grid')return h+`<div class="grid">${ds.map(d=>dishCard(d)).join('')}</div>`;
  // timeline + calendar
  const ids=new Set(ds.map(d=>d.id));const all=S.exps.filter(e=>ids.has(e.dishId)).sort(cmpExp);
- const months=[...new Set(all.map(e=>e.date.slice(0,7)))];
- const cm=months.includes(UI.calM)?UI.calM:months[0];const[cy,cmo]=cm.split('-').map(Number);
+ const R=calRange(),cm=calShown();const[cy,cmo]=cm.split('-').map(Number);
  const byDay={};all.filter(e=>e.date.startsWith(cm)).forEach(e=>(byDay[e.date]=byDay[e.date]||[]).push(e));
- const first=(new Date(cy,cmo-1,1).getDay()+6)%7,dim=new Date(cy,cmo,0).getDate(),tdy=todayISO(),mi=months.indexOf(cm);
- const sel=UI.calD&&UI.calD.startsWith(cm)?UI.calD:'';
- h+=`<div class="cal"><div class="calh"><button class="icon sm" data-a="calStep" data-v="1" ${mi>=months.length-1?'disabled':''} aria-label="Earlier month">${ic('back',18)}</button><div class="calt"><b>${MON[cmo-1]} ${cy}</b><small>${(n=>n+' memor'+(n===1?'y':'ies'))(Object.values(byDay).flat().length)} · ${(n=>n+' day'+(n===1?'':'s'))(Object.keys(byDay).length)}</small></div><button class="icon sm" data-a="calStep" data-v="-1" ${mi<=0?'disabled':''} aria-label="Later month">${ic('back',18).replace('class="i"','class="i" style="transform:rotate(180deg)"')}</button></div>
- <div class="calg">${['M','T','W','T','F','S','S'].map(d=>`<span class="cdw">${d}</span>`).join('')}${'<span></span>'.repeat(first)}${[...Array(dim)].map((_,k)=>{const iso=`${cm}-${String(k+1).padStart(2,'0')}`,es=byDay[iso];
+ const first=(new Date(cy,cmo-1,1).getDay()+6)%7,dim=new Date(cy,cmo,0).getDate(),tdy=todayISO(),pk=!!UI.calPick;
+ h+=`<div class="cal ${pk?'pk':''}"><div class="calh"><button class="icon sm" data-a="calStep" data-v="-1" ${cm<=R.min?'disabled':''} aria-label="Previous month">${ic('back',18)}</button><button class="calt" data-a="calPick" aria-expanded="${pk}" aria-label="${MON[cmo-1]} ${cy}. ${pk?'Close month and year picker':'Choose month and year'}"><b><span>${MON[cmo-1]} ${cy}</span>${ic('down',16)}</b><small>${calCount(cm)}</small></button>${pk?`<button class="btn sm dark caldone" data-a="calPick">Done</button>`:`<button class="icon sm" data-a="calStep" data-v="1" ${cm>=R.max?'disabled':''} aria-label="Next month">${ic('back',18).replace('class="i"','class="i" style="transform:rotate(180deg)"')}</button>`}</div>
+ <div class="calb"><div class="calg" ${pk?'inert':''}>${['M','T','W','T','F','S','S'].map(d=>`<span class="cdw">${d}</span>`).join('')}${'<span></span>'.repeat(first)}${[...Array(dim)].map((_,k)=>{const iso=`${cm}-${String(k+1).padStart(2,'0')}`,es=byDay[iso];
   if(!es)return `<span class="cd ${iso===tdy?'tdy':''}">${k+1}</span>`;const ph=(es.find(e=>e.photos&&e.photos.length)||{}).photos;
-  return `<button class="cd has ${sel===iso?'sel':''} ${iso===tdy?'tdy':''}" data-a="calDay" data-v="${iso}" aria-label="${fmtD(iso)}, ${es.length} memor${es.length>1?'ies':'y'}">${ph?photoHTML(ph[0],'',''):'<span class="cdot"></span>'}<i>${k+1}</i>${es.length>1?`<em>${es.length}</em>`:''}</button>`}).join('')}</div>
- ${months.length>1?`<div class="calm">${months.map(m=>{const[y,mo]=m.split('-');return `<button class="chip sm ${m===cm?'on':''}" data-a="calMonth" data-v="${m}">${MON[mo-1]} ${y.slice(2)}</button>`}).join('')}</div>`:''}</div>`;
- const ex=sel?byDay[sel]:all.filter(e=>e.date.startsWith(cm));
- h+=`<div class="sec"><h2>${sel?fmtD(sel):MON[cmo-1]+' '+cy}</h2>${sel?`<button class="tiny" style="font-weight:700;color:var(--lime)" data-a="calDay" data-v="${sel}">Show whole month</button>`:''}</div>`;
+  return `<button class="cd has ${iso===tdy?'tdy':''}" data-a="calDay" data-v="${iso}" aria-label="${fmtD(iso)}, ${es.length} memor${es.length>1?'ies':'y'}">${ph?photoHTML(ph[0],'',''):'<span class="cdot"></span>'}<i>${k+1}</i>${es.length>1?`<em>${es.length}</em>`:''}</button>`}).join('')}</div>
+ ${pk?`<div class="whls">${[['m','Month',MONL.map((n,k)=>[k+1,n])],['y','Year',[...Array(+R.max.slice(0,4)-R.min.slice(0,4)+1)].map((_,k)=>[+R.min.slice(0,4)+k,+R.min.slice(0,4)+k])]].map(([w,l,o])=>`<div class="whl" data-w="${w}" role="group" aria-label="${l}">${o.map(([v,t])=>`<button data-a="whlPick" data-v="${v}">${t}</button>`).join('')}</div>`).join('')}</div>`:''}</div></div>`;
+ const ex=all.filter(e=>e.date.startsWith(cm));
+ h+=`<div class="sec"><h2>${MON[cmo-1]} ${cy}</h2></div>`;
+ if(!ex.length)h+=`<p class="small muted">No memories in ${MONL[cmo-1]} ${cy}.</p>`;
  let ti=0;
  ex.forEach(e=>{
   const d=dish(e.dishId),all=expsOf(d.id).slice().reverse(),n=all.findIndex(x=>x.id===e.id)+1;
@@ -1426,6 +1428,26 @@ function diaryHTML(){
    <div class="m"><span>${fmtShort(e.date)}</span>${all.length>1?`<span>Visit ${n} of ${all.length}</span>`:''}${e.vis==='private'?`<span>${ic('lock',11)} Only me</span>`:''}<span style="font-size:20px;margin-left:auto">${REACT[e.reaction].e}</span></div></div></button>`});
  return h;
 }
+/* ----- Calendar month and year picker ----- */
+const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'],WROW=40;
+/* months you can reach: five years back or your first memory, up to this month or your latest memory */
+function calRange(){const t=todayISO().slice(0,7),ms=S.exps.map(e=>e.date.slice(0,7)),y=Math.min(t.slice(0,4)-5,...ms.map(m=>+m.slice(0,4)));return{min:y+'-01',max:ms.reduce((a,m)=>m>a?m:a,t)}}
+/* the month on show: the picked one, else the latest with a memory */
+function calShown(){const R=calRange();if(UI.calM&&UI.calM>=R.min&&UI.calM<=R.max)return UI.calM;const ids=new Set(filteredDishes().map(d=>d.id));return S.exps.filter(e=>ids.has(e.dishId)).reduce((a,e)=>e.date>a?e.date:a,'').slice(0,7)||R.max}
+function calCount(cm){const ids=new Set(filteredDishes().map(d=>d.id)),es=S.exps.filter(e=>ids.has(e.dishId)&&e.date.startsWith(cm)),n=es.length,d=new Set(es.map(e=>e.date)).size;return n?`${n} memor${n===1?'y':'ies'} · ${d} day${d===1?'':'s'}`:'No memories'}
+const whl=w=>document.querySelector(`.whl[data-w="${w}"]`),whlIdx=el=>Math.max(0,Math.min(el.children.length-1,Math.round(el.scrollTop/WROW)));
+function whlMark(el){const i=whlIdx(el);[...el.children].forEach((b,k)=>{b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+/* put both wheels on the shown month after a render */
+function whlInit(){const m=whl('m'),y=whl('y');if(!m||!y)return;m.scrollTop=(UI.calM.slice(5)-1)*WROW;y.scrollTop=(UI.calM.slice(0,4)-calRange().min.slice(0,4))*WROW;whlMark(m);whlMark(y)}
+let whlT;
+document.addEventListener('scroll',e=>{const el=e.target;if(!el.classList||!el.classList.contains('whl')||!el.isConnected||!UI.calPick)return;whlMark(el);
+ const R=calRange(),mo=whlIdx(whl('m'))+1,v=`${+R.min.slice(0,4)+whlIdx(whl('y'))}-${String(mo).padStart(2,'0')}`;UI.calM=v>R.max?R.max:v;
+ const t=document.querySelector('.calt'),n=MON[UI.calM.slice(5)-1]+' '+UI.calM.slice(0,4);t.querySelector('span').textContent=n;t.querySelector('small').textContent=calCount(UI.calM);t.setAttribute('aria-label',n+'. Close month and year picker');
+ clearTimeout(whlT);whlT=setTimeout(()=>{const m=whl('m');if(m&&v>R.max)m.scrollTo({top:(R.max.slice(5)-1)*WROW,behavior:'smooth'})},160)},true);
+/* memories on one calendar day, within the current diary filters */
+function dayExps(iso){const ids=new Set(filteredDishes().map(d=>d.id));return S.exps.filter(e=>e.date===iso&&ids.has(e.dishId)).sort(cmpExp)}
+/* open a memory; when it is an earlier visit of a dish, bring that visit into view */
+function openExp(id){const e=S.exps.find(x=>x.id===id);if(!e)return;push({type:'dish',id:e.dishId});if(latest(e.dishId).id!==id){const el=[...document.querySelectorAll(`.ov:not(.leave) .he[data-exp="${id}"]`)].pop();if(el)el.scrollIntoView({block:'center'})}}
 function dishCard(d,list){
  const ex=list||expsOf(d.id),L=ex[0];
  return `<button class="card" data-a="openDish" data-id="${d.id}"><div class="cover">${photoHTML(cover(d,ex),d.cat)}
@@ -1512,9 +1534,8 @@ function mapHTML(){
  const first=id=>visitsAt(id).reduce((a,v)=>v.date<a?v.date:a,'9999'),want=id=>S.saved.find(x=>x.spotId===id&&x.status==='want'),seen=id=>(S.posts.find(p=>p.spotId===id&&p.photo&&canSee(p))||{}).photo,plain=x=>x.toFixed(1);
  const at=mapPlace(pins),been=at.filter(o=>spotStatus(o.s.id)==='visited').sort((a,b)=>first(a.s.id)<first(b.s.id)?-1:1),order=been.concat(at.filter(o=>!been.includes(o)));
  h+=`<div class="map">${citySVG(city,at)}${been.length>1?`<svg class="rt" viewBox="0 0 100 106" preserveAspectRatio="none" aria-hidden="true"><path d="${mapRoute(been.map(o=>[+plain(o.x),+plain(o.y)]))}" fill="none" stroke="var(--mrt)" stroke-width=".7" stroke-linecap="round"/></svg>`:''}${loc?`<div class="me" style="left:${MYLOC[city].x}%;top:${MYLOC[city].y}%"></div>`:''}
- ${order.map(({s,x,y})=>{const ds=dishesAt(s.id),n=ds.length,sv=want(s.id),saved=spotStatus(s.id)==='saved',cat=n?ds[0].cat:sv&&sv.cat,ph=n?ds.map(d=>cover(d)).find(Boolean):sv&&sv.photo||seen(s.id);return `<button class="pin ${saved?'saved':''} ${UI.mapSel===s.id?'sel':''}" style="left:${plain(x)}%;top:${plain(y/1.06)}%;--pt:${PINTINT[cat]||'#EEF3F6'}" data-a="mapSel" data-id="${s.id}" aria-pressed="${UI.mapSel===s.id}" aria-label="${esc(s.name)}, ${saved?'saved to try':n+' dish'+(n===1?'':'es')}"><b>${ph?photoHTML(ph,cat):CATICON[cat||'']}</b>${saved?`<em>${ic('bookmark',10)}</em>`:n>1?`<em>${n}</em>`:''}</button>`}).join('')}</div>
+ ${order.map(({s,x,y})=>{const ds=dishesAt(s.id),n=ds.length,sv=want(s.id),saved=spotStatus(s.id)==='saved',cat=n?ds[0].cat:sv&&sv.cat,ph=n?ds.map(d=>cover(d)).find(Boolean):sv&&sv.photo||seen(s.id);return `<button class="pin ${saved?'saved':''}" style="left:${plain(x)}%;top:${plain(y/1.06)}%;--pt:${PINTINT[cat]||'#EEF3F6'}" data-a="${n===1?'openDish':'openSpot'}" data-id="${n===1?ds[0].id:s.id}" aria-label="${esc(s.name)}, ${saved?'saved to try':n+' dish'+(n===1?'':'es')}"><b>${ph?photoHTML(ph,cat):CATICON[cat||'']}</b>${saved?`<em>${ic('bookmark',10)}</em>`:n>1?`<em>${n}</em>`:''}</button>`}).join('')}</div>
  <p class="mapcap">Illustrative map${been.length>1?' · the line follows the order you visited':''}</p>`;
- if(UI.mapSel){const s=spot(UI.mapSel);if(s.city===city){const ds=dishesAt(s.id);h+=`<button class="li" data-a="openSpot" data-id="${s.id}"><div class="thumb">${ds.length?photoHTML(cover(ds[0]),ds[0].cat):photoHTML(null,'Mains')}</div><div class="grow"><div class="t ell">${esc(s.name)}</div><div class="s">${esc(s.area)} · ${esc(s.cuisine)}</div><div class="s">${ds.length?ds.length+' dish'+(ds.length>1?'es':'')+' · '+visitsAt(s.id).length+' visit'+(visitsAt(s.id).length>1?'s':''):'Saved, not tried yet'}</div></div>${ic('back',18).replace('class="i"','class="i" style="transform:rotate(180deg)"')}</button>`}}
  const cut=order.length>3&&!UI.mapAll;
  if(order.length)h+=`<h2 class="mlh">${esc(city)} · ${order.length} spot${order.length===1?'':'s'}</h2><div class="mlist ${cut?'cut':''}">${(cut?order.slice(0,3):order).map(({s})=>{const ds=dishesAt(s.id),sv=want(s.id);return `<button class="mrow" data-a="openSpot" data-id="${s.id}"><div class="mth">${ds.length?photoHTML(ds.map(d=>cover(d)).find(Boolean),ds[0].cat):photoHTML(sv&&sv.photo||seen(s.id),sv&&sv.cat)}</div><div class="mtx"><b class="ell">${esc(s.name)}</b><span class="ell">${ds.length?esc(ds.map(d=>d.name).join(', ')):'Saved to try'}</span></div></button>`}).join('')}${order.length>3?`<button class="mexp" data-a="mapAll" aria-expanded="${!cut}">${cut?'Expand':'Show less'}</button>`:''}</div>`;
  if(S.location==='granted'&&loc){
@@ -1688,7 +1709,7 @@ function dishOv(d){
  <button class="btn pri full" data-a="openLog" data-mode="revisit" data-id="${d.id}">${ic('redo')} Had it again? Add a revisit</button>
  <div class="sec"><h2>Your history</h2><span class="tiny muted">Every visit is kept</span></div><div class="hist">`;
  ex.forEach((e,i)=>{const v=visit(e.visitId),n=chron.findIndex(x=>x.id===e.id)+1;
-  b+=`<div class="he ${i===0?'latest':''}"><div class="box" style="margin:0">
+  b+=`<div class="he ${i===0?'latest':''}" data-exp="${e.id}"><div class="box" style="margin:0">
    <div class="row between"><div><b>${fmtD(e.date)}</b> <span class="muted small">· Visit ${n}</span> ${i===0?'<span class="pill red" style="margin-left:4px">Latest</span>':''}</div>
    <button data-a="visMenu" data-id="${e.id}" aria-label="Visible to ${VIS[e.vis].l}. Change" style="min-height:36px">${visPill(e.vis)}</button></div>${e.hideLoc?`<div style="margin-top:6px"><span class="pill">${ic('pin',11)} Place hidden from others</span></div>`:''}
    ${e.photos.length?`<div class="strip">${e.photos.map(p=>`<div class="sp">${photoHTML(p,d.cat)}</div>`).join('')}</div>`:''}
@@ -2206,6 +2227,7 @@ function modalHTML(){
  const M=UI.modal,f=UI.form;
  if(M.type==='leaveLog'){const ed=UI.log&&UI.log.mode==='edit',nw=UI.log&&UI.log.mode==='new';return `<h2>${ed?'Discard your changes?':'Leave this memory?'}</h2><p class="muted" style="margin-bottom:16px">${ed?'Your edits to this visit won\'t be saved.':nw?'Keep it as a draft and finish it later, or discard it.':'What you\'ve entered won\'t be saved.'}</p>${nw?`<button class="btn pri full" data-a="keepDraft">Keep as draft</button>`:''}<button class="btn full danger" style="margin-top:8px" data-a="discardLog">Discard</button><button class="btn full ghost" style="margin-top:6px" data-a="closeModal">Keep editing</button>`}
  if(M.type==='share')return shareModal(M);
+ if(M.type==='day'){const es=dayExps(M.v);return `<h2>${fmtD(M.v)}</h2><p class="muted" style="margin-bottom:14px">${es.length} memories. Which one?</p><div class="list">${es.map(e=>{const d=dish(e.dishId);return `<button class="li" data-a="dayPick" data-id="${e.id}"><div class="thumb">${photoHTML(e.photos[0],d.cat)}</div><div class="grow"><div class="t ell">${esc(d.name)}</div><div class="s ell">${esc(spot(d.spotId).name)}</div></div><span style="font-size:22px" role="img" aria-label="${REACT[e.reaction].l}">${REACT[e.reaction].e}</span></button>`}).join('')}</div>`}
  if(M.type==='reward')return rewardModal(M);
  if(M.type==='bulkVis')return bulkModal();
  if(M.type==='savedMore'){const it=S.saved.find(x=>x.id===M.id);return `<h2>${esc(it?(it.type==='dish'?it.name:spot(it.spotId).name):'Saved')}</h2><p class="muted" style="margin-bottom:14px">What would you like to do?</p><button class="btn full" data-a="addToCol" data-t="saved" data-id="${M.id}">${ic('plus',16)} Add to a collection</button><button class="btn full danger" style="margin-top:8px" data-a="removeSaved" data-id="${M.id}">${ic('trash',16)} Remove from saved</button><button class="btn full ghost" style="margin-top:6px" data-a="closeModal">Cancel</button>`}
@@ -2356,11 +2378,13 @@ window.addEventListener('popstate',()=>{if(UI.skip>0){UI.skip--;return}UI.hist=M
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(UI.modal){UI.modal=null;render()}else if(UI.stack.length)requestBack();return}
  if(ev.key==='Tab'){const box=document.querySelector('.modal')||[...document.querySelectorAll('.ov')].pop();if(!box)return;const f=[...box.querySelectorAll('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])')].filter(e=>!e.disabled&&e.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus()}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus()}else if(!box.contains(document.activeElement)){ev.preventDefault();first.focus()}}});
 const A={
- tab:ds=>{UI.tab=ds.t;histDrop(UI.stack.length);UI.stack=[];render();$('.main').scrollTop=0},
- view:ds=>{UI.view=ds.v;render()},
- calStep:ds=>{const ids=new Set(filteredDishes().map(d=>d.id));const ms=[...new Set(S.exps.filter(e=>ids.has(e.dishId)).sort(cmpExp).map(e=>e.date.slice(0,7)))];const i=Math.max(0,ms.indexOf(UI.calM));UI.calM=ms[Math.min(ms.length-1,Math.max(0,i+(+ds.v)))];UI.calD='';render()},
- calMonth:ds=>{UI.calM=ds.v;UI.calD='';render()},
- calDay:ds=>{UI.calD=UI.calD===ds.v?'':ds.v;render()},
+ tab:ds=>{UI.tab=ds.t;UI.calPick=false;histDrop(UI.stack.length);UI.stack=[];render();$('.main').scrollTop=0},
+ view:ds=>{UI.view=ds.v;UI.calPick=false;render()},
+ calStep:ds=>{const[y,m]=calShown().split('-').map(Number),d=new Date(y,m-1+(+ds.v),1),R=calRange(),v=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;UI.calM=v<R.min?R.min:v>R.max?R.max:v;UI.calPick=false;render()},
+ calPick:()=>{UI.calM=calShown();UI.calPick=!UI.calPick;render();if(!UI.calPick)$('.calt').focus({preventScroll:true})},
+ whlPick:(ds,el)=>{const w=el.parentNode;w.scrollTo({top:[...w.children].indexOf(el)*WROW,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},
+ calDay:ds=>{const es=dayExps(ds.v);if(es.length===1)openExp(es[0].id);else if(es.length){UI.modal={type:'day',v:ds.v};render()}},
+ dayPick:ds=>{UI.modal=null;openExp(ds.id)},
  cat:ds=>{UI.cat=ds.v;render()},
  toggleFilters:()=>{UI.showFilters=!UI.showFilters;render()},
  spotOpen:()=>{UI.spotOpen=!UI.spotOpen;render();fpThumb()},
@@ -2412,9 +2436,8 @@ const A={
  svSrc:ds=>{UI.svSrc=ds.v;render()},
  clearRecent:()=>{S.recentQ=[];save();render()},
  // map
- mapCity:ds=>{UI.mapCity=ds.v;UI.mapSel='';UI.mapAll=false;render()},
+ mapCity:ds=>{UI.mapCity=ds.v;UI.mapAll=false;render()},
  mapAll:()=>{UI.mapAll=!UI.mapAll;render()},
- mapSel:ds=>{UI.mapSel=UI.mapSel===ds.id?'':ds.id;render()},
  askLoc:()=>{UI.modal={type:'loc'};render()},
  locAllow:()=>{S.location='granted';UI.mapCity=S.me.city;UI.modal=null;save();render();toast('Showing memories near you')},
  locDeny:()=>{S.location='denied';UI.modal=null;save();render()},
@@ -2506,7 +2529,7 @@ const A={
  pickAv:ds=>{UI.form.p_av=+ds.v;render()},
  obDone:()=>{const f=UI.form,me={name:f.o_name.trim(),username:f.o_user,avatar:f.o_av??11,bio:'',city:f.o_city||'Mumbai',profileType:f.o_type||'private',defaultVis:f.o_vis||'private'};S=f.o_sample===false?emptyState(me):sample(me);resetUI();save();render();toast(f.o_sample===false?'Welcome! Log your first dish with the + button.':'Welcome! Sample memories loaded.')}
 };
-function resetUI(){Object.assign(UI,{tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',showFilters:false,stack:[],modal:null,mapCity:'',mapAll:false,mapSel:'',disc:'following',savedSeg:'want',search:{q:'',scope:'all',react:'',fav:false,cuisine:'',city:''},log:null,form:{},ob:0})}
+function resetUI(){Object.assign(UI,{calM:'',calPick:false,tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',showFilters:false,stack:[],modal:null,mapCity:'',mapAll:false,disc:'following',savedSeg:'want',search:{q:'',scope:'all',react:'',fav:false,cuisine:'',city:''},log:null,form:{},ob:0})}
 function cleanVisits(){S.visits=S.visits.filter(v=>S.exps.some(e=>e.visitId===v.id))}
 function removeDish(id){S.exps=S.exps.filter(e=>e.dishId!==id);S.dishes=S.dishes.filter(d=>d.id!==id);S.collections.forEach(c=>c.items=c.items.filter(it=>!(it.t==='dish'&&it.id===id)));S.saved.forEach(s=>{if(s.dishId===id){s.status='want';delete s.dishId;delete s.triedOn}});cleanVisits()}
 const timers={};
