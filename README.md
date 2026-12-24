@@ -11,7 +11,7 @@ It's a single static page with no build step and no dependencies.
 - Open `index.html` in a browser, or
 - serve the folder (`npx serve .` or `python3 -m http.server`) and open it on your phone.
 
-Data is sample data, stored only in your browser (localStorage, with your own photos in IndexedDB). Use **Profile → Reset sample data** to start over.
+Data is sample data, stored only in your browser (localStorage, with your own photos in IndexedDB). Use **Profile → Settings → Start over with the sample dishes** to start over.
 
 ## What's in it
 
@@ -21,6 +21,7 @@ Data is sample data, stored only in your browser (localStorage, with your own ph
 - **Discover:** a feed from friends, a swipeable Explore deck (left to skip, right to save, tap to see who posted it), and follow requests
 - **Saved:** want to try, then tried, plus collections
 - **Game layer:** XP and levels, weekly streaks, badges, food passport, a weekly food dare, friends league
+- **Profile:** your best dishes, how you eat (the dish, place, friend and kind of food you go back to), stickers and places, with settings on their own page
 - **Privacy:** private or public profile, bulk visibility, preview as a friend or a stranger, export, delete
 
 ## Design
@@ -64,7 +65,8 @@ Memories are private by default. You choose who sees each one, set a default, ch
 
 <p align="center">
 <img src="screenshots/12-visibility-per-memory.png" width="260" alt="Who can see this memory: Only me, Friends, Everyone">
-<img src="screenshots/11-privacy-controls.png" width="260" alt="Privacy settings in the profile">
+<img src="screenshots/15-profile.png" width="260" alt="Profile with favourite plates and facts about how you eat">
+<img src="screenshots/11-privacy-controls.png" width="260" alt="Privacy settings">
 </p>
 
 ### Discover and Saved: from a friend's tip to a real meal
