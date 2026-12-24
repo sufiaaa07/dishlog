@@ -1137,12 +1137,6 @@ position:relative;aspect-ratio:1/1.06;margin:-26px -16px 0;border-radius:0;overf
 .pfhd button{text-align:center;min-height:56px}.pfhd b{display:block;font:700 21px/1.15 var(--fd);letter-spacing:-.03em}.pfhd button span{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
 .pfhd+.pname{font-size:18px;margin:12px 0 2px}.pfbio{font-size:14px;line-height:1.4}
 .pfbt{gap:8px;margin:14px 0 18px}.pfbt .btn{flex:1;min-height:40px;border-radius:14px;font-size:14px;box-shadow:var(--gsh)}
-.pfcs{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 18px;padding:2px 16px 0}.pfcs::-webkit-scrollbar{display:none}
-.pfc{position:relative;flex:none;width:66px;text-align:center;transition:transform .15s}.pfc:active{transform:scale(.95)}
-.pfc .av{width:64px;height:64px;border-radius:50%;margin:0 auto;box-shadow:0 0 0 2px var(--ring,rgba(128,140,130,.4));border:3px solid transparent;background-clip:padding-box}
-.pfc.nw{--ring:#95E329}
-.pfc>span{display:block;font-size:12.5px;margin-top:7px}
-.pfc em{position:absolute;left:50%;top:53px;transform:translateX(-50%);padding:2px 7px;border-radius:99px;background:#95E329;color:#1F3A08;font:700 10.5px/1.2 var(--fu)}
 .stg{background:var(--tile);border-radius:22px;box-shadow:var(--gsh);padding:0 14px}
 .stl{font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--ink2);margin:20px 4px 8px}
 .strow{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;font-size:15px;text-align:left}
@@ -1804,8 +1798,7 @@ function itemPhoto(it){if(it.t==='saved'){const sv=S.saved.find(x=>x.id===it.id)
 const many=(n,one,more)=>`${n} ${n===1?one:more}`;
 function profileHTML(){
  const m=S.me,G=game(),pv=m.profileType==='private',cnt={private:0,connections:0,public:0};S.exps.forEach(e=>cnt[e.vis]++);
- const fr=S.users.filter(u=>u.rel==='following'||u.rel==='connected'),ask=S.incoming.map(user).filter(Boolean),fans=S.followers.map(user).filter(u=>u&&!fr.includes(u)),L=leagueRows(G),rank=L.findIndex(r=>r.me)+1;
- const face=(u,nw)=>`<button class="pfc ${nw?'nw':''}" data-a="${nw?'openConn':'openUser'}" data-id="${u.id}" aria-label="${esc(u.name)}${nw?' wants to follow you':''}">${avatar(u)}${nw?'<em>New</em>':''}<span class="ell">${esc(u.name.split(' ')[0])}</span></button>`;
+ const fr=S.users.filter(u=>u.rel==='following'||u.rel==='connected'),L=leagueRows(G),rank=L.findIndex(r=>r.me)+1;
  const go=ic('back',16).replace('class="i"','class="i go"');
  const row=(i,at,l,v='',end=go,cls='')=>`<button class="strow ${cls}" ${at}>${ic(i,19)}<span class="grow">${l}</span>${v?`<em class="ell">${v}</em>`:''}${end}</button>`;
  return `<div class="pfbar"><b class="ell">${ic(pv?'lock':'globe',16)}${esc(m.username)}</b>${bellBtn()}</div>
@@ -1813,7 +1806,6 @@ function profileHTML(){
  <h1 class="pname">${esc(m.name)}</h1>${m.bio?`<p class="pfbio">${esc(m.bio)}</p>`:''}
  <p class="pfbio muted">${esc(m.city)}${S.visits.length?` · ${many(S.visits.length,'visit','visits')} to ${many(new Set(S.visits.map(v=>v.spotId)).size,'spot','spots')} in ${many(G.cities,'city','cities')}`:''}</p>
  <div class="row pfbt"><button class="btn sm" data-a="editProfile">Edit profile</button><button class="btn sm" data-a="pick" data-v="view">View as a visitor</button></div>
- ${ask.length||fr.length||fans.length?`<div class="pfcs">${ask.map(u=>face(u,1)).join('')}${fr.concat(fans).map(u=>face(u)).join('')}</div>`:''}
  <div class="stg"><button class="pflv" data-a="openGame" data-v="badges"><span class="row between"><b>Level ${G.lv}, ${G.lvName}</b>${G.streak?`<span class="pfwk">${flameSVG(true)} ${many(G.streak,'week','weeks')}${G.streak>1?' in a row':''}</span>`:''}</span><i class="lbar"><i style="width:${G.pct}%"></i></i><small>${G.lvMax?`${G.lvMax-G.xp} points to ${LEVELS[G.lv][1]}`:'You reached the top level'}</small></button>
  ${row('globe','data-a="openGame" data-v="passport"','Passport',many(G.countries+G.cities+G.cuis,'stamp','stamps'))}${row('users','data-a="openGame" data-v="league"','Friends league',G.weekXP?`No. ${rank} this week`:'')}</div>
  <h2 class="stl">Privacy</h2><div class="stg">${row('lock','data-a="pick" data-v="ptype"','Profile',pv?'Private':'Public')}${row('plus','data-a="pick" data-v="dvis"','New dishes',VIS[m.defaultVis].l)}${S.exps.length?row('book','data-a="openBulk"','Logged dishes<small>'+[['private','only me'],['connections','friends'],['public','everyone']].filter(([k])=>cnt[k]).map(([k,l])=>`${cnt[k]} ${l}`).join(', ')+'</small>'):''}</div>
