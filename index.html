@@ -311,11 +311,6 @@ h1.big{font-size:clamp(34px,11vw,46px)}
 /* ===== review round additions ===== */
 :focus{outline:none}
 :focus-visible{outline:3px solid var(--lime);outline-offset:2px;border-radius:12px}
-.ng button{transition:width .2s,background .2s}
-.ng button .nl{display:none;font-size:13px;font-weight:700}
-.ng button.on{width:auto;padding:0 16px 0 13px;gap:6px;border-radius:999px}
-.ng button.on .nl{display:inline}
-@media (max-width:360px){.ng button.on{padding:0 11px 0 9px}.ng button.on .nl{font-size:12px}.nav{gap:6px}.ng{padding:4px;gap:3px}.ng button{width:42px;height:42px}.fab{width:54px;height:54px}}
 .pdrop{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:190px;border-radius:30px;border:2.5px dashed rgba(200,242,58,.55);background:radial-gradient(circle at 50% 30%,rgba(200,242,58,.12),transparent 70%),var(--bg2);text-align:center;padding:18px;color:var(--fg)}
 .pdrop b{font-size:17px}
 .pdi{width:64px;height:64px;border-radius:50%;background:var(--lime);color:#15110F;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -4px 0 rgba(0,0,0,.12),0 8px 18px rgba(170,230,40,.3);margin-bottom:4px}
@@ -1153,6 +1148,27 @@ position:relative;aspect-ratio:1/1.06;margin:-26px -16px 0;border-radius:0;overf
 <script>(function(){function sc(cx,cy,r,n,b){let d='';for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,am=(a0+a1)/2;if(!i)d+=`M${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)}`;d+=`Q${(cx+(r+b)*Math.cos(am)).toFixed(1)} ${(cy+(r+b)*Math.sin(am)).toFixed(1)} ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)}`}return d+'Z'}
 const d=sc(50,50,33,9,13);const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='38%' cy='30%' r='75%'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#F4F7FF'/><stop offset='1' stop-color='#C9D5F2'/></radialGradient><radialGradient id='h' cx='35%' cy='28%' r='30%'><stop offset='0' stop-color='#fff' stop-opacity='.95'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><path d='${d}' fill='url(#g)'/><path d='${d}' fill='url(#h)'/></svg>`;
 document.documentElement.style.setProperty('--puff',`url("data:image/svg+xml,${encodeURIComponent(svg)}")`)})()</script>
+<style>
+/* ---- Easy to read and tap at any age ----
+   Every tab is always named and the add button never moves. Aim for 13px or more for reading text and 44px for buttons. */
+.nav{gap:7px}.ng{padding:5px;gap:2px;border-radius:30px}
+.ng button{width:64px;height:56px;flex-direction:column;gap:4px;border-radius:25px;color:var(--fg)}
+.ng button:not(.on){opacity:.82}
+.nl{font-size:12px;font-weight:600;line-height:1}
+.ng button .dot{top:1px;right:9px}
+.fab{width:64px;height:66px;flex-direction:column;gap:2px}.fab .nl{position:relative;font-weight:700}.fab svg{width:26px;height:26px}
+.icon,.icon.sm{width:44px;height:44px}.icon svg{width:20px;height:20px}
+.btn,.btn.sm,.chip,.chip.sm,.pfbt .btn,.seg button{min-height:44px}
+.seg button{font-size:15px}.chip{font-size:15px}.chip.sm{font-size:14.5px}.btn{font-size:15.5px}.btn.sm{font-size:14.5px}.pfbt .btn{font-size:15px}
+.small,.awh p{font-size:14.5px}
+.li .s,.csub,.label .opt,.rx,.note,.legend,.tlc .tx .m,.lvm,.streak,.fpl,.fpo span,.nsl,.pgh span,.lhh,.mrow .mtx span,.skt span,.pdb small,.chm span,.lgh small,.dpast b,.strow small,.pflv small,.cd{font-size:14px}
+.tiny,.eyebrow,.pill,.chip .n,.bnt small,.lhi span,.xprules span,.dpast span:not(.ph span),.qchip b,.lgt small{font-size:13.5px}
+.stk,.hero .stk,.mapcap,.stw>small,.ptile.add,.ptile.err,.nsec em,.stamps .psk .bt,.qchip small{font-size:13px}
+.cdw,.lvn,.cd.has i{font-size:12px}.dot{font-size:11px}
+.fltb{position:relative}.fltb.open{background:var(--fg);color:var(--bg)}.fltb .dot{top:-2px;right:-2px;background:#95E329;color:#16280A}
+.xsel .xchip{min-height:44px}
+@media (max-width:374px){.seg button{font-size:13px!important}.li .btn.sm{padding:8px 11px;font-size:13.5px}.topbar{gap:6px}.topbar .brandpill{padding-left:9px;padding-right:9px}.nav{gap:5px}.ng{padding:4px;gap:0}.ng button{width:58px;height:54px}.fab{width:58px;height:62px}.nl{font-size:11.5px}}
+</style>
 </head>
 <body>
 <div class="phone">
@@ -1482,7 +1498,6 @@ function render(){
  // tabs inside a page: only the part under them changes
  const swapped=main0&&main1&&!newTab&&main0.dataset.p!==main1.dataset.p;
  if(swapped){const a=main0.querySelector('.seg'),b=main1.querySelector('.seg'),i=b?[...b.children].findIndex(x=>x.classList.contains('on')):-1;if(a&&i>=0&&main0.querySelector('.gpane'))swapPane(a.querySelectorAll('button')[i],'.gpane',main1.innerHTML)}
- const nav=[...root.querySelectorAll('.ng button')].map(b=>[b,b.classList.contains('on'),b.offsetWidth]);
  morphKids(root,N);
  const main=live('.main')[0],top=last(live('.ov')),scrim=live('.scrim')[0],below=()=>{const o=live('.ov');return o.length>1?[o[o.length-2]]:live('.main,.nav')};
  if(newTab)main.scrollTop=UI.scr[UI.tab]||0;
@@ -1493,7 +1508,6 @@ function render(){
   if(scrim0&&!scrim)sheetOut(scrim0);
   else if(scrim&&!scrim0)sheetIn(scrim);
   else if(scrim&&sheet0!==UI.modal.type)scrim.firstElementChild.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:EASE});
-  nav.forEach(([b,on,w])=>{if(b.isConnected&&on!==b.classList.contains('on')){b.animate([{width:w+'px'},{width:b.offsetWidth+'px'}],{duration:320,easing:EASE});b.querySelector('.nl').animate([{opacity:0},{opacity:1}],{duration:260,delay:60,fill:'backwards'})}});
  }
  // same page, different results (category, city, month): let the new ones fade up
  const picks=JSON.stringify([UI.cat,UI.fReact,UI.fFav,UI.fSpot,UI.mapCity,UI.calM,UI.svSrc,UI.svCity]);
@@ -1517,7 +1531,7 @@ function appHTML(){
  return `<div class="main" data-k="${t}" data-p="${{diary:UI.view,discover:UI.disc,saved:UI.savedSeg}[t]||''}">${top}${pane==null?'':`<div class="gpane">${pane}</div>`}</div>
  <nav class="nav">
   <div class="ng"><button data-a="tab" data-t="diary" class="${t==='diary'?'on':''}" aria-label="Diary" aria-current="${t==='diary'?'page':'false'}">${ic('book',22)}<span class="nl">Diary</span></button><button data-a="tab" data-t="discover" class="${t==='discover'?'on':''}" aria-label="Discover" aria-current="${t==='discover'?'page':'false'}">${ic('compass',22)}<span class="nl">Discover</span>${nreq?`<span class="dot">${nreq}</span>`:''}</button></div>
-  <button class="fab" data-a="openLog" aria-label="Log a dish" title="Log a dish"><span class="puff"></span>${ic('plus',26)}</button>
+  <button class="fab" data-a="openLog" aria-label="Log a dish" title="Log a dish"><span class="puff"></span>${ic('plus',26)}<span class="nl">Add</span></button>
   <div class="ng"><button data-a="tab" data-t="saved" class="${t==='saved'?'on':''}" aria-label="Saved" aria-current="${t==='saved'?'page':'false'}">${ic('bookmark',22)}<span class="nl">Saved</span></button><button data-a="tab" data-t="profile" class="${t==='profile'?'on':''}" aria-label="Profile" aria-current="${t==='profile'?'page':'false'}">${ic('user',22)}<span class="nl">Profile</span></button></div>
  </nav>
  ${UI.stack.map((o,i)=>ovHTML(o,i)).join('')}
@@ -1525,7 +1539,9 @@ function appHTML(){
 }
 
 /* ----- Diary ----- */
-function topHTML(eyebrow,title,right){const dk=document.querySelector('.phone')?.classList.contains('dk');return `<div class="topbar"><span class="brandpill"><i></i>dishlog</span><div class="row"><button class="icon" data-a="toggleTheme" aria-label="${dk?'Switch to light mode':'Switch to dark mode'}">${ic(dk?'sun':'moon',18)}</button>${bellBtn()}${right||`<button class="icon" data-a="openSearch" aria-label="Search">${ic('search',18)}</button>`}</div></div><div class="hdr"><h1 class="big">${title}</h1>${eyebrow?`<div class="sub">${esc(eyebrow)}</div>`:''}</div>`}
+function topHTML(eyebrow,title,right){const dk=document.querySelector('.phone')?.classList.contains('dk');return `<div class="topbar"><span class="brandpill"><i></i>dishlog</span><div class="row"><button class="icon" data-a="toggleTheme" aria-label="${dk?'Switch to light mode':'Switch to dark mode'}">${ic(dk?'sun':'moon',18)}</button>${bellBtn()}${right||searchBtn()}</div></div><div class="hdr"><h1 class="big">${title}</h1>${eyebrow?`<div class="sub">${esc(eyebrow)}</div>`:''}</div>`}
+function searchBtn(){return `<button class="icon" data-a="openSearch" aria-label="Search">${ic('search',18)}</button>`}
+function filterBtn(n,open){return `<button class="icon fltb ${open?'open':''}" data-a="toggleFilters" aria-label="Filter dishes${n?', '+n+' on':''}" aria-expanded="${!!open}" ${UI.view==='map'?'disabled':''}>${ic('filter',18)}${n?`<span class="dot">${n}</span>`:''}</button>`}
 function greet(){const h=new Date().getHours();return(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', '+(S.me.name||'').split(' ')[0]}
 function filteredDishes(){
  return S.dishes.filter(d=>{const L=latest(d.id);if(!L)return false;
@@ -1537,17 +1553,16 @@ function filteredDishes(){
 }
 function diaryHTML(){
  const nd=S.dishes.length,nv=S.visits.length,ns=new Set(S.visits.map(v=>v.spotId)).size,nc=new Set(S.visits.map(v=>spot(v.spotId).city)).size;
- let h=topHTML('',esc(greet()));
+ const nf=(UI.fReact?1:0)+(UI.fFav?1:0)+(UI.fSpot?1:0),fo=UI.showFilters&&UI.view!=='map';
+ let h=topHTML('',esc(greet()),nd?filterBtn(nf,fo)+searchBtn():'');
  if(!nd)return h+`<div class="empty">${emptyArt(11)}<h2>Your food diary starts here</h2><p>Log the last thing you ate that you want to remember. It takes under a minute, and only you can see it unless you choose otherwise.</p><br><button class="btn pri" data-a="openLog">${ic('camera')} Log your first dish</button></div>`;
  const G=game();h+=`<div class="bento3"><div class="bnt"><small>Dishes</small><b>${nd}</b></div><div class="bnt"><small>Streak</small><span class="tfl">${flameSVG(G.streak>0)}</span><b>${G.streak}<em>Wk${G.streak===1?'':'s'}</em></b></div><button class="bnt lv" data-a="openGame" data-v="badges" aria-label="Level ${G.lv} ${esc(G.lvName)}. Open progress"><small>${esc(G.lvName)}</small><b><em class="pre">Level</em>${G.lv}</b><span class="mini"><i style="width:${G.pct}%"></i></span></button></div>`+`
  <div class="seg">${[['grid','Photos'],['timeline','Timeline'],['map','Map']].map(([k,l])=>`<button class="${UI.view===k?'on':''}" data-a="view" data-v="${k}">${l}</button>`).join('')}</div>`+PANE;
  if(UI.view==='map')return h+mapHTML();
  const counts={};S.dishes.forEach(d=>counts[d.cat]=(counts[d.cat]||0)+1);
- const nf=(UI.fReact?1:0)+(UI.fFav?1:0)+(UI.fSpot?1:0);
- h+=`<div class="chips"><button class="chip fchip ${nf?'act':UI.showFilters?'open':''}" data-a="toggleFilters" aria-expanded="${!!(UI.showFilters||nf)}">${ic('filter',14)} Filter${nf?' · '+nf:''}</button>
-  <button class="chip ${UI.cat==='All'?'on':''}" data-a="cat" data-v="All">All <span class="n">${nd}</span></button>
+ h+=`<div class="chips"><button class="chip ${UI.cat==='All'?'on':''}" data-a="cat" data-v="All">All <span class="n">${nd}</span></button>
   ${CATS.filter(c=>counts[c]).map(c=>`<button class="chip ${UI.cat===c?'on':''}" data-a="cat" data-v="${c}"><i class="cdotc" style="background:${CATDOT[c]}"></i>${c} <span class="n">${counts[c]}</span></button>`).join('')}</div>`;
- if(UI.showFilters||nf){
+ if(UI.showFilters){
   const spots=[...new Set(S.dishes.map(d=>d.spotId))].map(spot).sort((a,b)=>a.name.localeCompare(b.name));
   const cur=spots.find(s=>s.id===UI.fSpot);const opt=(id,label)=>`<button class="fpo ${UI.fSpot===id?'on':''}" data-a="fSpotPick" data-v="${id}">${label}</button>`;
   h+=`<div class="chips fchips">${nf?`<button class="chip fclr" data-a="clearFilters" aria-label="Clear filters">${ic('x',13)} Clear</button>`:''}<button class="chip spchip ${UI.fSpot?'on':''} ${UI.spotOpen?'open':''}" data-a="spotOpen" aria-expanded="${!!UI.spotOpen}">${ic('pin',13)} <span>${cur?esc(cur.name):'Any spot'}</span>${ic('down',13)}</button>${Object.entries(REACT).map(([k,r])=>`<button class="chip ${UI.fReact===k?'on':''}" data-a="fReact" data-v="${k}">${r.e} ${r.l}</button>`).join('')}<button class="chip ${UI.fFav?'on':''}" data-a="fFav">${ic('heart',13)} Favourites</button></div>`+(UI.spotOpen?`<div class="fpwrap"><div class="fplist" role="listbox">${opt('','Any spot')}${spots.map(s=>opt(s.id,esc(s.name)+' <span>'+esc(s.city||s.country||'')+'</span>')).join('')}</div><i class="fptrack"><b class="fpthumb"></b></i></div>`:'');
