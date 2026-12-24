@@ -169,9 +169,9 @@ const STAMPART=(()=>{
  function svg(name,kind){
   const [scene,shape,edge,bg,ground,ink,lay,back]=(kind==='cities'?CITY:COUNTRY)[name]||spare(name);
   const s=SH[shape],id='st'+(++uid),max=lay==='s'?108:lay==='t'?s.t:s.b;
-  const size=Math.min(lay==='s'?25:21,max/(name.length*.6)),tight=name.length*.6*size>max-.5;
-  const y=lay==='t'?35:lay==='s'?98+size*.2:96+size*.34,[top,k]=lay==='t'?[38,.94]:lay==='s'?[18,.94]:s.hole?[25,.83]:[16,.96]; // a tag's scene sits lower, clear of its hole
-  const text=(extra)=>`<text x="60" y="${y.toFixed(1)}" text-anchor="middle" font-size="${size.toFixed(1)}" ${tight?`textLength="${max}" lengthAdjust="spacingAndGlyphs"`:''} ${extra}>${xml(name)}</text>`;
+  const size=Math.min(lay==='s'?25:21,max/(name.length*.66)),tight=name.length*.66*size>max-.5;
+  const y=lay==='t'?35:lay==='s'?98+size*.25:97+size*.36,[top,k]=lay==='t'?[38,.94]:lay==='s'?[18,.94]:s.hole?[25,.83]:[16,.96]; // a tag's scene sits lower, clear of its hole
+  const text=(extra)=>`<text x="60" y="${y.toFixed(1)}" text-anchor="middle" font-size="${size.toFixed(1)}" ${tight?`textLength="${max}" lengthAdjust="spacingAndGlyphs"`:''} ${extra}>${xml(name.toUpperCase())}</text>`;
   return `<svg class="stsvg" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="${id}"><path d="${s.i}"/></clipPath></defs>
    <path d="${s.o}" fill="${edge}"/><g clip-path="url(#${id})"><rect width="120" height="120" fill="${bg}"/><rect y="${top+70*k-1}" width="120" height="60" fill="${ground}"/><g transform="translate(${60-60*k} ${top}) scale(${k})">${back+scene}</g></g>
    ${s.hole?`<circle cx="60" cy="13" r="4" fill="${white}" stroke="${edge}" stroke-width="2"/>`:''}
