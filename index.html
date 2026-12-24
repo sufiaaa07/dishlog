@@ -599,6 +599,7 @@ h1.big{font-size:40px;line-height:.95;text-transform:uppercase;margin:0;letter-s
 .bgrid{gap:10px 6px;margin:16px -6px 12px}
 .phone{--aw0:#D3DAD2;--aw1:#59615B;--aw2:#B3BCB3;--aw3:#959E96;--aw4:#F4F6F2;--aw5:#1F9D4D}
 .phone.dk{--aw0:#2B322F;--aw1:#A6AEA8;--aw2:#454D49;--aw3:#626B65;--aw4:#7C857F;--aw5:#95E329}
+.awh{text-align:center;padding:6px 0 0}.awh h2{font-size:24px}.awh p{font-size:12.5px;font-weight:500;color:var(--ink2);margin-top:4px}
 .awsvg{display:block;width:100%;height:auto;overflow:visible}
 .aws{display:block;min-width:0;padding:0;border:0;background:none;border-radius:50%;transform:rotate(var(--tilt,0deg));transition:transform .18s cubic-bezier(.2,.8,.2,1)}
 .aws:nth-child(3n+1){--tilt:-5deg}.aws:nth-child(3n+2){--tilt:4deg}.aws:nth-child(3n){--tilt:-2deg}.aws:nth-child(4n){--tilt:6deg}
@@ -2426,7 +2427,7 @@ function gameOv(tab){
  const head=`<div class="ttl">Your progress</div>`;
  let b=lvlCard(G,true,true)+streakHTML(G)+`
  <div class="seg">${[['badges','Badges '+nb],['passport','Passport'],['dare','Dare'],['league','League']].map(([k,l])=>`<button class="${t===k?'on':''}" data-a="gameTab" data-v="${k}">${l}</button>`).join('')}</div><div class="gpane">`;
- if(t==='badges')b+=`<div class="lgh"><div><small>Log dishes to collect stickers</small><h2>Awards</h2></div><span class="pill">${nb} of ${G.badges.length}</span></div><div class="bgrid">${G.badges.slice().sort((a,b)=>b.done-a.done).map(badgeHTML).join('')}</div>`;
+ if(t==='badges')b+=`<div class="awh"><h2>Awards</h2><p>Log dishes to collect stickers · ${nb} of ${G.badges.length}</p></div><div class="bgrid">${G.badges.slice().sort((a,b)=>b.done-a.done).map(badgeHTML).join('')}</div>`;
  else if(t==='passport')b+=passportHTML(G);
  else if(t==='dare')b+=dareHTML(G)+`<h2 class="xph">How you earn XP</h2><div class="xprules">${[['Log a dish',10],['Add a photo',5],['Write a note',5],['New spot',15],['New cuisine or category',10],['New city',40],['Try a saved dish',20],['Do the weekly dare',DXP],['Unlock a badge',BXP]].map(([a,x])=>`<div><b>+${x}</b><span>${a}</span></div>`).join('')}</div>`;
  else b+=leagueHTML(G);
