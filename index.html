@@ -1009,8 +1009,17 @@ body{letter-spacing:-.01em}
 .main.tabin{animation:tabIn .3s cubic-bezier(.2,.8,.2,1) both}
 .main.swapin,.ovb.swapin{animation:swapIn .26s ease both}
 @keyframes tabIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* tabs inside a screen (progress, passport): only the content under the tabs changes, everything above stays put */
+.gpane,.ppane{position:relative;display:flow-root}
+.gpane>:first-child,.panein>:first-child,.paneout>:first-child{margin-top:0}
+.paneout{position:absolute;top:0;left:0;right:0;pointer-events:none}
+.seg.sliding,.ptabs.sliding{position:relative}
+.seg.sliding button,.ptabs.sliding button{position:relative;z-index:1}
+.seg.sliding button.on,.phone.dk .seg.sliding button.on,.ptabs.sliding button.on{background:transparent!important;box-shadow:none}
+.segthumb{position:absolute;top:0;left:0;border-radius:999px}
 @keyframes swapIn{from{opacity:.0;transform:translateY(6px)}to{opacity:1;transform:none}}
 button,.chip,.btn,.li,.fpo,.seg button{transition:transform .15s ease,background-color .2s ease,color .2s ease,opacity .2s ease}
+button[data-a=gameTab],button[data-a=passTab]{transition:transform .15s ease,color .2s ease} /* the highlight slides, so it must not also fade */
 .btn:active,.chip:active,.seg button:active,.li:active{transform:scale(.97)}
 @media (prefers-reduced-motion: reduce){.ov.enter,.ov.leave,.scrim.enter,.scrim.leave,.main.tabin,.main.swapin,.ovb.swapin{animation:none!important}}
 
@@ -1381,7 +1390,7 @@ function render(){
  root.querySelectorAll('[data-scroll]').forEach(el=>sc[el.dataset.scroll]=el.scrollTop);
  const ph=document.querySelector('.phone'),th=(S.me&&S.me.theme)||'dark',darkOn=th==='dark'||(th==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);ph.classList.toggle('dk',!!darkOn);
  const sig=UI.stack.length+':'+(UI.modal?UI.modal.type:'');
- const T=UI.tx||(UI.tx={}),depth=UI.stack.length,mtype=UI.modal?UI.modal.type:'',top=UI.stack[depth-1],topSig=top?(top.type+':'+(top.id||'')):'',mainSig=[UI.tab,UI.view,UI.disc,UI.savedSeg,UI.passTab].join('|');
+ const T=UI.tx||(UI.tx={}),depth=UI.stack.length,mtype=UI.modal?UI.modal.type:'',top=UI.stack[depth-1],topSig=top?(top.type+':'+(top.id||'')):'',mainSig=[UI.tab,UI.view,UI.disc,UI.savedSeg].join('|');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let ghost=null,ghostM=null;
  if(!reduce&&T.depth!=null&&depth<T.depth){const o=[...root.querySelectorAll(':scope > .ov')].pop();if(o)ghost=o}
  if(!reduce&&T.mtype&&!mtype){const m=root.querySelector(':scope > .scrim');if(m)ghostM=m}
@@ -1395,7 +1404,7 @@ function render(){
   if(ghost){ghost.classList.remove('enter');ghost.classList.add('leave');ghost.removeAttribute('id');ghost.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));root.appendChild(ghost);setTimeout(()=>ghost.remove(),260)}
   if(ghostM){ghostM.classList.remove('enter','swap');ghostM.classList.add('leave');ghostM.removeAttribute('data-a');ghostM.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));root.appendChild(ghostM);setTimeout(()=>ghostM.remove(),260)}
  }
- clearTimeout(UI.stampT);if(topSig==='game:passport'&&!mtype&&root.querySelector('.psk.fresh'))UI.stampT=setTimeout(stampNew,depth===T.depth?60:380);
+ stampSoon(depth===T.depth?60:380);
  Object.assign(T,{depth,mtype,topSig,mainSig});
  if(UI.calPick)whlInit();
  root.querySelectorAll('[data-scroll]').forEach(el=>{if(sc[el.dataset.scroll]!=null)el.scrollTop=sc[el.dataset.scroll]});
@@ -1724,7 +1733,7 @@ function profileHTML(){
 
 /* ============ Overlays ============ */
 function ovHTML(o,i){
- const k=`o${i}-${o.type}-${o.id||''}`;
+ const k=`o${i}-${o.type}-${o.type==='game'?'':o.id||''}`;
  const back=`<button class="icon" data-a="back" aria-label="Back">${ic(o.type==='log'?'x':'back')}</button>`;
  let head='',body='',foot='';
  if(o.type==='dish'){const d=dish(o.id);if(!d)return '';[head,body]=dishOv(d)}
@@ -1994,11 +2003,15 @@ function unlockStamps(countries,cities){
  if(!countries.length&&!cities.length)return;
  S.newStamps={countries:[...new Set([...freshStamps('countries'),...countries])],cities:[...new Set([...freshStamps('cities'),...cities])]};save();
 }
+function stampSoon(ms){
+ clearTimeout(UI.stampT);const o=UI.stack[UI.stack.length-1];
+ if(o&&o.type==='game'&&o.id==='passport'&&!UI.modal&&document.querySelector('.pass .psk.fresh'))UI.stampT=setTimeout(stampNew,ms);
+}
 function stampNew(){
  const pass=document.querySelector('.pass');if(!pass)return;const all=[...pass.querySelectorAll('.psk.fresh')];if(!all.length)return;
  all[0].scrollIntoView({behavior:'smooth',block:'center'});
  all.forEach((x,i)=>{const t=60+i*450;x.style.setProperty('--sd',t+'ms');x.classList.add('stamping');
-  setTimeout(()=>{if(!x.isConnected||x.closest('.leave'))return; // redrawn or closed before it landed: still waiting to be stamped
+  setTimeout(()=>{if(!x.isConnected||x.closest('.leave,.paneout'))return; // redrawn or closed before it landed: still waiting to be stamped
    const {kind,k}=x.dataset;x.classList.remove('fresh');S.newStamps[kind]=freshStamps(kind).filter(n=>n!==k);save();
    pass.classList.remove('thud');void pass.offsetWidth;pass.classList.add('thud');
    const r=document.createElement('i');r.className='inkring';x.appendChild(r);setTimeout(()=>r.remove(),800)},t+420);
@@ -2237,8 +2250,34 @@ function passportHTML(G){
    else if(tab==='cuisines')body=`<div class="stamps">${places(first.cuis,3,'cuisines')}</div>`;
    else{const by={};Object.keys(first.city).forEach(c=>{const co=cityCo[c]||'Other';(by[co]=by[co]||{})[c]=first.city[c]});
     body=Object.entries(by).sort((x,y)=>Object.keys(y[1]).length-Object.keys(x[1]).length||x[0].localeCompare(y[0])).map(([co,o],gi)=>`<div class="pgroup"><div class="pgh"><b>${esc(co)}</b><span>${Object.keys(o).length} ${Object.keys(o).length===1?'City':'Cities'}</span></div><div class="stamps">${places(o,gi*2,'cities')}</div></div>`).join('')}
-   return seg+body})():''}
+   return seg+`<div class="ppane">${body}</div>`})():''}
   <p class="tiny" style="margin-top:14px;opacity:.8;text-align:center">New cities and countries get a stamp the first time you log a dish there.</p></div>`;
+}
+/* switch tabs in place: slide the highlight, cross-fade the content, keep the scroll position */
+function swapPane(btn,sel,html){
+ const seg=btn.parentElement,box=btn.closest('.ovb'),pane=box.querySelector(sel),was=seg.querySelector('.on'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const tpl=document.createElement('template');tpl.innerHTML=html;const next=document.createElement('div');next.append(...tpl.content.querySelector(sel).childNodes);
+ const dir=[...seg.children].indexOf(btn)>[...seg.children].indexOf(was)?1:-1,ease='cubic-bezier(.2,.8,.2,1)',top=box.scrollTop,h0=pane.offsetHeight;
+ // highlight, starting from wherever it is now
+ const old=seg.querySelector('.segthumb'),from=(old||was).getBoundingClientRect();if(old)old.remove();
+ was.classList.remove('on');seg.classList.remove('sliding');btn.classList.add('on');
+ if(!reduce){
+  const cs=getComputedStyle(btn),sr=seg.getBoundingClientRect(),to={left:btn.offsetLeft-seg.offsetLeft,top:btn.offsetTop-seg.offsetTop,width:btn.offsetWidth,height:btn.offsetHeight};
+  if(btn.offsetParent===seg){to.left=btn.offsetLeft;to.top=btn.offsetTop}
+  const th=document.createElement('i');th.className='segthumb';th.style.cssText=`background:${btn.dataset.a==='gameTab'?'#95E329':'#fff'};width:${to.width}px;height:${to.height}px`;
+  seg.classList.add('sliding');seg.prepend(th);
+  th.animate([{transform:`translate(${from.left-sr.left}px,${to.top}px)`,width:from.width+'px'},{transform:`translate(${to.left}px,${to.top}px)`,width:to.width+'px'}],{duration:300,easing:ease,fill:'both'}).onfinish=()=>{if(th.isConnected){th.remove();seg.classList.remove('sliding')}};
+ }
+ // content
+ pane.querySelectorAll(':scope > .paneout').forEach(x=>x.remove());
+ const cur=pane.querySelector(':scope > .panein'),op=cur?+getComputedStyle(cur).opacity:1,out=document.createElement('div');out.className='paneout';out.append(...pane.childNodes);
+ next.className='panein';pane.append(next);
+ const hold=box.querySelector('.gpane');hold.style.minHeight='';const lack=top+box.clientHeight-box.scrollHeight;if(lack>0)hold.style.minHeight=hold.offsetHeight+lack+'px'; // a shorter tab must not make the page jump
+ box.scrollTop=top;if(reduce)return;
+ pane.append(out);
+ out.animate([{opacity:op,transform:'none'},{opacity:0,transform:`translateX(${-14*dir}px)`}],{duration:150,easing:'ease-out',fill:'both'}).onfinish=()=>out.remove();
+ next.animate([{opacity:0,transform:`translateX(${22*dir}px)`},{opacity:1,transform:'none'}],{duration:280,delay:50,easing:ease,fill:'backwards'});
+ if(sel==='.ppane')pane.animate([{height:h0+'px',clipPath:'inset(-20px -20px 0)'},{height:pane.offsetHeight+'px',clipPath:'inset(-20px -20px 0)'}],{duration:280,easing:ease});
 }
 function leagueHTML(G){
  const rows=[{u:user('u1'),xp:146},{u:user('u6'),xp:118},{u:user('u3'),xp:72},{u:user('u2'),xp:40},{u:user('u5'),xp:22}].filter(r=>r.u).concat([{me:1,u:meU(),xp:G.weekXP}]).sort((a,b)=>b.xp-a.xp);
@@ -2251,12 +2290,12 @@ function gameOv(tab){
  const G=game(),t=tab||'badges';const nb=G.badges.filter(b=>b.done).length;
  const head=`<div class="ttl">Your progress</div>`;
  let b=lvlCard(G,true,true)+streakHTML(G)+`
- <div class="seg">${[['badges','Badges '+nb],['passport','Passport'],['quests','Quests'],['league','League']].map(([k,l])=>`<button class="${t===k?'on':''}" data-a="gameTab" data-v="${k}">${l}</button>`).join('')}</div>`;
+ <div class="seg">${[['badges','Badges '+nb],['passport','Passport'],['quests','Quests'],['league','League']].map(([k,l])=>`<button class="${t===k?'on':''}" data-a="gameTab" data-v="${k}">${l}</button>`).join('')}</div><div class="gpane">`;
  if(t==='badges')b+=`<div class="awards"><h2>Awards</h2><p>Log dishes to collect stamps · ${nb} of ${G.badges.length}</p></div><div class="bgrid">${G.badges.slice().sort((a,b)=>b.done-a.done).map(badgeHTML).join('')}</div>`;
  else if(t==='passport')b+=passportHTML(G);
  else if(t==='quests')b+=questsHTML(G)+`<div class="box small" style="margin-top:12px"><b>How XP works</b><div class="xprules">${[['Log a dish','+10'],['Add a photo','+5'],['Write a note','+5'],['First visit to a spot','+15'],['New cuisine or category','+10'],['New city','+40'],['Try something you saved','+20'],['Finish a quest','+'+QXP],['Unlock a badge','+'+BXP]].map(([a,x])=>`<div><span>${a}</span><b>${x}</b></div>`).join('')}</div></div>`;
  else b+=leagueHTML(G);
- return [head,b];
+ return [head,b+'</div>'];
 }
 /* rewards: level-ups and badges, detected on any change */
 function checkRewards(){
@@ -2466,9 +2505,9 @@ const A={
  clearDraft:()=>{UI.log=null;UI.stack.pop();UI.hist&&histDrop(1);openLog({mode:'new'})},
  scrim:(ds,el,ev)=>{if(ev.target===el){UI.modal=null;render()}},
  closeModal:()=>{UI.modal=null;render()},
- passTab:ds=>{UI.passTab=ds.v;render()},
+ passTab:(ds,el)=>{if(UI.passTab===ds.v||el.classList.contains('on'))return;UI.passTab=ds.v;swapPane(el,'.ppane',passportHTML(game()));stampSoon(260)},
  openGame:ds=>{push({type:'game',id:ds.v||'badges'});},
- gameTab:ds=>{const o=UI.stack[UI.stack.length-1];if(o&&o.type==='game'){o.id=ds.v;render()}},
+ gameTab:(ds,el)=>{const o=UI.stack[UI.stack.length-1];if(o&&o.type==='game'&&o.id!==ds.v){o.id=ds.v;swapPane(el,'.gpane',gameOv(ds.v)[1]);UI.tx.topSig='game:'+ds.v;stampSoon(260)}},
  badgeInfo:ds=>{const b=game().badges.find(x=>x.id===ds.id);if(b)toast(b.e+' '+b.t+': '+(b.done?'unlocked! ':'')+b.d+(b.done?'':' ('+b.c+'/'+b.g+')'))},
  rewardSee:()=>{UI.modal=null;const o=UI.stack[UI.stack.length-1];if(o&&o.type==='game'){o.id='badges';render()}else push({type:'game',id:'badges'})},
  modalOk:()=>{const f=UI.modal.onOk;UI.modal=null;f&&f();save();render()},
