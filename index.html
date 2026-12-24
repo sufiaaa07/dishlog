@@ -1082,7 +1082,7 @@ position:relative;aspect-ratio:1/1.06;margin:-26px -16px 0;border-radius:0;overf
 .qhero,.lg .chase,.qlist,.lg .league{background:var(--tile);border-radius:24px;box-shadow:var(--gsh)}
 .qhero{display:flex;align-items:center;gap:16px;padding:16px}
 .plate{position:relative;flex:none;width:136px;height:136px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 5px var(--tile2),0 0 0 6px var(--line),0 12px 28px rgba(0,0,0,.22)}
-.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plate>div,.plate .ph{position:absolute;inset:0;width:100%;height:100%;border-radius:0;object-fit:cover}.qht .btn{margin-top:12px}
 .plate .pl0{filter:saturate(.75) blur(9px) brightness(.6);transform:scale(1.15)}
 .plate i{position:absolute;background:rgba(255,255,255,.34)}.plate i:nth-of-type(1){left:0;right:0;top:calc(50% - .75px);height:1.5px}.plate i:nth-of-type(2){top:0;bottom:0;left:calc(50% - .75px);width:1.5px}
 .qht{min-width:0}.lgh small{font-size:12.5px;font-weight:500;color:var(--ink2)}
@@ -2312,17 +2312,32 @@ function lvlCard(G,big,noStreak){
 /* play a pane's entrance only when its numbers have changed since it was last shown */
 function firstLook(k,sig){const o=UI.looked||(UI.looked={}),f=o[k]!==sig;o[k]=sig;return f?'fresh':''}
 /* ----- Weekly quests: each one uncovers a quarter of this week's dish ----- */
-function weekDish(){const n=Object.keys(PHOTOOF),w=Math.round(new Date(weekStart(todayISO())+'T12:00:00Z')/6048e5),name=n[w%n.length];return{name,img:PHOTOOF[name]}}
-function plateHTML(G){
- const n=G.quests.length,a=360/n,w=weekDish(),stops=G.quests.map((q,i)=>{const s=i*a,m=s+a*q.c/q.g;return `#000 ${s}deg ${m}deg,transparent ${m}deg ${s+a}deg`}).join(','),mask=`conic-gradient(${stops})`;
+/* the week's hidden dish: something people here loved that you have never logged or saved. Kept for the week, so it doesn't change while you uncover it */
+function weekDish(all){
+ const wk=weekStart(todayISO()),had=new Set(S.dishes.map(d=>norm(d.name))),old=S.weekDish,cur=old&&old.wk===wk&&S.posts.find(p=>p.id===old.id&&canSee(p));
+ if(cur&&(all||old.open||!had.has(norm(cur.dish)))){if(all&&!old.open){old.open=true;save()}return cur}
+ S.saved.forEach(x=>x.name&&had.add(norm(x.name)));
+ const ps=S.posts.filter(p=>p.photo&&p.reaction==='loved'&&canSee(p)&&spot(p.spotId)&&!had.has(norm(p.dish))).sort((a,b)=>a.id<b.id?-1:1);
+ if(!ps.length)return null;
+ const p=ps[Math.round(new Date(wk+'T12:00:00Z')/6048e5)%ps.length];S.weekDish={wk,id:p.id,open:!!all};save();return p;
+}
+function plateHero(G,all,done){
+ const w=weekDish(all),n=G.quests.length;if(!w)return '';
+ const sp=spot(w.spotId),sv=S.saved.some(x=>x.source&&x.source.postId===w.id),mine=inDiary(w.dish,w.spotId);
+ const txt=all?`<h2>${esc(w.dish)}</h2><p>${esc(user(w.userId).name.split(' ')[0])} loved it at ${esc(sp.name)}, ${esc(sp.city||sp.area)}.</p>${mine?`<button class="btn sm" data-a="openDish" data-id="${mine.id}">${ic('check',15)} In your diary</button>`:sv?`<button class="btn sm" data-a="openSpot" data-id="${w.spotId}">${ic('check',15)} On your list</button>`:`<button class="btn sm pri" data-a="savePost" data-id="${w.id}">${ic('bookmark',15)} Want to try</button>`}`
+  :`<h2>${done?`${done} of ${n} uncovered`:'What should you try next?'}</h2><p>There's a dish here you've never had. Each quest uncovers a quarter of it.</p><span class="qxp">${done*QXP} of ${n*QXP} XP earned</span>`;
+ return `<section class="qhero ${firstLook('quests',G.quests.map(q=>q.c).join())}">${plateHTML(G,w)}<div class="qht">${txt}</div></section>`;
+}
+function plateHTML(G,w){
+ const n=G.quests.length,a=360/n,stops=G.quests.map((q,i)=>{const s=i*a,m=s+a*q.c/q.g;return `#000 ${s}deg ${m}deg,transparent ${m}deg ${s+a}deg`}).join(','),mask=`conic-gradient(${stops})`;
  const done=G.quests.filter(q=>q.done).length;
- return `<div class="plate" role="img" aria-label="${done===n?esc(w.name):`This week's dish, ${done} of ${n} quarters uncovered`}"><img class="pl0" src="img/${w.img}.jpg" alt=""><img class="pl1" src="img/${w.img}.jpg" alt="" style="-webkit-mask-image:${mask};mask-image:${mask}">${done===n?'':'<i></i><i></i>'}</div>`;
+ return `<div class="plate" role="img" aria-label="${done===n?esc(w.dish):`Hidden dish, ${done} of ${n} quarters uncovered`}"><div class="pl0">${photoHTML(w.photo,w.cat)}</div><div class="pl1" style="-webkit-mask-image:${mask};mask-image:${mask}">${photoHTML(w.photo,w.cat)}</div>${done===n?'':'<i></i><i></i>'}</div>`;
 }
 /* the most useful next step for a quest that isn't finished */
 function questHint(q,G){
  const log={a:'data-a="openLog"',l:'Log a dish'};
  if(q.id==='q2'){
-  const been=new Set(S.visits.map(v=>v.spotId).concat(S.saved.map(s=>s.spotId))),ps=S.posts.filter(p=>p.photo&&p.reaction==='loved'&&!been.has(p.spotId)&&canSee(p)&&user(p.userId)&&user(p.userId).rel!=='none'&&spot(p.spotId)).sort((a,b)=>a.date<b.date?1:-1),p=ps.find(x=>spot(x.spotId).city===S.me.city)||ps[0];
+  const been=new Set(S.visits.map(v=>v.spotId).concat(S.saved.map(s=>s.spotId))),ps=S.posts.filter(p=>p.photo&&p.reaction==='loved'&&!(S.weekDish&&S.weekDish.id===p.id)&&!been.has(p.spotId)&&canSee(p)&&user(p.userId)&&user(p.userId).rel!=='none'&&spot(p.spotId)).sort((a,b)=>a.date<b.date?1:-1),p=ps.find(x=>spot(x.spotId).city===S.me.city)||ps[0];
   if(p)return{t:`${esc(user(p.userId).name.split(' ')[0])} loved ${esc(spot(p.spotId).name)}`,ph:photoHTML(p.photo,p.cat),a:`data-a="openSpot" data-id="${p.spotId}"`,l:'See spot'};
   return{...log,t:'Any spot you haven\'t logged before'};
  }
@@ -2343,7 +2358,7 @@ function questsHTML(G){
   <div class="qsm"><b>${q.t}</b><span>${q.done?`Done, +${QXP} XP earned`:`<em>+${QXP} XP</em> · ${h.t}`}</span></div>
   ${q.done?`<span class="qok">${ic('check',18)}</span>`:`<button class="qgo" ${h.a}>${h.l}</button>`}</div>`};
  return `<div class="lgh"><h2>Weekly quests</h2><span class="pill">${G.daysLeft===1?'Last day':`${G.daysLeft} days left`}</span></div><p class="qwhy">Small food challenges. Each one you finish earns <b>${QXP} XP</b>, which raises your level and helps you climb the League.</p>
- <section class="qhero ${all?'all':''} ${firstLook('quests',G.quests.map(q=>q.c).join())}">${plateHTML(G)}<div class="qht"><h2>${all?esc(weekDish().name):done?`${done} of ${n} uncovered`:'What\'s on the plate?'}</h2><p>${all?'You uncovered the whole plate. A new dish arrives on Monday.':`Each quest also uncovers a quarter of a hidden dish.`}</p><span class="qxp">${all?`All ${n*QXP} XP earned`:`${done*QXP} of ${n*QXP} XP earned`}</span></div></section>
+ ${plateHero(G,all,done)}
  <div class="qlist">${G.quests.map(card).join('')}</div>`;
 }
 const awardSVG=b=>AWARDART.svg(b.id,b.done?null:b);
