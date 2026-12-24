@@ -742,6 +742,14 @@ h1,h1.big,.pname,.modal h2,.empty h2{font-size:24px;line-height:1.15}
 
 /* clean filter row */
 .chip svg{flex:none}
+.chip.fchip.open{background:transparent;box-shadow:inset 0 0 0 1.5px var(--fg);color:var(--fg)}
+.chip.fchip.act{background:#17803D;color:#fff}
+.fchips{margin-top:-2px}
+.chip.fclr{background:transparent;color:var(--ink2)}
+.chip.fchip.act{background:#22A653}
+.chip.fchip,.chip.fchip.open{background:var(--tile);color:var(--fg);box-shadow:none}
+.chip.fchip.open{box-shadow:inset 0 0 0 1.5px var(--ink3)}
+.chip.fchip.act{background:#95E329;color:#1F3A08}
 .spchip span{max-width:150px;overflow:hidden;text-overflow:ellipsis}
 .spchip>svg:last-child{opacity:.6;transition:transform .2s}.spchip.open>svg:last-child{transform:rotate(180deg)}
 .fpwrap{margin:0 0 12px}
@@ -1146,6 +1154,10 @@ position:relative;aspect-ratio:1/1.06;margin:-26px -16px 0;border-radius:0;overf
 .pflv{display:block;width:100%;padding:14px 0;text-align:left}.pflv b{font-size:16px;font-weight:600}.pflv small{display:block;font-size:12.5px;color:var(--ink2)}
 .pfwk{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:600}.pfwk svg{width:13px;height:15px}
 .pflv .lbar{margin:11px 0 8px}.pflv .lbar i{background:#7CC41C}.phone.dk .pflv .lbar i{background:#95E329}
+/* search */
+.sbox{position:relative;flex:1;min-width:0}.sbox .field{width:100%;padding:10px 44px 10px 14px}
+.sclr{position:absolute;right:0;top:50%;width:44px;height:44px;margin-top:-22px;display:flex;align-items:center;justify-content:center;color:var(--ink2)}.sclr[hidden]{display:none}
+#sfil:not(:empty){padding-top:4px}.srec{padding-top:4px}#sfil .chip,.srec .chip{min-height:44px;min-width:44px;font-size:15px}#sfil .xsel.xpop .xbtn{height:44px;font-size:15px}.sbox .field{min-height:48px;font-size:17px}
 </style>
 <script>(function(){function sc(cx,cy,r,n,b){let d='';for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,am=(a0+a1)/2;if(!i)d+=`M${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)}`;d+=`Q${(cx+(r+b)*Math.cos(am)).toFixed(1)} ${(cy+(r+b)*Math.sin(am)).toFixed(1)} ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)}`}return d+'Z'}
 const d=sc(50,50,33,9,13);const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='38%' cy='30%' r='75%'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#F4F7FF'/><stop offset='1' stop-color='#C9D5F2'/></radialGradient><radialGradient id='h' cx='35%' cy='28%' r='30%'><stop offset='0' stop-color='#fff' stop-opacity='.95'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><path d='${d}' fill='url(#g)'/><path d='${d}' fill='url(#h)'/></svg>`;
@@ -1372,7 +1384,7 @@ async function phInit(){
  }catch(e){}
  PH.ready=true;if(S.onboarded&&userPhotos().length&&!UI.log)render();
 }
-const UI={scr:{},tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',spotOpen:false,stack:[],modal:null,mapCity:'',disc:'following',savedSeg:'want',search:{q:'',scope:'all',react:'',fav:false,cuisine:'',city:''},log:null,form:{},ob:0};
+const UI={scr:{},tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',spotOpen:false,stack:[],modal:null,mapCity:'',disc:'following',savedSeg:'want',search:{q:''},log:null,form:{},ob:0};
 
 /* ============ Helpers ============ */
 const $=s=>document.querySelector(s);
@@ -2045,32 +2057,54 @@ function connOv(o){
 }
 
 /* ----- Search ----- */
+const searching=()=>!!UI.search.q.trim();
+const noFilters=()=>({scope:'all',react:'',fav:false,cuisine:'',city:'',open:false});
 function searchOv(){
  const q=UI.search;
- const head=`<input class="field" id="sq" data-in="search" placeholder="Dish, food spot, person or city" value="${esc(q.q)}" style="flex:1;padding:10px 12px" autocomplete="off">`;
- const cuisines=[...new Set(allSpots().map(s=>s.cuisine))].sort();const cities=[...new Set(allSpots().map(s=>s.city))];
- const b=`<div class="chips" style="margin-top:4px">${[['all','All'],['dishes','My dishes'],['spots','Food spots'],['people','People'],['saved','Saved']].map(([k,l])=>`<button class="chip ${q.scope===k?'on':''}" data-a="sScope" data-v="${k}">${l}</button>`).join('')}</div>
- <div class="chips">${Object.entries(REACT).map(([k,r])=>`<button class="chip sm ${q.react===k?'on':''}" data-a="sReact" data-v="${k}">${rxIc(k,15)} ${r.l}</button>`).join('')}<button class="chip sm ${q.fav?'on':''}" data-a="sFav">${ic('heart',14)} Favourites</button></div>
- <div class="row" style="margin-bottom:6px"><select class="field" data-ch="sCuisine" style="padding:8px 10px;font-size:13.5px"><option value="">Any cuisine</option>${cuisines.map(c=>`<option ${q.cuisine===c?'selected':''}>${esc(c)}</option>`).join('')}</select><select class="field" data-ch="sCity" style="padding:8px 10px;font-size:13.5px"><option value="">Any city</option>${cities.map(c=>`<option ${q.city===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
- <div id="sres">${searchResults()}</div>`;
- return [head,b];
+ const head=`<div class="sbox"><input class="field" id="sq" data-in="search" placeholder="Dish, food spot, person or city" aria-label="Search" enterkeyhint="search" value="${esc(q.q)}" autocomplete="off"><button class="sclr" id="sclr" data-a="sClear" aria-label="Clear search" ${q.q?'':'hidden'}>${ic('x',16)}</button></div>`;
+ return [head,`<div id="sfil">${searchFilters()}</div><div id="sres">${searchResults()}</div>`];
+}
+/* filters only show once there is something to filter */
+function searchFilters(){
+ const q=UI.search;if(!searching())return '';
+ const nf=[q.react,q.fav,q.cuisine,q.city].filter(Boolean).length;
+ const pick=(ch,cur,any,list)=>`<select class="field" data-ch="${ch}" aria-label="${any}"><option value="">${any}</option>${list.map(c=>`<option ${cur===c?'selected':''}>${esc(c)}</option>`).join('')}</select>`;
+ const uniq=k=>[...new Set(allSpots().map(s=>s[k]).filter(Boolean))].sort();
+ return `<div class="chips"><button class="chip fchip ${nf?'act':q.open?'open':''}" data-a="sFilters" aria-expanded="${!!q.open}">${ic('filter',14)} Filter${nf?' · '+nf:''}</button>${[['all','All'],['dishes','My dishes'],['spots','Food spots'],['people','People'],['saved','Saved']].map(([k,l])=>`<button class="chip ${q.scope===k?'on':''}" data-a="sScope" data-v="${k}">${l}</button>`).join('')}</div>`
+ +(q.open?`<div class="chips fchips">${nf?`<button class="chip fclr" data-a="sNoFilters">${ic('x',13)} Clear</button>`:''}${pick('sCuisine',q.cuisine,'Any cuisine',uniq('cuisine'))}${pick('sCity',q.city,'Any city',uniq('city'))}${Object.entries(REACT).map(([k,r])=>`<button class="chip ${q.react===k?'on':''}" data-a="sReact" data-v="${k}">${rxIc(k,15)} ${r.l}</button>`).join('')}<button class="chip ${q.fav?'on':''}" data-a="sFav">${ic('heart',13)} Favourites</button></div>`:'');
+}
+function searchTyped(){
+ const was=!!$('#sfil').firstChild,now=searching();if(!now)Object.assign(UI.search,noFilters());
+ if(was!==now)$('#sfil').innerHTML=searchFilters();
+ $('#sclr').hidden=!UI.search.q;$('#sres').innerHTML=searchResults();
+ if(was!==now&&!REDUCE())['#sfil','#sres'].forEach(x=>$(x).animate([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'}));
+}
+/* before typing: photos of dishes from friends and public profiles that aren't in your diary yet */
+function browsePosts(){
+ const seen=new Set();
+ return S.posts.filter(p=>p.photo&&canSee(p)&&!inDiary(p.dish,p.spotId)).sort((a,b)=>a.date<b.date?1:-1)
+ .filter(p=>{const k=p.photo.img||norm(p.dish);return !seen.has(k)&&seen.add(k)}); /* the same dish photo only once */
+}
+function browseHTML(){
+ const all=browsePosts(),ps=all.slice(0,all.length>3?all.length-all.length%3:3),rec=S.recentQ||[]; /* full rows only */
+ return (rec.length?`<div class="chips srec">${rec.map(x=>`<button class="chip" data-a="sTry" data-v="${esc(x)}">${ic('redo',12)} ${esc(x)}</button>`).join('')}<button class="chip fclr" data-a="clearRecent" aria-label="Clear recent searches">Clear</button></div>`:'')
+ +(ps.length?photoGrid(ps):`<div class="empty">${emptyArt(9)}<h2>Find your next dish</h2><p>Search for a dish, a food spot, a person or a city.</p></div>`);
 }
 function searchResults(){
- const q=UI.search,t=q.q.trim().toLowerCase(),has=x=>!t||fuzzyHas(x,t);
- const any=t||q.react||q.fav||q.cuisine||q.city;
- if(!any)return `${(S.recentQ||[]).length?`<div class="sec"><h2>Recent</h2><button class="tiny muted" data-a="clearRecent" style="font-weight:600">Clear</button></div><div class="chips wrap">${S.recentQ.map(x=>`<button class="chip" data-a="sTry" data-v="${esc(x)}">${ic('redo',12)} ${esc(x)}</button>`).join('')}</div>`:''}<div class="sec"><h2>Try</h2></div><div class="chips wrap">${['dosa','coffee','Bandra','Bengaluru','crab','dessert'].map(x=>`<button class="chip" data-a="sTry" data-v="${x}">${x}</button>`).join('')}</div><p class="muted small" style="margin-top:14px">Search looks through your dish names, notes, food spots, areas, cuisines and cities. It also finds people and what you've saved.</p>`;
+ if(!searching())return browseHTML();
+ const q=UI.search,t=q.q.trim().toLowerCase(),has=x=>fuzzyHas(x,t);
  const spotOk=s=>(!q.cuisine||s.cuisine===q.cuisine)&&(!q.city||s.city===q.city);
  const dishOnly=q.react||q.fav;
  const ds=(q.scope==='all'||q.scope==='dishes')?S.dishes.filter(d=>{const s=spot(d.spotId),ex=expsOf(d.id);if(!spotOk(s))return false;if(q.react&&ex[0].reaction!==q.react)return false;if(q.fav&&!d.fav)return false;return has(d.name)||has(d.cat)||has(s.name)||has(s.area)||has(s.city)||has(s.cuisine)||ex.some(e=>has(e.note))}):[];
  const ss=(!dishOnly&&(q.scope==='all'||q.scope==='spots'))?allSpots().filter(s=>spotOk(s)&&(has(s.name)||has(s.area)||has(s.city)||has(s.cuisine))).sort((a,b)=>(spotStatus(b.id)?1:0)-(spotStatus(a.id)?1:0)).slice(0,12):[];
  const us=(!dishOnly&&!q.cuisine&&(q.scope==='all'||q.scope==='people'))?S.users.filter(u=>(!q.city||u.city===q.city)&&(has(u.name)||has(u.handle))):[];
  const sv=(!dishOnly&&(q.scope==='all'||q.scope==='saved'))?S.saved.filter(s=>{const sp=spot(s.spotId);return spotOk(sp)&&(has(s.name)||has(sp.name)||has(sp.area))}):[];
- const fp=(q.scope==='all'&&t&&!q.fav)?S.posts.filter(p=>canSee(p)&&user(p.userId).rel!=='none'&&(!q.react||p.reaction===q.react)&&spotOk(spot(p.spotId))&&(has(p.dish)||has(spot(p.spotId).name)||has(p.note))):[];
- if(!ds.length&&!ss.length&&!us.length&&!sv.length&&!fp.length)return `<div class="empty">${emptyArt(9)}<h2>No matches${t?' for “'+esc(q.q)+'”':''}</h2><p>Try a dish name, a food spot, an area or a city. Or clear a filter.</p></div>`;
+ const fp=(q.scope==='all'&&!q.fav)?S.posts.filter(p=>canSee(p)&&(!q.react||p.reaction===q.react)&&spotOk(spot(p.spotId))&&(has(p.dish)||has(p.cat)||has(spot(p.spotId).name)||has(spot(p.spotId).area)||has(spot(p.spotId).city)||has(spot(p.spotId).cuisine)||has(p.note))).sort((a,b)=>(user(a.userId).rel==='none')-(user(b.userId).rel==='none')):[];
+ if(!ds.length&&!ss.length&&!us.length&&!sv.length&&!fp.length)return `<div class="empty">${emptyArt(9)}<h2>No matches for “${esc(q.q.trim())}”</h2><p>Try a dish name, a food spot, an area or a city. Or clear a filter.</p></div>`;
  let h='';
  if(ds.length)h+=`<div class="sec"><h2>Your dishes</h2><span class="tiny muted">${ds.length}</span></div><div class="grid">${ds.map(d=>dishCard(d)).join('')}</div>`;
  if(ss.length)h+=`<div class="sec"><h2>Food spots</h2></div><div class="list">${ss.map(s=>{const st=spotStatus(s.id);return `<button class="li" data-a="openSpot" data-id="${s.id}"><div class="thumb"><div class="ph" style="--h:40">${ic('pin',26)}</div></div><div class="grow"><div class="t ell">${esc(s.name)}</div><div class="s ell">${esc(s.cuisine)} · ${esc(s.area)}, ${esc(s.city||s.country||'')}</div></div>${st==='visited'?`<span class="pill grn">Visited</span>`:st==='saved'?`<span class="pill amb">Saved</span>`:`<span class="pill">New</span>`}</button>`}).join('')}</div>`;
- if(fp.length)h+=`<div class="sec"><h2>From people you follow</h2></div><div class="list">${fp.map(p=>{const u=user(p.userId);return `<button class="li" data-a="openUser" data-id="${u.id}"><div class="thumb">${photoHTML(p.photo,p.cat)}</div><div class="grow"><div class="t ell">${esc(p.dish)}</div><div class="s ell">${esc(u.name)} · ${esc(spot(p.spotId).name)}</div></div><span>${rxIc(p.reaction,18)}</span></button>`}).join('')}</div>`;
+ if(fp.length)h+=`<div class="sec"><h2>From other people</h2></div><div class="list">${fp.map(p=>{const u=user(p.userId);return `<button class="li" data-a="openPost" data-id="${p.id}"><div class="thumb">${photoHTML(p.photo,p.cat)}</div><div class="grow"><div class="t ell">${esc(p.dish)}</div><div class="s ell">${esc(u.name)} · ${esc(spot(p.spotId).name)}</div></div><span>${rxIc(p.reaction,18)}</span></button>`}).join('')}</div>`;
  if(sv.length)h+=`<div class="sec"><h2>Saved</h2></div><div class="list">${sv.map(s=>`<button class="li" data-a="openSpot" data-id="${s.spotId}"><div class="thumb">${s.type==='dish'?photoHTML(s.photo,s.cat):`<div class="ph" style="--h:40">${ic('pin',26)}</div>`}</div><div class="grow"><div class="t ell">${esc(s.type==='dish'?s.name:spot(s.spotId).name)}</div><div class="s ell">${esc(spot(s.spotId).name)}</div></div>${s.status==='tried'?'<span class="pill grn">Tried</span>':'<span class="pill amb">Want to try</span>'}</button>`).join('')}</div>`;
  if(us.length)h+=`<div class="sec"><h2>People</h2></div><div class="list">${us.map(u=>`<div class="li">${avatar(u)}<button class="grow" data-a="openUser" data-id="${u.id}"><div class="t">${esc(u.name)}</div><div class="s">@${esc(u.handle)} · ${esc(u.city)}</div></button>${relBtn(u)}</div>`).join('')}</div>`;
  return h;
@@ -2754,7 +2788,7 @@ const A={
  openUser:ds=>{const id=ds.uid||ds.id,a=UI.stack[UI.stack.length-1],b=UI.stack[UI.stack.length-2];if(a&&a.type==='post'&&b&&b.type==='user'&&b.id===id)return pop();push({type:'user',id})},
  openPost:ds=>openPost(ds.id,ds.uid),
  openCol:ds=>push({type:'col',id:ds.id}),
- openSearch:()=>{UI.focus='#sq';push({type:'search'})},
+ openSearch:()=>{UI.search={q:'',...noFilters()};push({type:'search'})},
  pick:ds=>{UI.modal={type:'pick',id:ds.v};render()},
  openConn:ds=>push({type:'conn',tab:ds.v||'followers'}),
  connTab:(ds,el)=>{const o=UI.stack[UI.stack.length-1];if(!o||o.type!=='conn'||o.tab===ds.v)return;o.tab=ds.v;o.q='';
@@ -2847,6 +2881,9 @@ const A={
  sReact:ds=>{UI.search.react=UI.search.react===ds.v?'':ds.v;render()},
  sFav:()=>{UI.search.fav=!UI.search.fav;render()},
  sTry:ds=>{UI.search.q=ds.v;render()},
+ sClear:()=>{const f=$('#sq');rememberSearch();UI.search.q=f.value='';searchTyped();f.focus()},
+ sFilters:()=>{UI.search.open=!UI.search.open;render()},
+ sNoFilters:()=>{Object.assign(UI.search,noFilters(),{scope:UI.search.scope,open:true});render()},
  // log
  openLog:ds=>openLog(ds),
  editExp:ds=>{UI.modal=null;openLog({mode:'edit',id:ds.id})},
@@ -2896,7 +2933,7 @@ const A={
  pickAv:ds=>{UI.form.p_av=+ds.v;render()},
  obDone:()=>{const f=UI.form,me={name:f.o_name.trim(),username:f.o_user,avatar:f.o_av??11,bio:'',city:f.o_city||'Mumbai',profileType:f.o_type||'private',defaultVis:f.o_vis||'private'};S=f.o_sample===false?emptyState(me):sample(me);resetUI();save();render();toast(f.o_sample===false?'Welcome! Log your first dish with the + button.':'Welcome! Sample memories loaded.')}
 };
-function resetUI(){Object.assign(UI,{scr:{},calM:'',calPick:false,tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',spotOpen:false,stack:[],modal:null,mapCity:'',mapAll:false,disc:'following',savedSeg:'want',search:{q:'',scope:'all',react:'',fav:false,cuisine:'',city:''},log:null,form:{},ob:0})}
+function resetUI(){Object.assign(UI,{scr:{},calM:'',calPick:false,tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',spotOpen:false,stack:[],modal:null,mapCity:'',mapAll:false,disc:'following',savedSeg:'want',search:{q:''},log:null,form:{},ob:0})}
 function cleanVisits(){S.visits=S.visits.filter(v=>S.exps.some(e=>e.visitId===v.id))}
 function removeDish(id){S.exps=S.exps.filter(e=>e.dishId!==id);S.dishes=S.dishes.filter(d=>d.id!==id);S.collections.forEach(c=>c.items=c.items.filter(it=>!(it.t==='dish'&&it.id===id)));S.saved.forEach(s=>{if(s.dishId===id){s.status='want';delete s.dishId;delete s.triedOn}});cleanVisits()}
 const timers={};
@@ -2916,7 +2953,7 @@ document.addEventListener('input',ev=>{
  if(d.lf){UI.log[d.lf]=el.value;if(d.lf==='name'&&UI.log.catAuto){const g=guessCat(el.value);if(g!==UI.log.cat){UI.log.cat=g;const c=$('#logCats');if(c)c.innerHTML=logCatsHTML()}}updateLogHint()}
  if(d.in==='spotQ'){UI.log.spotQ=el.value;const s=$('#spotSug');if(s)s.innerHTML=spotSugHTML()}
  if(d.in==='connq'){const o=UI.stack[UI.stack.length-1],l=$('#connl');if(o&&l){o.q=el.value;l.innerHTML=connList(o)}}
- if(d.in==='search'){UI.search.q=el.value;const r=$('#sres');if(r)r.innerHTML=searchResults()}
+ if(d.in==='search'){UI.search.q=el.value;searchTyped()}
 });
 document.addEventListener('change',ev=>{
  const el=ev.target,d=el.dataset;
