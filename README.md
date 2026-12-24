@@ -20,7 +20,7 @@ Data is sample data, stored only in your browser (localStorage, with your own ph
 - **Revisits:** a repeat visit never overwrites earlier ones
 - **Discover:** a feed from friends, a swipeable Explore deck (left to skip, right to save, tap to see who posted it), and follow requests
 - **Saved:** want to try, then tried, plus collections
-- **Game layer:** XP and levels, weekly streaks, badges, food passport, weekly quests, friends league
+- **Game layer:** XP and levels, weekly streaks, badges, food passport, a weekly food dare, friends league
 - **Privacy:** private or public profile, bulk visibility, preview as a friend or a stranger, export, delete
 
 ## Design
@@ -79,7 +79,7 @@ See what friends shared, or swipe through Explore: left to skip, right to save i
 
 ### A quiet game layer
 
-Three small tiles on the Diary: dishes, a weekly (not daily) streak and your level. Tap the level for Awards, a set of 18 illustrated award stickers (locked ones stay grey and show your progress round the edge), plus the passport, quests and league. In the passport every country and city has its own illustrated stamp (the Taj Mahal for India, the Gateway of India for Mumbai), pressed in once, the first time you see it after unlocking it. Cuisines have food stamps in the same style. Weekly quests share one plate: each finished quest uncovers a quarter of that week's dish, and every quest suggests a next step from your own diary, saves or friends. The league puts the top three on a podium of their latest dishes and shows how much XP you need to pass the next friend.
+Three small tiles on the Diary: dishes, a weekly (not daily) streak and your level. Tap the level for Awards, a set of 18 illustrated award stickers (locked ones stay grey and show your progress round the edge), plus the passport, dare and league. In the passport every country and city has its own illustrated stamp (the Taj Mahal for India, the Gateway of India for Mumbai), pressed in once, the first time you see it after unlocking it. Cuisines have food stamps in the same style. Once a week you spin a wheel of dishes for one food dare ("Let the waiter choose for you"), then log what you ate to win 100 XP. The league puts the top three on a podium of their latest dishes and shows how much XP you need to pass the next friend.
 
 <p align="center"><img src="screenshots/09-level-card.png" width="260" alt="Tiles for dishes, a 3-week streak and level 5">
 <img src="screenshots/14-awards.png" width="260" alt="Awards: badges as illustrated stickers"></p>
