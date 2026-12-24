@@ -1213,7 +1213,28 @@ function addPhotoSeed(st){if(st.photoSeed>=2)return st;try{const f=sample(st.me)
  st.photoSeed=2;return st}
 setTimeout(()=>{if(S.onboarded){addPhotoSeed(S);artify(S);save();render()}},0);
 function load(){try{const j=localStorage.getItem(KEY);return j?JSON.parse(j):null}catch(e){return null}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!UI.warned){UI.warned=1;toast("Couldn't store changes on this device. They'll last until you close the tab.")}}}
+/* Returns false when the browser refused the write; the notice runs after the caller's own toast so "Saved" never hides it. */
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S,slimPhoto));return true}catch(e){setTimeout(()=>toast("Not saved. This browser's storage is full or blocked, so this change will be lost when you close the tab."),0);return false}}
+/* Uploaded photos live in IndexedDB, because localStorage only holds about 5 MB. A photo is {pid,src}; once its pid is
+   safely stored, src stays in memory and is left out of localStorage. If IndexedDB is unavailable, src stays in localStorage as before. */
+const PH={src:new Map(),ready:false};
+function slimPhoto(k,v){return k==='src'&&this.pid&&PH.src.has(this.pid)?undefined:v}
+let phDB=null;
+function phOpen(){return phDB||(phDB=new Promise((res,rej)=>{const r=indexedDB.open('dishlog-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}).catch(e=>{phDB=null;throw e}))}
+async function phTx(mode,fn){const db=await phOpen();return new Promise((res,rej)=>{const t=db.transaction('photos',mode),q=fn(t.objectStore('photos'));t.oncomplete=()=>res(q&&q.result);t.onerror=t.onabort=()=>rej(t.error)})}
+const phId=()=>'ph'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,9);
+async function phPut(src){const pid=phId();await phTx('readwrite',o=>{o.put(src,pid)});PH.src.set(pid,src);return pid}
+function phClear(){PH.src.clear();phTx('readwrite',o=>{o.clear()}).catch(()=>{})}
+const userPhotos=()=>(S.exps||[]).flatMap(e=>e.photos||[]).filter(p=>p.src||p.pid);
+/* On start: load stored photos, move any still in localStorage across, and drop leftovers from deleted memories. */
+async function phInit(){
+ try{
+  const [keys,vals]=await Promise.all([phTx('readonly',o=>o.getAllKeys()),phTx('readonly',o=>o.getAll())]);keys.forEach((k,i)=>PH.src.set(k,vals[i]));
+  for(const p of userPhotos()){if(p.pid){if(!p.src&&PH.src.has(p.pid))p.src=PH.src.get(p.pid);if(PH.src.has(p.pid)||!p.src)continue}p.pid=await phPut(p.src)}
+  if(S.onboarded){save();const used=new Set(userPhotos().map(p=>p.pid)),old=keys.filter(k=>!used.has(k)&&Date.now()-parseInt(k.slice(2),36)>864e5);if(old.length){await phTx('readwrite',o=>{old.forEach(k=>o.delete(k))});old.forEach(k=>PH.src.delete(k))}}
+ }catch(e){}
+ PH.ready=true;if(S.onboarded&&userPhotos().length&&!UI.log)render();
+}
 const UI={tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',showFilters:false,stack:[],modal:null,mapCity:'',mapSel:'',disc:'following',savedSeg:'want',search:{q:'',scope:'all',react:'',fav:false,cuisine:'',city:''},log:null,form:{},ob:0};
 
 /* ============ Helpers ============ */
@@ -1244,7 +1265,7 @@ function canSee(p){const u=user(p.userId);if(!u||p.vis==='private')return false;
 const initials=n=>String(n||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
 const blobWrap=(inner,c='#95E329')=>`<div class="blobwrap" style="--sc:${c}"><svg class="blob fz" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="fzg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${c}" stop-opacity="1"/><stop offset=".6" stop-color="${c}" stop-opacity=".9"/><stop offset="1" stop-color="${c}" stop-opacity=".55"/></radialGradient></defs><path d="${scallop(50,50,40,10,9)}" fill="url(#fzg)"/></svg>${inner}</div>`;
 const avatar=(u,cls='')=>`<div class="av ${cls}" role="img" aria-label="${esc(u.name)}">${avSVG(avIndex(u))}</div>`;
-function photoHTML(p,cat,cls=''){if(p&&p.art)return `<img class="ph ${cls}" src="${ART.url(p.art)}" alt="">`;if(p&&p.img)return `<img class="ph ${cls}" src="img/${p.img}.jpg" alt="" loading="lazy">`;if(!p)return `<div class="ph none ${cls}"><span>${CATICON[cat]||'🍽️'}</span><small>No photo</small></div>`;if(p.src)return `<img class="ph ${cls}" src="${p.src}" alt="">`;return `<div class="ph ${cls}" style="--h:${p.h}"><span>${p.emoji}</span></div>`}
+function photoHTML(p,cat,cls=''){if(p&&p.art)return `<img class="ph ${cls}" src="${ART.url(p.art)}" alt="">`;if(p&&p.img)return `<img class="ph ${cls}" src="img/${p.img}.jpg" alt="" loading="lazy">`;if(p&&p.pid&&!p.src){if(PH.src.has(p.pid))p={src:PH.src.get(p.pid)};else if(!PH.ready)return `<div class="ph none ${cls}"></div>`;else p=null}if(!p)return `<div class="ph none ${cls}"><span>${CATICON[cat]||'🍽️'}</span><small>No photo</small></div>`;if(p.src)return `<img class="ph ${cls}" src="${p.src}" alt="">`;return `<div class="ph ${cls}" style="--h:${p.h}"><span>${p.emoji}</span></div>`}
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let prev=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur}return prev[n]}
 const STOP=/(the|cafe|restaurant|hotel|and|co)/g;
 function similarSpot(name,city){const n=norm(name).replace(STOP,'');if(n.length<3)return null;return allSpots().find(s=>{if(city&&s.city!==city)return false;const m=norm(s.name).replace(STOP,'');return m===n||(n.length>4&&(m.includes(n)||n.includes(m)))||lev(m,n)<=2})}
@@ -1775,7 +1796,7 @@ function openLog(ds){
  const L={mode:ds.mode||'new',name:'',spotId:ds.spot||'',spotQ:'',cat:'',catAuto:true,reaction:'',note:'',photos:[],friends:[],vis:S.me.defaultVis,hideLoc:false,date:ds.date||todayISO(),started:Date.now(),dishId:null,savedId:null,expId:null,showMiss:false,adding:false};
  if(L.mode==='revisit'){const d=dish(ds.id);L.dishId=d.id;L.name=d.name;L.spotId=d.spotId;L.cat=d.cat;L.catAuto=false;const p=latest(d.id);if(p)L.vis=p.vis}
  if(L.mode==='saved'){const s=S.saved.find(x=>x.id===ds.id);L.savedId=s.id;L.spotId=s.spotId;if(s.type==='dish'){L.name=s.name;L.cat=s.cat||guessCat(s.name);const ex=inDiary(s.name,s.spotId);if(ex){L.mode='revisit';L.dishId=ex.id}}}
- if(L.mode==='edit'){const e=S.exps.find(x=>x.id===ds.id),d=dish(e.dishId),v=visit(e.visitId);Object.assign(L,{expId:e.id,dishId:d.id,name:d.name,spotId:d.spotId,cat:d.cat||'',catAuto:false,reaction:e.reaction,note:e.note||'',photos:e.photos.map(p=>p.src?{status:'ok',src:p.src}:{status:'ok',mock:p}),friends:v?[...(v.friends||[])]:[],vis:e.vis,hideLoc:!!e.hideLoc,date:e.date})}
+ if(L.mode==='edit'){const e=S.exps.find(x=>x.id===ds.id),d=dish(e.dishId),v=visit(e.visitId);Object.assign(L,{expId:e.id,dishId:d.id,name:d.name,spotId:d.spotId,cat:d.cat||'',catAuto:false,reaction:e.reaction,note:e.note||'',photos:e.photos.map(p=>p.src||p.pid?{status:'ok',src:p.src||PH.src.get(p.pid),pid:p.pid}:{status:'ok',mock:p}),friends:v?[...(v.friends||[])]:[],vis:e.vis,hideLoc:!!e.hideLoc,date:e.date})}
  if(L.mode==='new'&&!ds.spot&&!ds.date&&UI.draft){Object.assign(L,UI.draft,{started:Date.now(),restored:true});UI.draft=null}
  UI.log=L;UI.form={};push({type:'log'});
  if(L.mode==='new'&&!L.name&&!L.restored)setTimeout(()=>{const f=$('#logName');if(f&&!('ontouchstart' in window))f.focus()},260);
@@ -1816,7 +1837,7 @@ function updateLogHint(){const h=$('#logHint');if(h)h.innerHTML=logHint()}
 function logPhotosHTML(){
  const L=UI.log;
  if(!L.photos.length)return `<button class="pdrop" data-a="pickPhoto"><span class="pdi">${ic('camera',30)}</span><b>Add a photo of your dish</b><span class="tiny muted">Optional, but it's what brings the memory back</span></button><div style="text-align:center;margin-top:8px"><button class="tiny muted" data-a="samplePhoto" style="font-weight:600;text-decoration:underline;min-height:32px">No photo handy? Use a sample</button></div>`;
- return `<div class="strip" style="margin:0">`+L.photos.map((p,i)=>p.status==='loading'?`<div class="ptile load" role="status" aria-label="Uploading photo"><div class="spin"></div></div>`:p.status==='error'?`<div class="ptile err">Couldn't add photo<button class="btn sm" data-a="retryPhoto" data-i="${i}" style="padding:3px 8px;font-size:11px;min-height:26px">Retry</button><button class="x" data-a="rmPhoto" data-i="${i}" aria-label="Remove">${ic('x')}</button></div>`:`<div class="ptile">${photoHTML(p.src?{src:p.src}:p.mock,L.cat)}<button class="x" data-a="rmPhoto" data-i="${i}" aria-label="Remove photo">${ic('x')}</button></div>`).join('')+
+ return `<div class="strip" style="margin:0">`+L.photos.map((p,i)=>p.status==='loading'?`<div class="ptile load" role="status" aria-label="Uploading photo"><div class="spin"></div></div>`:p.status==='error'?`<div class="ptile err">Couldn't add photo<button class="btn sm" data-a="retryPhoto" data-i="${i}" style="padding:3px 8px;font-size:11px;min-height:26px">Retry</button><button class="x" data-a="rmPhoto" data-i="${i}" aria-label="Remove">${ic('x')}</button></div>`:`<div class="ptile">${photoHTML(p.src||p.pid?{src:p.src,pid:p.pid}:p.mock,L.cat)}<button class="x" data-a="rmPhoto" data-i="${i}" aria-label="Remove photo">${ic('x')}</button></div>`).join('')+
  (L.photos.length<6?`<button class="ptile add" data-a="pickPhoto">${ic('camera')}Add photo</button><button class="ptile add" data-a="samplePhoto" style="border-style:dotted">${ic('spark')}Sample</button>`:'')+`</div>`;
 }
 function renderLogPhotos(){const el=$('#logPhotos');if(el)el.innerHTML=logPhotosHTML()}
@@ -1844,7 +1865,7 @@ function spotSugHTML(){
 }
 function addFiles(files){
  [...files].forEach(f=>{const slot={status:'loading'};UI.log.photos.push(slot);renderLogPhotos();
-  processFile(f).then(src=>{slot.status='ok';slot.src=src}).catch(()=>{slot.status='error'}).finally(renderLogPhotos)});
+  processFile(f).then(async src=>{try{slot.pid=await phPut(src)}catch(e){}slot.src=src;slot.status='ok'}).catch(()=>{slot.status='error'}).finally(renderLogPhotos)});
 }
 function processFile(f){return new Promise((res,rej)=>{if(!f.type.startsWith('image/')||f.size>20e6)return setTimeout(rej,500);const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{try{const m=900,s=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.8))}catch(e){rej(e)}};img.onerror=()=>rej();img.src=url})}
 function snapshot(){return JSON.stringify({dishes:S.dishes,visits:S.visits,exps:S.exps,saved:S.saved,collections:S.collections,customSpots:S.customSpots})}
@@ -1855,7 +1876,7 @@ function saveLog(force){
  if(L.photos.some(p=>p.status==='loading'))return toast('Hang on, a photo is still uploading');
  if(L.photos.some(p=>p.status==='error')&&!force){UI.modal={type:'confirm',title:'A photo didn\'t upload',body:'You can retry it, or save this memory without it.',ok:'Save without it',onOk:()=>saveLog(true)};return render()}
  if(L.mode!=='revisit'&&L.mode!=='edit'&&!L.dishId){const ex=inDiary(L.name,L.spotId);if(ex&&!L.separate){UI.modal={type:'dupDish',id:ex.id};return render()}}
- const date=L.date||todayISO(),photos=L.photos.filter(p=>p.status==='ok').map(p=>p.src?{src:p.src}:p.mock);
+ const date=L.date||todayISO(),photos=L.photos.filter(p=>p.status==='ok').map(p=>p.src||p.pid?{src:p.src,pid:p.pid}:p.mock);
  const placeVisit=(spotId)=>{let v=S.visits.find(v=>v.spotId===spotId&&v.date===date);if(!v){v={id:uid('v'),spotId,date,friends:[]};S.visits.push(v)}return v};
  const notifyTags=(prev)=>{L.friends.filter(f=>!(prev||[]).includes(f)).forEach(f=>addNotif('tag',f,`You tagged ${user(f).name.split(' ')[0]}. They were notified and can remove the tag.`))};
  if(L.mode==='edit'){
@@ -2008,7 +2029,7 @@ const PHOTOOF={'Butter garlic crab':'crab','Kheema pav':'kheemapav','Mysore pak'
 const ARTKW=[['samosa',/samosa/],['vadapav',/vada ?pav|pav bhaji/],['panipuri',/pani ?puri|golgappa|puchka/],['sevpuri',/sev ?puri|bhel|dahi puri|chaat/],['momos',/momo|dumpling|dim sum/],['podiidli',/idli/],['neerdosa',/neer|appam/],['bennedosa',/dosa/],['filtercoffee',/filter|kaapi|coffee|cappuccino|latte/],['coldbrew',/cold brew|iced|tonic|mojito|lemonade/],['chai',/chai|tea/],['solkadhi',/kadhi|lassi|sharbat|juice|milkshake/],['berrypulao',/pulao|biryani|rice/],['andhrameals',/meals|thali/],['paratha',/paratha|roti|naan|kulcha/],['kheema',/kheema|keema|curry|masala|gravy|butter chicken|dal/],['crab',/crab|lobster/],['koliwada',/prawn|shrimp|koliwada/],['bombil',/fish|bombil|pomfret|surmai/],['croissant',/croissant|puff|danish/],['babka',/babka|bread|toast|brownie/],['mawacake',/cake|muffin|cupcake/],['tresleches',/pastry|cheesecake|tres|slice/],['kunafa',/kunafa|baklava/],['mysorepak',/pak|barfi|ladoo|laddu|halwa|sweet/],['bunmaska',/bun|maska|pav/]];
 const CATART={'Breakfast':['bennedosa','podiidli','paratha','bunmaska'],'Starters':['koliwada','momos','samosa'],'Mains':['berrypulao','andhrameals','kheema','crab'],'Street food':['vadapav','panipuri','sevpuri','samosa'],'Desserts':['tresleches','kunafa','mawacake','babka'],'Drinks':['coldbrew','solkadhi'],'Coffee & tea':['filtercoffee','chai','chaikhari']};
 function artFor(name,cat){if(ARTOF[name])return ARTOF[name];const n=String(name||'').toLowerCase();for(const [k,re] of ARTKW)if(re.test(n))return k;const pool=CATART[cat]||['generic'];return pool[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%pool.length]}
-function artify(st){const fix=(p,name,cat)=>p&&!p.src&&!p.data&&PHOTOOF[name]?{img:PHOTOOF[name],h:p.h}:p&&p.emoji!=null&&!p.src?{art:artFor(name,cat),h:p.h}:p;
+function artify(st){const fix=(p,name,cat)=>p&&p.pid?p:p&&!p.src&&!p.data&&PHOTOOF[name]?{img:PHOTOOF[name],h:p.h}:p&&p.emoji!=null&&!p.src?{art:artFor(name,cat),h:p.h}:p;
  (st.posts||[]).forEach(p=>p.photo=fix(p.photo,p.dish,p.cat));
  (st.saved||[]).forEach(s=>s.photo=fix(s.photo,s.name,s.cat));
  (st.exps||[]).forEach(e=>{const d=(st.dishes||[]).find(x=>x.id===e.dishId);if(d&&e.photos)e.photos=e.photos.map(p=>fix(p,d.name,d.cat))});return st}
@@ -2448,9 +2469,9 @@ const A={
   try{const b=new Blob([JSON.stringify(exportData(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`dishlog-${S.me.username}-${todayISO()}.json`;document.body.appendChild(a);a.click();a.remove();toast('Download started')}catch(e){toast('Download blocked here. Use Copy instead.')}},
  copyJson:()=>{const txt=JSON.stringify(exportData(),null,2);const fb=()=>{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();toast(ok?'Copied to clipboard':'Copy blocked here')};try{navigator.clipboard.writeText(txt).then(()=>toast('Copied to clipboard')).catch(fb)}catch(e){fb()}},
  deleteAcct:()=>{UI.form={del:''};UI.modal={type:'delete'};render()},
- confirmDelete:()=>{if((UI.form.del||'').trim().toLowerCase()!==S.me.username){toast('Type your username exactly to confirm');return}const n=S.dishes.length;try{localStorage.removeItem(KEY)}catch(e){}S={onboarded:false};resetUI();render();toast(`Account deleted, with ${n} dishes and all related records.`)},
- resetData:()=>{UI.modal={type:'confirm',title:'Reset sample data?',body:'Your profile stays. All dishes, saves and collections go back to the original sample.',ok:'Reset',onOk:()=>{const me=S.me;S=sample(me);resetUI()}};render()},
- signOut:()=>{UI.modal={type:'confirm',title:'Sign out?',body:'In this prototype, signing out clears the data stored in this browser.',ok:'Sign out',danger:true,onOk:()=>{try{localStorage.removeItem(KEY)}catch(e){}S={onboarded:false};resetUI()}};render()},
+ confirmDelete:()=>{if((UI.form.del||'').trim().toLowerCase()!==S.me.username){toast('Type your username exactly to confirm');return}const n=S.dishes.length;try{localStorage.removeItem(KEY)}catch(e){}phClear();S={onboarded:false};resetUI();render();toast(`Account deleted, with ${n} dishes and all related records.`)},
+ resetData:()=>{UI.modal={type:'confirm',title:'Reset sample data?',body:'Your profile stays. All dishes, saves and collections go back to the original sample.',ok:'Reset',onOk:()=>{const me=S.me;phClear();S=sample(me);resetUI()}};render()},
+ signOut:()=>{UI.modal={type:'confirm',title:'Sign out?',body:'In this prototype, signing out clears the data stored in this browser.',ok:'Sign out',danger:true,onOk:()=>{try{localStorage.removeItem(KEY)}catch(e){}phClear();S={onboarded:false};resetUI()}};render()},
  // onboarding
  ob:ds=>{UI.ob=+ds.v;UI.form.err='';render()},
  ob1:()=>{const f=UI.form,u=(f.o_user||'').trim().toLowerCase();if(!(f.o_name||'').trim()){f.err='Add your name';return render()}if(!/^[a-z0-9._]{3,20}$/.test(u)){f.err='Username: 3–20 lowercase letters, numbers, dots or underscores.';return render()}f.err='';f.o_user=u;UI.ob=2;render()},
@@ -2518,6 +2539,7 @@ new MutationObserver(()=>{xEnhance();xSuggest()}).observe(document.body,{childLi
 if(S.onboarded&&!S.notifs){S.notifs=seedNotifs();}
 if(S.onboarded&&S.users)S.users.filter(u=>u.rel==='requested').forEach(u=>scheduleApproval(u.id));
 render();
+phInit();
 (()=>{let seen=false;try{seen=sessionStorage.getItem('dl-splash')}catch(e){}if(!seen){showSplash();try{sessionStorage.setItem('dl-splash','1')}catch(e){}}})();
 </script>
 </body>
