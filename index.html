@@ -1126,11 +1126,11 @@ position:relative;aspect-ratio:1/1.06;margin:-26px -16px 0;border-radius:0;overf
 .lgq{font:600 20px/1.2 var(--fd);letter-spacing:-.025em;text-align:center;margin:4px 0 0}
 .lgrx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .lgrx button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:96px;padding:8px 4px;border-radius:24px;background:var(--tile);box-shadow:var(--gsh);font-size:15px;font-weight:600;text-align:center}
-.lgrx b{font-size:36px;line-height:1;font-weight:400}
+.lgrx svg{flex:none;width:30px;height:30px;stroke-width:1.7}.lgrx .on svg{fill:currentColor}
 .lgrx button:active{transform:scale(.95)}
 .lgrx button.on{box-shadow:inset 0 0 0 2px var(--fg)}
-.lgrx.sm{margin:14px 0}.lgrx.sm button{flex-direction:row;gap:6px;min-height:46px;border-radius:99px;font-size:14px;white-space:nowrap}.lgrx.sm b{font-size:19px}
-.lgrx.sm:has(.on) button:not(.on){color:var(--ink2)}.lgrx.sm:has(.on) button:not(.on) b{opacity:.6}
+.lgrx.sm{margin:14px 0}.lgrx.sm button{flex-direction:row;gap:6px;min-height:46px;border-radius:99px;font-size:14px;white-space:nowrap}.lgrx.sm svg{width:18px;height:18px;stroke-width:2}
+.lgrx.sm:has(.on) button:not(.on){color:var(--ink2)}
 .lgs .ptile .x{width:30px;height:30px}.lgs .ptile .x::after{content:'';position:absolute;inset:-5px -5px -9px -9px}.lgs .ptile .x svg{width:14px;height:14px}.lgs .ptile.add{font-size:13px;border:0;box-shadow:var(--gsh)}
 .lgin{display:block;width:100%;background:none;border:0;outline:0;resize:none;color:var(--fg);font:500 17px/1.4 var(--fu);padding:15px 0;letter-spacing:-.01em}
 .lgin::placeholder{color:var(--ink2);opacity:1}
@@ -1145,7 +1145,7 @@ position:relative;aspect-ratio:1/1.06;margin:-26px -16px 0;border-radius:0;overf
 .lgnext{min-height:44px;margin:-3px 0;padding:0 6px 0 12px;font-size:17px;font-weight:600;color:#3F7A12}.phone.dk .lgnext{color:#95E329}
 .lgfly{position:absolute;z-index:45;object-fit:cover;pointer-events:none}
 .lgplace{height:min(520px,62vh)}.lgplace .sug button{min-height:60px}.lgplace .sug .tiny{font-size:14px}.lgplace .sug button .grow>div:first-child{font-size:16px!important}.lgplace .nsl{font-size:14px}.lgplace .field{min-height:48px}
-@media(max-width:374px){.lgrx.sm{gap:6px}.lgrx.sm button{font-size:13px;gap:4px;padding:8px 2px}.lgrx.sm b{font-size:16px}}
+@media(max-width:374px){.lgrx.sm{gap:6px}.lgrx.sm button{font-size:13px;gap:4px;padding:8px 2px}.lgrx.sm svg{width:16px;height:16px}}
 .modal .opt-row.lgo{align-items:center;min-height:54px;font-size:16px;font-weight:600;text-align:left}
 </style>
 <script>(function(){function sc(cx,cy,r,n,b){let d='';for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,am=(a0+a1)/2;if(!i)d+=`M${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)}`;d+=`Q${(cx+(r+b)*Math.cos(am)).toFixed(1)} ${(cy+(r+b)*Math.sin(am)).toFixed(1)} ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)}`}return d+'Z'}
@@ -1192,7 +1192,7 @@ document.documentElement.style.setProperty('--puff',`url("data:image/svg+xml,${e
 const CATS=['Breakfast','Starters','Mains','Street food','Desserts','Drinks','Coffee & tea'];
 const CATDOT={'Breakfast':'#FFC83D','Starters':'#F9A27E','Mains':'#FF3B30','Street food':'#34C759','Desserts':'#FF8DC7','Drinks':'#4A7CF7','Coffee & tea':'#8B5E3C'};
 const CATICON={'':'🍽️','Breakfast':'🍳','Starters':'🥟','Mains':'🍛','Street food':'🌮','Desserts':'🍰','Drinks':'🥤','Coffee & tea':'☕'};
-const REACT={loved:{e:'😍',l:'Loved it',cls:'red'},fine:{e:'🙂',l:'It was fine',cls:'amb'},nope:{e:'😕',l:'Not for me',cls:''}};
+const REACT={loved:{ic:'heart',e:'😍',l:'Loved it',cls:'red'},fine:{ic:'thumb',e:'🙂',l:'It was fine',cls:'amb'},nope:{ic:'thumbdn',e:'😕',l:'Not for me',cls:''}};
 const VIS={private:{ic:'lock',l:'Only me',d:'Only you can see this memory, its photos, note and location.'},connections:{ic:'users',l:'Friends',d:'Only people you have approved or connected with can see it.'},public:{ic:'globe',l:'Everyone',d:'Anyone can see it, including in Discover.'}};
 const COUNTRIES=['India','UK','USA','France','Italy','Spain','Portugal','Germany','Netherlands','Switzerland','Greece','Türkiye','UAE','Egypt','Japan','South Korea','China','Thailand','Vietnam','Singapore','Malaysia','Indonesia','Sri Lanka','Nepal','Australia','Canada','Mexico','Brazil'];
 const CITYLIST=['Mumbai','Bengaluru','Delhi','Pune','Hyderabad','Chennai','Kolkata','London','Paris','Rome','New York','Tokyo','Dubai','Singapore','Istanbul','Sydney','Toronto','Barcelona','Bangkok'];
@@ -1405,7 +1405,7 @@ const meU=()=>({name:S.me.name,av:S.me.avatar!=null?S.me.avatar:11});
 const markSVG=()=>`<svg class="mark" viewBox="0 0 44 44">${[['#C8F23A',14,13,-20],['#FF4B4B',27,11,15],['#FFD84D',33,22,60],['#3D6BFF',28,33,-10],['#2BCB6B',15,32,30],['#FF8DC7',10,22,80],['#fff',22,22,0]].map(([c,x,y,r],i)=>`<ellipse cx="${x}" cy="${y}" rx="${i===6?5:6.5}" ry="${i===6?5:5}" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`).join('')}<ellipse cx="20" cy="21" rx="1" ry="1.4" fill="#15110F"/><ellipse cx="24" cy="21" rx="1" ry="1.4" fill="#15110F"/></svg>`;
 
 /* ============ Icons ============ */
-const IC={cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',share:'<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',back:'<path d="M15 18l-6-6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+const IC={thumb:'<path d="M7 11v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1zM7 11l4-8a2.6 2.6 0 0 1 2.6 2.6V9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/>',thumbdn:'<path d="M17 13V4h3a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1zM17 13l-4 8a2.6 2.6 0 0 1-2.6-2.6V15H5a2 2 0 0 1-2-2.3l1.2-7A2 2 0 0 1 6.2 4H17"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',share:'<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',back:'<path d="M15 18l-6-6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',
 book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
 bookmark:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
 heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',
@@ -1419,6 +1419,7 @@ grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width=
 nav:'<path d="M3 11l18-8-8 18-2-8z"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
 eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'};
 const ic=(n,s=20)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24">${IC[n]||''}</svg>`;
+const rxIc=(k,s=18)=>ic(REACT[k].ic,s);
 const visPill=(v,a='')=>`<span class="pill" ${a}>${ic(VIS[v].ic,12)} ${VIS[v].l}</span>`;
 const rxPill=r=>`<span class="pill ${REACT[r].cls}">${REACT[r].e} ${REACT[r].l}</span>`;
 
@@ -2009,7 +2010,7 @@ function openLog(ds,inPlace){
  UI.log=L;UI.form={};if(inPlace)render();else push({type:'log'});
 }
 function logMissing(){const L=UI.log,m=[];if(L.mode!=='revisit'){if(!L.name.trim())m.push('dish name');if(!L.spotId)m.push('food spot')}if(!L.reaction)m.push('how it was');return m}
-const rxBtns=()=>Object.entries(REACT).map(([k,r])=>`<button role="radio" aria-checked="${UI.log.reaction===k}" class="${UI.log.reaction===k?'on':''}" data-a="logReact" data-v="${k}"><b aria-hidden="true">${r.e}</b>${r.l}</button>`).join('');
+const rxBtns=()=>Object.entries(REACT).map(([k,r])=>`<button role="radio" aria-checked="${UI.log.reaction===k}" class="${UI.log.reaction===k?'on':''}" data-a="logReact" data-v="${k}">${rxIc(k,30)}${r.l}</button>`).join('');
 const logDay=d=>d===todayISO()?'Today':d===yISO(1)?'Yesterday':fmtD(d);
 const logPals=()=>S.users.filter(u=>u.rel==='connected'||u.rel==='following'||S.followers.includes(u.id));
 /* Two pages. "shot" has the photo and how it was, and choosing how it was moves on. "info" has the dish, the place and
@@ -2026,7 +2027,7 @@ function logOv(){
  if(many)n+=`<div class="note" style="margin:0 0 12px;font-size:14px">${ic('info')}<span>You're editing the ${fmtD(L.date)} visit. A new dish name or category changes all ${expsOf(L.dishId).length} visits.</span></div>`;
  if(L.mode==='saved'){const s=S.saved.find(x=>x.id===L.savedId);if(s&&s.source)n+=`<div class="note" style="margin:0 0 12px;font-size:14px">${ic('bookmark')}<span>Recommended by <b>${esc(user(s.source.userId).name)}</b></span></div>`}
  let b=n+`<div id="logPhotos">${logPhotosHTML()}</div><div class="lgrx sm" role="radiogroup" aria-label="How was it?">${rxBtns()}</div>`;
- if(L.mode==='revisit'){const d=dish(L.dishId),p=latest(d.id);b+=`<div class="li" style="margin-bottom:14px"><div class="thumb">${photoHTML(cover(d),d.cat)}</div><div class="grow"><div class="t">${esc(d.name)}</div><div class="s">${esc(spot(d.spotId).name)}</div><div class="s">Last time, ${fmtShort(p.date)}: ${REACT[p.reaction].e} ${REACT[p.reaction].l}</div></div></div>`}
+ if(L.mode==='revisit'){const d=dish(L.dishId),p=latest(d.id);b+=`<div class="li" style="margin-bottom:14px"><div class="thumb">${photoHTML(cover(d),d.cat)}</div><div class="grow"><div class="t">${esc(d.name)}</div><div class="s">${esc(spot(d.spotId).name)}</div><div class="s">Last time, ${fmtShort(p.date)}: ${REACT[p.reaction].l}</div></div></div>`}
  b+='<div class="stg">';
  if(L.mode!=='revisit'){
   const s=L.spotId&&spot(L.spotId),fixed=many||L.mode==='saved'&&s;
@@ -2069,7 +2070,7 @@ function logSheet(t){
  if(t==='logWhen'){const other=L.date!==todayISO()&&L.date!==yISO(1);return `<h2 style="margin-bottom:14px">When did you have it?</h2>${opt('logDate',0,L.date===todayISO(),'Today')}${opt('logDate',1,L.date===yISO(1),'Yesterday')}<label class="opt-row lgo ${other?'on':''}" style="position:relative"><div class="grow">${other?fmtD(L.date):'Another day'}</div>${ic(other?'check':'cal')}<input type="date" data-ld="date" max="${todayISO()}" value="${L.date}" aria-label="Another day" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer"></label>`}
  if(t==='logWith')return `<h2 style="margin-bottom:6px">Who were you with?</h2><p class="muted" style="margin-bottom:14px">They get a notification and can remove themselves.</p>${logPals().map(u=>opt('logFriend',u.id,L.friends.includes(u.id),esc(u.name),avatar(u,'sm'))).join('')}<div style="position:sticky;bottom:0">${done}</div>`;
  if(t==='logSee')return `<h2 style="margin-bottom:14px">Who can see it?</h2>${Object.entries(VIS).map(([k,v])=>opt('logVis',k,L.vis===k,v.l+`<div class="muted" style="font-size:14px;font-weight:500">${{private:'Nobody else sees it',connections:'People you approved',public:S.me.profileType==='private'?'Your profile is private, so still only friends':'Anyone on Dishlog'}[k]}</div>`,`<span class="oi">${ic(v.ic)}</span>`)).join('')}${L.vis!=='private'?`<button class="setrow" role="switch" aria-checked="${L.hideLoc}" data-a="logHideLoc" style="border:0"><div><div style="font-weight:600;font-size:16px">Hide the exact place</div><div class="muted" style="font-size:14px">Others see the dish and city only</div></div><span class="tog ${L.hideLoc?'on':''}"></span></button>`:''}${done}`;
- return `<h2 style="margin-bottom:14px">Category</h2>${CATS.map(c=>opt('logCat',c,L.cat===c,c,`<span aria-hidden="true" style="font-size:22px">${CATICON[c]}</span>`)).join('')}`;
+ return `<h2 style="margin-bottom:14px">Category</h2>${CATS.map(c=>opt('logCat',c,L.cat===c,c)).join('')}`;
 }
 function logPhotosHTML(){
  const L=UI.log,img=p=>photoHTML(p.src||p.pid?{src:p.src,pid:p.pid}:p.mock,L.cat).replace(' loading="lazy"','');
