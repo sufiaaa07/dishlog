@@ -958,6 +958,17 @@ body{letter-spacing:-.01em}
 /* tabs inside a screen (progress, passport): only the content under the tabs changes, everything above stays put */
 .gpane,.ppane{position:relative;display:flow-root}
 .gpane>:first-child,.panein>:first-child,.paneout>:first-child{margin-top:0}
+.cseg,.cseg.sliding{position:sticky;top:0;z-index:5;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.phone .cseg{background:rgba(255,255,255,.93)}.phone.dk .cseg{background:rgba(30,30,30,.94)}
+.cseg button span{opacity:.6}
+/* friends page: easy to read and tap at any age */
+.phone .cseg button{flex:1 1 auto;min-height:44px;padding:0 4px;font-size:15px;white-space:nowrap}
+#connl .btn,.rqlist .li.rq .btn{min-height:44px;min-width:44px;font-size:14.5px}
+#connl .li>.grow{min-height:44px}#connl .li .t{font-size:16px!important}#connl .li .s,.chint{font-size:14px}
+.csrch input{height:46px}
+@media(max-width:350px){.phone .cseg button{font-size:13.5px}}
+.csrch{border-radius:999px;padding:0 14px;margin-bottom:12px}.csrch input{font-size:16px}
+.chint{text-align:center;margin:0 0 12px}
 .paneout{position:absolute;top:0;left:0;right:0;pointer-events:none}
 .seg.sliding,.ptabs.sliding{position:relative}
 .seg.sliding button,.ptabs.sliding button{position:relative;z-index:1}
@@ -1848,7 +1859,7 @@ function profileHTML(){
  const go=ic('back',16).replace('class="i"','class="i go"');
  const row=(i,at,l,v='',end=go,cls='')=>`<button class="strow ${cls}" ${at}>${ic(i,19)}<span class="grow">${l}</span>${v?`<em class="ell">${v}</em>`:''}${end}</button>`;
  return `<div class="pfbar"><b class="ell">${ic(pv?'lock':'globe',16)}${esc(m.username)}</b>${bellBtn()}</div>
- <div class="pfhd">${avatar(meU(),'lg')}<button data-a="tab" data-t="diary"><b>${S.dishes.length}</b><span>${S.dishes.length===1?'Dish':'Dishes'}</span></button><button data-a="openConn"><b>${S.followers.length}</b><span>${S.followers.length===1?'Follower':'Followers'}</span></button><button data-a="openConn"><b>${fr.length}</b><span>Following</span></button></div>
+ <div class="pfhd">${avatar(meU(),'lg')}<button data-a="tab" data-t="diary"><b>${S.dishes.length}</b><span>${S.dishes.length===1?'Dish':'Dishes'}</span></button><button data-a="openConn" data-v="followers"><b>${S.followers.length}</b><span>${S.followers.length===1?'Follower':'Followers'}</span></button><button data-a="openConn" data-v="following"><b>${fr.length}</b><span>Following</span></button></div>
  <h1 class="pname">${esc(m.name)}</h1>${m.bio?`<p class="pfbio">${esc(m.bio)}</p>`:''}
  <p class="pfbio muted">${esc(m.city)}${S.visits.length?` · ${many(S.visits.length,'visit','visits')} to ${many(new Set(S.visits.map(v=>v.spotId)).size,'spot','spots')} in ${many(G.cities,'city','cities')}`:''}</p>
  <div class="row pfbt"><button class="btn sm" data-a="editProfile">Edit profile</button><button class="btn sm" data-a="pick" data-v="view">View as a visitor</button></div>
@@ -1884,7 +1895,7 @@ function ovHTML(o,i){
  else if(o.type==='col'){const c=S.collections.find(c=>c.id===o.id);if(!c)return '';[head,body]=colOv(c)}
  else if(o.type==='preview'){[head,body]=previewOv(o.id)}
  else if(o.type==='export'){[head,body]=exportOv()}
- else if(o.type==='conn'){[head,body]=connOv()}
+ else if(o.type==='conn'){[head,body]=connOv(o)}
  else if(o.type==='notifs'){[head,body]=notifsOv()}
  else if(o.type==='game'){[head,body]=gameOv(o.id)}
  return `<div class="ov ${o.type==='log'||o.type==='search'?'up':''}" role="dialog" aria-modal="true" data-k="${k}" style="z-index:${20+i}"><div class="ovh">${back}${head}</div><div class="ovb">${body}</div>${foot?`<div class="ovf">${foot}</div>`:''}</div>`;
@@ -1999,13 +2010,24 @@ function exportOv(){
  <p class="tiny muted" style="margin:8px 0 12px">If the download doesn't start (some previews block downloads), use Copy and paste it into a file.</p>
  <pre class="json">${esc(json)}</pre>`];
 }
-function connOv(){
- const fol=S.users.filter(u=>u.rel==='following'||u.rel==='connected'||u.rel==='requested');
- let b='';
- if(S.incoming.length)b+=`<div class="sec"><h2>Requests</h2></div><div class="list">${S.incoming.map(id=>{const u=user(id);return `<div class="li">${avatar(u)}<div class="grow"><div class="t">${esc(u.name)}</div><div class="s">Wants to see what you share with friends</div></div><button class="btn sm dark" data-a="approve" data-id="${id}">Approve</button><button class="btn sm" data-a="decline" data-id="${id}">${ic('x',14)}</button></div>`}).join('')}</div>`;
- b+=`<div class="sec"><h2>Followers</h2><span class="tiny muted">Can see Friends memories</span></div>${S.followers.length?`<div class="list">${S.followers.map(id=>{const u=user(id);return `<div class="li">${avatar(u)}<button class="grow" data-a="openUser" data-id="${id}"><div class="t">${esc(u.name)}</div><div class="s">@${esc(u.handle)}</div></button><button class="btn sm" data-a="removeFollower" data-id="${id}">Remove</button></div>`}).join('')}</div>`:'<p class="muted small">No followers yet.</p>'}`;
- b+=`<div class="sec"><h2>Following</h2></div>${fol.length?`<div class="list">${fol.map(u=>`<div class="li">${avatar(u)}<button class="grow" data-a="openUser" data-id="${u.id}"><div class="t">${esc(u.name)}</div><div class="s">@${esc(u.handle)}</div></button>${relBtn(u)}</div>`).join('')}</div>`:'<p class="muted small">You are not following anyone yet.</p>'}`;
- return [`<div class="ttl">Friends</div>`,b];
+const reqRow=u=>`<div class="li rq">${avatar(u)}<button class="grow" data-a="openUser" data-id="${u.id}" style="text-align:left"><div class="t" style="font-size:14px"><b>${esc(u.name)}</b></div><div class="s">Wants to see your food memories</div></button><button class="btn sm rqok" data-a="approve" data-id="${u.id}">Approve</button><button class="btn sm rqno" data-a="decline" data-id="${u.id}" aria-label="Decline ${esc(u.name)}">${ic('x',15)}</button></div>`;
+/* friends page: o is its place in UI.stack, with the open tab and what is typed in the search */
+function connPeople(){
+ const fol=S.users.filter(u=>u.rel==='following'||u.rel==='connected'),asked=S.users.filter(u=>u.rel==='requested');
+ return {requests:S.incoming.map(user).filter(Boolean),followers:S.followers.map(user).filter(Boolean),following:[...asked,...fol],nFollowing:fol.length};
+}
+function connList(o){
+ const all=connPeople()[o.tab],q=(o.q||'').trim().toLowerCase(),list=q?all.filter(u=>u.name.toLowerCase().includes(q)||u.handle.toLowerCase().includes(q.replace(/^@/,''))):all;
+ if(!all.length){const [i,t,d]={requests:[7,'No requests','When someone asks to follow you, they show up here.'],followers:[4,'No followers yet','People you approve show up here.'],following:[9,'Not following anyone yet','Follow friends to see the dishes they share.']}[o.tab];return `<div class="empty">${emptyArt(i)}<h2>${t}</h2><p>${d}</p></div>`}
+ if(!list.length)return `<p class="muted small" style="text-align:center;padding:24px 0">No one called “${esc(o.q.trim())}” here.</p>`;
+ return `<div class="list">${list.map(u=>o.tab==='requests'?reqRow(u):`<div class="li">${avatar(u)}<button class="grow" data-a="openUser" data-id="${u.id}" style="text-align:left"><div class="t ell">${esc(u.name)}</div><div class="s ell">@${esc(u.handle)}</div></button>${o.tab==='followers'?`<button class="btn sm" data-a="removeFollower" data-id="${u.id}" aria-label="Remove ${esc(u.name)}">Remove</button>`:relBtn(u)}</div>`).join('')}</div>`;
+}
+function connOv(o){
+ const P=connPeople(),n={requests:P.requests.length,followers:P.followers.length,following:P.nFollowing};
+ const seg=`<div class="seg cseg">${[['requests','Requests'],['followers','Followers'],['following','Following']].map(([k,l])=>`<button class="${o.tab===k?'on':''}" data-a="connTab" data-v="${k}" aria-pressed="${o.tab===k}">${l}${n[k]?` <span>${n[k]}</span>`:''}</button>`).join('')}</div>`;
+ const find=P[o.tab].length>10||o.q?`<label class="xsrch csrch">${ic('search',16)}<input id="connq" data-in="connq" placeholder="Search" aria-label="Search ${o.tab}" value="${esc(o.q||'')}" autocomplete="off"></label>`:'';
+ const hint=o.tab==='followers'&&P.followers.length?'<p class="tiny muted chint">Followers can see the dishes you share with friends.</p>':'';
+ return [`<div class="ttl">Friends</div>`,`${seg}<div class="gpane">${find}${hint}<div id="connl">${connList(o)}</div></div>`];
 }
 
 /* ----- Search ----- */
@@ -2580,9 +2602,9 @@ const unread=()=>(S.notifs||[]).filter(n=>!n.read).length+(S.incoming||[]).lengt
 function bellBtn(){const n=unread();return `<button class="icon" data-a="openNotifs" aria-label="Notifications${n?', '+n+' new':''}" style="position:relative">${ic('bell')}${n?`<span class="dot" style="top:-2px;right:-2px;border-color:var(--bg)">${n}</span>`:''}</button>`}
 function notifsOv(){
  const list=S.notifs||[];
- const b=list.length?`<div class="list">${list.map(n=>{const u=user(n.userId)||meU();return `<button class="li" data-a="${n.type==='request'?'openConn':n.ref?'openDish':'openUser'}" data-id="${n.ref||n.userId}" style="${n.read?'opacity:.75':''}">${avatar(u)}<div class="grow"><div class="t" style="font-weight:${n.read?500:700};font-size:14px">${esc(n.text)}</div><div class="s">${ago(n.date)}</div></div>${n.read?'':'<span class="pill red" style="padding:3px 7px">New</span>'}</button>`}).join('')}</div>`:`<div class="empty">${emptyArt(7)}<h2>All caught up</h2><p>Requests, likes and tags will show up here.</p></div>`;
+ const b=list.length?`<div class="list">${list.map(n=>{const u=user(n.userId)||meU();return `<button class="li" data-a="${n.type==='request'?'openConn':n.ref?'openDish':'openUser'}"${n.type==='request'?' data-v="requests"':''} data-id="${n.ref||n.userId}" style="${n.read?'opacity:.75':''}">${avatar(u)}<div class="grow"><div class="t" style="font-weight:${n.read?500:700};font-size:14px">${esc(n.text)}</div><div class="s">${ago(n.date)}</div></div>${n.read?'':'<span class="pill red" style="padding:3px 7px">New</span>'}</button>`}).join('')}</div>`:`<div class="empty">${emptyArt(7)}<h2>All caught up</h2><p>Requests, likes and tags will show up here.</p></div>`;
  const rq=(S.incoming||[]).map(user).filter(Boolean);
- const rh=`<div class="nsec"><span>Requests</span>${rq.length?`<em>${rq.length}</em>`:''}</div>`+(rq.length?`<div class="list rqlist">${rq.map(u=>`<div class="li rq">${avatar(u)}<button class="grow" data-a="openUser" data-id="${u.id}" style="text-align:left"><div class="t" style="font-size:14px"><b>${esc(u.name)}</b></div><div class="s">Wants to see your food memories</div></button><button class="btn sm rqok" data-a="approve" data-id="${u.id}">Approve</button><button class="btn sm rqno" data-a="decline" data-id="${u.id}" aria-label="Decline ${esc(u.name)}">${ic('x',15)}</button></div>`).join('')}</div>`:`<p class="small muted" style="margin:2px 4px 6px">No requests right now.</p>`)+(()=>{const sug=S.users.filter(u=>u.rel==='none'||u.rel==='requested');return sug.length?`<div class="nsec"><span>People to follow</span></div><div class="list rqlist">${sug.map(u=>`<div class="li">${avatar(u)}<button class="grow" data-a="openUser" data-id="${u.id}" style="text-align:left"><div class="t">${esc(u.name)}</div><div class="s">@${esc(u.handle)} · ${esc(u.city)} · ${u.type==='private'?'Private profile':'Public'}</div></button>${relBtn(u)}</div>`).join('')}</div>`:''})()+`<div class="nsec"><span>Activity</span></div>`;
+ const rh=`<div class="nsec"><span>Requests</span>${rq.length?`<em>${rq.length}</em>`:''}</div>`+(rq.length?`<div class="list rqlist">${rq.map(reqRow).join('')}</div>`:`<p class="small muted" style="margin:2px 4px 6px">No requests right now.</p>`)+(()=>{const sug=S.users.filter(u=>u.rel==='none'||u.rel==='requested');return sug.length?`<div class="nsec"><span>People to follow</span></div><div class="list rqlist">${sug.map(u=>`<div class="li">${avatar(u)}<button class="grow" data-a="openUser" data-id="${u.id}" style="text-align:left"><div class="t">${esc(u.name)}</div><div class="s">@${esc(u.handle)} · ${esc(u.city)} · ${u.type==='private'?'Private profile':'Public'}</div></button>${relBtn(u)}</div>`).join('')}</div>`:''})()+`<div class="nsec"><span>Activity</span></div>`;
  return [`<div class="ttl">Notifications</div>${list.some(n=>!n.read)?'<button class="btn sm" data-a="markRead">Mark all read</button>':''}`,rh+b];
 }
 const emptyArt=i=>`<div class="av lg" style="margin:0 auto 14px;transform:rotate(-4deg)">${avSVG(i)}</div>`;
@@ -2719,7 +2741,11 @@ const A={
  openCol:ds=>push({type:'col',id:ds.id}),
  openSearch:()=>{UI.focus='#sq';push({type:'search'})},
  pick:ds=>{UI.modal={type:'pick',id:ds.v};render()},
- openConn:()=>push({type:'conn'}),
+ openConn:ds=>push({type:'conn',tab:ds.v||'followers'}),
+ connTab:(ds,el)=>{const o=UI.stack[UI.stack.length-1];if(!o||o.type!=='conn'||o.tab===ds.v)return;o.tab=ds.v;o.q='';
+  const box=el.closest('.ovb'),was=box.scrollTop;swapPane(el,'.gpane',connOv(o)[1]);
+  el.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===el));
+  if(was){box.querySelector('.gpane').style.minHeight='';box.scrollTop=0;const out=box.querySelector('.paneout');if(out)out.style.top=-was+'px'}}, // a new list starts at its top, while the old one fades out where it was
  openExport:()=>{UI.modal=null;push({type:'export'})},
  preview:ds=>{UI.modal=null;push({type:'preview',id:ds.v})},
  back:()=>requestBack(),
@@ -2873,6 +2899,7 @@ document.addEventListener('input',ev=>{
  if(d.f){UI.form[d.f]=el.type==='checkbox'?el.checked:el.value;if(UI.form.nsErr&&el.value){const k=d.f==='ns_name'?'name':d.f==='ns_city'?'city':'';if(k){UI.form.nsErr=UI.form.nsErr.filter(x=>x!==k);el.classList.remove('nsbad')}}if(d.f==='ns_name'||d.f==='ns_city')UI.form.dup=null}
  if(d.lf){UI.log[d.lf]=el.value;if(d.lf==='name'&&UI.log.catAuto){const g=guessCat(el.value);if(g!==UI.log.cat){UI.log.cat=g;const c=$('#logCats');if(c)c.innerHTML=logCatsHTML()}}updateLogHint()}
  if(d.in==='spotQ'){UI.log.spotQ=el.value;const s=$('#spotSug');if(s)s.innerHTML=spotSugHTML()}
+ if(d.in==='connq'){const o=UI.stack[UI.stack.length-1],l=$('#connl');if(o&&l){o.q=el.value;l.innerHTML=connList(o)}}
  if(d.in==='search'){UI.search.q=el.value;const r=$('#sres');if(r)r.innerHTML=searchResults()}
 });
 document.addEventListener('change',ev=>{
