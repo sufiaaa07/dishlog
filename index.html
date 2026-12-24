@@ -991,24 +991,11 @@ body{letter-spacing:-.01em}
 .xsug{position:relative;height:0}
 .xsug .fpwrap{position:absolute;left:0;right:0;top:0;z-index:40;box-shadow:0 14px 30px rgba(0,0,0,.45);border-radius:18px}
 .nsbox .xbtn{background:var(--bg);border:1px solid var(--line)}
-/* ===== smooth transitions: animate only what actually changed ===== */
+/* ===== smooth transitions: motion runs from render(), see "Page motion"; .leave marks a layer on its way out ===== */
 .ov,.ov.up,.modal,.scrim{animation:none}
-.ov.enter{animation:ovIn .34s cubic-bezier(.2,.8,.2,1) both}
-.ov.up.enter{animation:ovUp .36s cubic-bezier(.2,.8,.2,1) both}
-.ov.leave{animation:ovOut .24s cubic-bezier(.4,0,.8,.4) forwards;pointer-events:none;z-index:60}
-.ov.up.leave{animation:ovDown .24s cubic-bezier(.4,0,.8,.4) forwards}
-@keyframes ovIn{from{transform:translateX(48px);opacity:0}to{transform:none;opacity:1}}
-@keyframes ovUp{from{transform:translateY(56px);opacity:0}to{transform:none;opacity:1}}
-@keyframes ovOut{to{transform:translateX(48px);opacity:0}}
-@keyframes ovDown{to{transform:translateY(56px);opacity:0}}
-.scrim.enter{animation:scrimIn .24s ease both}.scrim.enter .modal{animation:sheetIn .38s cubic-bezier(.2,.85,.2,1) both}
-.scrim.swap .modal{animation:swapIn .26s ease both}
-.scrim.leave{animation:scrimOut .24s ease forwards;pointer-events:none;z-index:70}.scrim.leave .modal{animation:sheetOut .24s cubic-bezier(.4,0,.8,.4) forwards}
-@keyframes scrimIn{from{background:rgba(0,0,0,0)}}@keyframes scrimOut{to{background:rgba(0,0,0,0)}}
-@keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}@keyframes sheetOut{to{transform:translateY(100%)}}
-.main.tabin{animation:tabIn .3s cubic-bezier(.2,.8,.2,1) both}
-.main.swapin,.ovb.swapin{animation:swapIn .26s ease both}
-@keyframes tabIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.leave{pointer-events:none}.ov.leave,.ob.leave{z-index:60!important}.scrim.leave{z-index:70}
+.main.leave{position:absolute;inset:0;z-index:0}
+.ng button{overflow:hidden;white-space:nowrap}
 /* tabs inside a screen (progress, passport): only the content under the tabs changes, everything above stays put */
 .gpane,.ppane{position:relative;display:flow-root}
 .gpane>:first-child,.panein>:first-child,.paneout>:first-child{margin-top:0}
@@ -1017,11 +1004,12 @@ body{letter-spacing:-.01em}
 .seg.sliding button,.ptabs.sliding button{position:relative;z-index:1}
 .seg.sliding button.on,.phone.dk .seg.sliding button.on,.ptabs.sliding button.on{background:transparent!important;box-shadow:none}
 .segthumb{position:absolute;top:0;left:0;border-radius:999px}
-@keyframes swapIn{from{opacity:.0;transform:translateY(6px)}to{opacity:1;transform:none}}
 button,.chip,.btn,.li,.fpo,.seg button{transition:transform .15s ease,background-color .2s ease,color .2s ease,opacity .2s ease}
-button[data-a=gameTab],button[data-a=passTab]{transition:transform .15s ease,color .2s ease} /* the highlight slides, so it must not also fade */
+.seg button,.ptabs button{transition:transform .15s ease,color .2s ease} /* the highlight slides, so it must not also fade */
+/* labels sit in the middle of every tab, chip and button, also when they wrap to two lines */
+.seg button,.ptabs button,.ng button,.btn,.chip,.icon,.pill,.fab{text-align:center}
+.chip:not(.fpbtn){justify-content:center}
 .btn:active,.chip:active,.seg button:active,.li:active{transform:scale(.97)}
-@media (prefers-reduced-motion: reduce){.ov.enter,.ov.leave,.scrim.enter,.scrim.leave,.main.tabin,.main.swapin,.ovb.swapin{animation:none!important}}
 
 /* ===== Frosted glass: one quiet surface system for the whole app =====
    Tiles are translucent over a soft fixed backdrop. Real backdrop blur is kept to layers that float
@@ -1291,7 +1279,7 @@ async function phInit(){
  }catch(e){}
  PH.ready=true;if(S.onboarded&&userPhotos().length&&!UI.log)render();
 }
-const UI={tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',showFilters:false,stack:[],modal:null,mapCity:'',disc:'following',savedSeg:'want',search:{q:'',scope:'all',react:'',fav:false,cuisine:'',city:''},log:null,form:{},ob:0};
+const UI={scr:{},tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',showFilters:false,stack:[],modal:null,mapCity:'',disc:'following',savedSeg:'want',search:{q:'',scope:'all',react:'',fav:false,cuisine:'',city:''},log:null,form:{},ob:0};
 
 /* ============ Helpers ============ */
 const $=s=>document.querySelector(s);
@@ -1385,46 +1373,122 @@ const rxPill=r=>`<span class="pill ${REACT[r].cls}">${REACT[r].e} ${REACT[r].l}<
 /* ============ Render ============ */
 function fpThumb(){const l=document.querySelector('.fplist');if(!l)return;const t=l.parentNode.querySelector('.fptrack'),b=t.firstChild,H=t.clientHeight;if(l.scrollHeight<=l.clientHeight+1){t.style.display='none';return}t.style.display='';const h=Math.max(24,H*l.clientHeight/l.scrollHeight);b.style.height=h+'px';b.style.top=((H-h)*l.scrollTop/(l.scrollHeight-l.clientHeight))+'px'}
 document.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('fplist'))fpThumb()},true);
+/* Update the page in place. Only nodes that really changed are touched, so photos never reload,
+   scroll positions hold, and buttons, chips and toggles ease between states. */
+const REDUCE=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,FIELDS='input,textarea,select';
+const mTemp=n=>n.nodeType===1&&n.matches('.leave,.paneout,.segthumb');
+function mKey(n){
+ if(n.nodeType!==1)return '';const d=n.dataset;
+ return d.k||(n.nodeName==='IMG'?n.getAttribute('src'):n.classList.contains('swc')?'swc'+d.id:n.id||(d.a?[d.a,d.id,d.v,d.t,d.i].join('|'):d.exp||''));
+}
+function mSame(a,b){
+ if(a.nodeName!==b.nodeName||a.nodeName==='INPUT'&&a.dataset.x)return false;
+ const k=mKey(a);if(k!==mKey(b))return false;
+ return !!k||a.nodeType!==1||(a.getAttribute('class')||'').trim().split(/\s+/)[0]===(b.getAttribute('class')||'').trim().split(/\s+/)[0];
+}
+function morph(a,b){
+ if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
+ if(a.isEqualNode(b)&&!a.matches(FIELDS)&&!a.querySelector(FIELDS))return;
+ const seg=a.matches('.seg,.ptabs'),was=seg&&a.querySelector('.on'),from=was&&(a.querySelector('.segthumb')||was).getBoundingClientRect(),val=b.value,chk=b.checked,sliding=a.classList.contains('sliding'),pane=a.classList.contains('gpane');
+ for(const{name}of[...a.attributes])if(!b.hasAttribute(name)&&!(pane&&name==='style'))a.removeAttribute(name);
+ for(const{name,value}of b.attributes)if(a.getAttribute(name)!==value)a.setAttribute(name,value);
+ if(sliding)a.classList.add('sliding');
+ morphKids(a,b);
+ if(a.matches(FIELDS)&&a.type!=='file'){if(a.type==='checkbox'||a.type==='radio')a.checked=chk;else if(a.value!==val)a.value=val}
+ if(was){const now=a.querySelector('.on');if(now&&now!==was)slideSeg(a,now,from)}
+}
+function morphKids(a,b){
+ const host=a.querySelector(':scope>.panein')||a,old=[...host.childNodes].filter(n=>!mTemp(n)),next=[...b.childNodes];let i=0;
+ next.forEach((n,ni)=>{
+  while(old[i]&&!mSame(old[i],n)&&!next.slice(ni+1).some(x=>mSame(old[i],x)))old[i++].remove();
+  let m=null;
+  if(old[i]&&mSame(old[i],n))m=old[i++];
+  else if(mKey(n)){const j=old.findIndex((o,x)=>x>i&&mSame(o,n));if(j>0){m=old.splice(j,1)[0];host.insertBefore(m,old[i])}}
+  if(m)morph(m,n);else host.insertBefore(n,old[i]||null);
+ });
+ while(old[i])old[i++].remove();
+}
+
+/* ----- Page motion ----- */
+const EASE='cubic-bezier(.32,.72,0,1)',TABS=['diary','discover','saved','profile'];
+/* where a layer is right now, so an interrupted move carries on from there instead of jumping */
+function nowAt(el){const run=el.getAnimations().length,c=getComputedStyle(el),o={run,transform:c.transform,opacity:c.opacity};if(run)el.getAnimations().forEach(x=>x.cancel());return o}
+function leaving(el){el.classList.add('leave');el.removeAttribute('id');el.removeAttribute('data-a');el.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));return el}
+function goAway(el,frames,ms,easing=EASE){el.animate(frames,{duration:ms,easing,fill:'forwards'});setTimeout(()=>el.remove(),ms)}
+/* a page opens over the one below, which drifts back a little; closing is the reverse */
+function pageIn(ov,under){
+ const up=ov.classList.contains('up');ov.animate([{transform:up?'translateY(100%)':'translateX(100%)'},{transform:'none'}],{duration:420,easing:EASE});
+ if(!up)under.forEach(u=>{const f=nowAt(u);u.animate([{transform:f.transform,opacity:f.opacity},{transform:'translateX(-25%)',opacity:.5}],{duration:420,easing:EASE})});
+}
+function pageOut(ov,under){
+ const up=ov.classList.contains('up'),f=nowAt(ov);goAway(ov,[{transform:f.transform},{transform:up?'translateY(100%)':'translateX(100%)'}],340);
+ if(!up)under.forEach(u=>{const g=nowAt(u);u.animate([g.run?{transform:g.transform,opacity:g.opacity}:{transform:'translateX(-25%)',opacity:.5},{transform:'none',opacity:1}],{duration:340,easing:EASE})});
+}
+/* side by side pages, such as the bottom tabs: a quick cross-fade with a small slide towards the tab */
+function pageSwap(out,inn,dir,f){
+ goAway(out,[{opacity:f.opacity,transform:f.transform},{opacity:0,transform:`translateX(${-20*dir}px)`}],170,'ease-out');
+ inn.animate([{opacity:0,transform:`translateX(${28*dir}px)`},{opacity:1,transform:'none'}],{duration:320,delay:50,easing:EASE,fill:'backwards'});
+}
+function sheetIn(sc){sc.animate({backgroundColor:['rgba(0,0,0,0)',getComputedStyle(sc).backgroundColor]},{duration:260,easing:'ease'});sc.firstElementChild.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:400,easing:EASE})}
+function sheetOut(sc){const m=sc.firstElementChild,f=nowAt(m),bg=getComputedStyle(sc).backgroundColor;m.animate([{transform:f.transform},{transform:'translateY(100%)'}],{duration:280,easing:EASE,fill:'forwards'});goAway(sc,[{backgroundColor:bg},{backgroundColor:'rgba(0,0,0,0)'}],280,'ease')}
+
 function render(){
- const root=$('#app');const sc={};
- root.querySelectorAll('[data-scroll]').forEach(el=>sc[el.dataset.scroll]=el.scrollTop);
- const ph=document.querySelector('.phone'),th=(S.me&&S.me.theme)||'dark',darkOn=th==='dark'||(th==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);ph.classList.toggle('dk',!!darkOn);
- const sig=UI.stack.length+':'+(UI.modal?UI.modal.type:'');
- const T=UI.tx||(UI.tx={}),depth=UI.stack.length,mtype=UI.modal?UI.modal.type:'',top=UI.stack[depth-1],topSig=top?(top.type+':'+(top.id||'')):'',mainSig=[UI.tab,UI.view,UI.disc,UI.savedSeg].join('|');
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let ghost=null,ghostM=null;
- if(!reduce&&T.depth!=null&&depth<T.depth){const o=[...root.querySelectorAll(':scope > .ov')].pop();if(o)ghost=o}
- if(!reduce&&T.mtype&&!mtype){const m=root.querySelector(':scope > .scrim');if(m)ghostM=m}
- root.innerHTML=S.onboarded?appHTML():obHTML();
- if(!reduce&&S.onboarded){
-  const ovs=root.querySelectorAll(':scope > .ov');
-  if(T.depth!=null&&depth>T.depth&&ovs.length)ovs[ovs.length-1].classList.add('enter');
-  else if(T.depth===depth&&topSig&&T.topSig!==topSig&&ovs.length){const b=ovs[ovs.length-1].querySelector('.ovb');if(b)b.classList.add('swapin')}
-  if(mtype&&mtype!==T.mtype){const sc=root.querySelector(':scope > .scrim');if(sc)sc.classList.add(T.mtype?'swap':'enter')}
-  if(T.mainSig&&T.mainSig!==mainSig&&depth===T.depth){const m=root.querySelector(':scope > .main');if(m)m.classList.add(T.mainSig.split('|')[0]!==UI.tab?'tabin':'swapin')}
-  if(ghost){ghost.classList.remove('enter');ghost.classList.add('leave');ghost.removeAttribute('id');ghost.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));root.appendChild(ghost);setTimeout(()=>ghost.remove(),260)}
-  if(ghostM){ghostM.classList.remove('enter','swap');ghostM.classList.add('leave');ghostM.removeAttribute('data-a');ghostM.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));root.appendChild(ghostM);setTimeout(()=>ghostM.remove(),260)}
+ const root=$('#app'),ph=document.querySelector('.phone'),th=(S.me&&S.me.theme)||'dark',darkOn=th==='dark'||(th==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);ph.classList.toggle('dk',!!darkOn);
+ const live=s=>[...root.children].filter(n=>n.matches(s)&&!n.classList.contains('leave')),last=a=>a[a.length-1];
+ const move=!!root.children.length&&!REDUCE()&&!UI.still,main0=live('.main')[0],ob0=live('.ob')[0],ovs0=live('.ov'),top0=last(ovs0),scrim0=live('.scrim')[0],sheet0=scrim0&&scrim0.firstElementChild.dataset.k;
+ const tpl=document.createElement('template');tpl.innerHTML=S.onboarded?appHTML():obHTML();const N=tpl.content,main1=N.querySelector('.main'),ob1=N.querySelector('.ob'),ovs1=[...N.children].filter(n=>n.matches('.ov')),top1=last(ovs1);
+ const newTab=main0&&main1&&main0.dataset.k!==main1.dataset.k,closing=top0&&(ovs1.length<ovs0.length||ovs1.length===ovs0.length&&top0.dataset.k!==top1.dataset.k),opening=ovs1.length>ovs0.length;
+ let gone=null,goneAt=null;
+ if(main0)UI.scr[main0.dataset.k]=main0.scrollTop;
+ if(move){
+  if(newTab&&!top0&&!top1)gone=main0;else if(ob0&&(!ob1||ob0.dataset.k!==ob1.dataset.k))gone=ob0;
+  if(gone){goneAt=nowAt(gone);root.querySelectorAll(':scope>.main.leave,:scope>.ob.leave').forEach(x=>x.remove());leaving(gone)}
+  if(closing)leaving(top0);
+  if(scrim0&&!UI.modal)leaving(scrim0);
  }
- stampSoon(depth===T.depth?60:380);
- Object.assign(T,{depth,mtype,topSig,mainSig});
+ // tabs inside a page: only the part under them changes
+ const swapped=main0&&main1&&!newTab&&main0.dataset.p!==main1.dataset.p;
+ if(swapped){const a=main0.querySelector('.seg'),b=main1.querySelector('.seg'),i=b?[...b.children].findIndex(x=>x.classList.contains('on')):-1;if(a&&i>=0&&main0.querySelector('.gpane'))swapPane(a.querySelectorAll('button')[i],'.gpane',main1.innerHTML)}
+ const nav=[...root.querySelectorAll('.ng button')].map(b=>[b,b.classList.contains('on'),b.offsetWidth]);
+ morphKids(root,N);
+ const main=live('.main')[0],top=last(live('.ov')),scrim=live('.scrim')[0],below=()=>{const o=live('.ov');return o.length>1?[o[o.length-2]]:live('.main,.nav')};
+ if(newTab)main.scrollTop=UI.scr[UI.tab]||0;
+ if(move){
+  if(gone)pageSwap(gone,main||live('.ob')[0],main&&main0?Math.sign(TABS.indexOf(UI.tab)-TABS.indexOf(main0.dataset.k)):ob1?Math.sign(ob1.dataset.k.slice(2)-ob0.dataset.k.slice(2)):1,goneAt);
+  if(opening)pageIn(top,below());
+  if(closing)pageOut(top0,top1?[top]:live('.main,.nav'));
+  if(scrim0&&!scrim)sheetOut(scrim0);
+  else if(scrim&&!scrim0)sheetIn(scrim);
+  else if(scrim&&sheet0!==UI.modal.type)scrim.firstElementChild.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:EASE});
+  nav.forEach(([b,on,w])=>{if(b.isConnected&&on!==b.classList.contains('on')){b.animate([{width:w+'px'},{width:b.offsetWidth+'px'}],{duration:320,easing:EASE});b.querySelector('.nl').animate([{opacity:0},{opacity:1}],{duration:260,delay:60,fill:'backwards'})}});
+ }
+ // same page, different results (category, city, month): let the new ones fade up
+ const picks=JSON.stringify([UI.cat,UI.fReact,UI.fFav,UI.fSpot,UI.mapCity,UI.calM,UI.svSrc,UI.svCity]);
+ if(move&&main&&!newTab&&!swapped&&UI.picks!==picks&&!UI.calPick)main.querySelectorAll('.gpane .grid,.gpane .map,.gpane .calg,.gpane .mlist,.gpane .list,.gpane .tlc,.gpane .empty').forEach(x=>x.animate([{opacity:.25},{opacity:1}],{duration:260,easing:'ease-out'}));
+ UI.picks=picks;
+ stampSoon(opening||closing?440:60);
  if(UI.calPick)whlInit();
- root.querySelectorAll('[data-scroll]').forEach(el=>{if(sc[el.dataset.scroll]!=null)el.scrollTop=sc[el.dataset.scroll]});
- if(sig!==UI.lastSig){UI.lastSig=sig;if(!UI.focus){const box=root.querySelector('.modal')||[...root.querySelectorAll('.ov')].pop();if(box){const f=box.querySelector('.ovh button')||box.querySelector('button,input');if(f)f.focus({preventScroll:true})}}}
- if(UI.pop){const h=root.querySelector('.ov:last-of-type .hero');if(h)h.classList.add('popin');UI.pop=null}
+ const sig=UI.stack.length+':'+(UI.modal?UI.modal.type:'');
+ if(sig!==UI.lastSig){UI.lastSig=sig;if(!UI.focus){const box=scrim?scrim.firstElementChild:top;if(box){const f=box.querySelector('.ovh button')||box.querySelector('button,input');if(f)f.focus({preventScroll:true})}}}
+ if(UI.pop){const h=top&&top.querySelector('.hero');if(h)h.classList.add('popin');UI.pop=null}
  if(UI.focus){const f=root.querySelector(UI.focus);if(f){f.focus();try{f.setSelectionRange(f.value.length,f.value.length)}catch(e){}}UI.focus=null}
  if(S.onboarded){clearTimeout(UI.rwT);UI.rwT=setTimeout(checkRewards,UI.rwDelay||700);UI.rwDelay=0}
 }
+/* everything after this mark is what the tabs inside a page switch */
+const PANE='<!--pane-->';
 function appHTML(){
  const t=UI.tab;let body='';
  if(t==='diary')body=diaryHTML();else if(t==='discover')body=discoverHTML();else if(t==='saved')body=savedHTML();else body=profileHTML();
  const nreq=0;
- return `<div class="main" data-scroll="m-${t}-${UI.view}">${body}</div>
+ const [top,pane]=body.split(PANE);
+ return `<div class="main" data-k="${t}" data-p="${{diary:UI.view,discover:UI.disc,saved:UI.savedSeg}[t]||''}">${top}${pane==null?'':`<div class="gpane">${pane}</div>`}</div>
  <nav class="nav">
   <div class="ng"><button data-a="tab" data-t="diary" class="${t==='diary'?'on':''}" aria-label="Diary" aria-current="${t==='diary'?'page':'false'}">${ic('book',22)}<span class="nl">Diary</span></button><button data-a="tab" data-t="discover" class="${t==='discover'?'on':''}" aria-label="Discover" aria-current="${t==='discover'?'page':'false'}">${ic('compass',22)}<span class="nl">Discover</span>${nreq?`<span class="dot">${nreq}</span>`:''}</button></div>
   <button class="fab" data-a="openLog" aria-label="Log a dish" title="Log a dish"><span class="puff"></span>${ic('plus',26)}</button>
   <div class="ng"><button data-a="tab" data-t="saved" class="${t==='saved'?'on':''}" aria-label="Saved" aria-current="${t==='saved'?'page':'false'}">${ic('bookmark',22)}<span class="nl">Saved</span></button><button data-a="tab" data-t="profile" class="${t==='profile'?'on':''}" aria-label="Profile" aria-current="${t==='profile'?'page':'false'}">${ic('user',22)}<span class="nl">Profile</span></button></div>
  </nav>
  ${UI.stack.map((o,i)=>ovHTML(o,i)).join('')}
- ${UI.modal?`<div class="scrim" data-a="scrim"><div class="modal" role="dialog" aria-modal="true" data-stop>${modalHTML()}</div></div>`:''}`;
+ ${UI.modal?`<div class="scrim" data-a="scrim"><div class="modal" data-k="${UI.modal.type}" role="dialog" aria-modal="true" data-stop>${modalHTML()}</div></div>`:''}`;
 }
 
 /* ----- Diary ----- */
@@ -1443,7 +1507,7 @@ function diaryHTML(){
  let h=topHTML(greet(),'My Dishlog');
  if(!nd)return h+`<div class="empty">${emptyArt(11)}<h2>Your food diary starts here</h2><p>Log the last thing you ate that you want to remember. It takes under a minute, and only you can see it unless you choose otherwise.</p><br><button class="btn pri" data-a="openLog">${ic('camera')} Log your first dish</button></div>`;
  const G=game();h+=`<div class="bento3"><div class="bnt"><small>Dishes</small><b>${nd}</b></div><div class="bnt"><small>Streak</small><span class="tfl">${flameSVG(G.streak>0)}</span><b>${G.streak}<em>Wk${G.streak===1?'':'s'}</em></b></div><button class="bnt lv" data-a="openGame" data-v="badges" aria-label="Level ${G.lv} ${esc(G.lvName)}. Open progress"><small>${esc(G.lvName)}</small><b><em class="pre">Level</em>${G.lv}</b><span class="mini"><i style="width:${G.pct}%"></i></span></button></div>`+`
- <div class="seg">${[['grid','Photos'],['timeline','Timeline'],['map','Map']].map(([k,l])=>`<button class="${UI.view===k?'on':''}" data-a="view" data-v="${k}">${l}</button>`).join('')}</div>`;
+ <div class="seg">${[['grid','Photos'],['timeline','Timeline'],['map','Map']].map(([k,l])=>`<button class="${UI.view===k?'on':''}" data-a="view" data-v="${k}">${l}</button>`).join('')}</div>`+PANE;
  if(UI.view==='map')return h+mapHTML();
  const counts={};S.dishes.forEach(d=>counts[d.cat]=(counts[d.cat]||0)+1);
  const nf=(UI.fReact?1:0)+(UI.fFav?1:0)+(UI.fSpot?1:0);
@@ -1605,7 +1669,7 @@ function mapHTML(){
 /* ----- Discover ----- */
 function discoverHTML(){
  let h=topHTML('','Discover');
- h+=`<div class="seg"><button class="${UI.disc==='following'?'on':''}" data-a="disc" data-v="following">Following</button><button class="${UI.disc==='explore'?'on':''}" data-a="disc" data-v="explore">Explore</button></div>`;
+ h+=`<div class="seg"><button class="${UI.disc==='following'?'on':''}" data-a="disc" data-v="following">Following</button><button class="${UI.disc==='explore'?'on':''}" data-a="disc" data-v="explore">Explore</button></div>`+PANE;
  if(UI.disc==='following'){
   const fol=S.users.filter(u=>u.rel==='following'||u.rel==='connected');
   const ps=S.posts.filter(p=>fol.some(u=>u.id===p.userId)&&canSee(p)).sort((a,b)=>a.date<b.date?1:-1);
@@ -1670,7 +1734,7 @@ function postHTML(p){
 function savedHTML(){
  const want=S.saved.filter(s=>s.status==='want').sort((a,b)=>a.added<b.added?1:-1),tried=S.saved.filter(s=>s.status==='tried').sort((a,b)=>(a.triedOn||'')<(b.triedOn||'')?1:-1);
  let h=`${topHTML('For later','Saved')}
- <div class="seg"><button class="${UI.savedSeg==='want'?'on':''}" data-a="savedSeg" data-v="want">Want to try · ${want.length}</button><button class="${UI.savedSeg==='tried'?'on':''}" data-a="savedSeg" data-v="tried">Tried · ${tried.length}</button><button class="${UI.savedSeg==='cols'?'on':''}" data-a="savedSeg" data-v="cols">Collections · ${S.collections.length}</button></div>`;
+ <div class="seg"><button class="${UI.savedSeg==='want'?'on':''}" data-a="savedSeg" data-v="want">Want to try · ${want.length}</button><button class="${UI.savedSeg==='tried'?'on':''}" data-a="savedSeg" data-v="tried">Tried · ${tried.length}</button><button class="${UI.savedSeg==='cols'?'on':''}" data-a="savedSeg" data-v="cols">Collections · ${S.collections.length}</button></div>`+PANE;
  if(UI.savedSeg==='want'){
   if(!want.length)return h+`<div class="empty">${emptyArt(4)}<h2>Nothing saved yet</h2><p>Tap "Want to try" on a friend's dish, or save a food spot, and it'll wait for you here.</p></div>`;
   const cities=[...new Set(want.map(x=>spot(x.spotId).city))],src=UI.svSrc||'all',city=UI.svCity||'';
@@ -1747,7 +1811,7 @@ function ovHTML(o,i){
  else if(o.type==='conn'){[head,body]=connOv()}
  else if(o.type==='notifs'){[head,body]=notifsOv()}
  else if(o.type==='game'){[head,body]=gameOv(o.id)}
- return `<div class="ov ${o.type==='log'||o.type==='search'?'up':''}" role="dialog" aria-modal="true" style="z-index:${20+i}"><div class="ovh">${back}${head}</div><div class="ovb" data-scroll="${k}">${body}</div>${foot?`<div class="ovf">${foot}</div>`:''}</div>`;
+ return `<div class="ov ${o.type==='log'||o.type==='search'?'up':''}" role="dialog" aria-modal="true" data-k="${k}" style="z-index:${20+i}"><div class="ovh">${back}${head}</div><div class="ovb">${body}</div>${foot?`<div class="ovf">${foot}</div>`:''}</div>`;
 }
 function dishOv(d){
  const ex=expsOf(d.id),s=spot(d.spotId),L=ex[0],chron=ex.slice().reverse();
@@ -1888,13 +1952,13 @@ function searchResults(){
 function yISO(n){const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const CATKW=[['Street food',/vada ?pav|pav bhaji|chaat|pani ?puri|golgappa|sev puri|bhel|momo|frankie|kathi|samosa|kachori|tikki|dabeli|kheema pav|pav/],['Coffee & tea',/coffee|chai|\btea\b|kaapi|latte|cappuccino|espresso|matcha|khari/],['Drinks',/juice|lassi|soda|shake|smoothie|tonic|kadhi|mojito|lemonade|nimbu|cocktail|beer|cold brew|sharbat|buttermilk|chaas/],['Desserts',/cake|ice ?cream|kulfi|halwa|jalebi|gulab|brownie|pastry|kunafa|babka|mysore pak|tres leches|rasmalai|barfi|ladoo|falooda|sundae|cookie|payasam|kheer|pudding|tart|donut|doughnut|mithai|rasgulla/],['Breakfast',/dosa|idli|poha|upma|paratha|omelette|\beggs?\b|toast|pancake|croissant|bun maska|pongal|appam|uttapam|waffle|granola|thepla/],['Starters',/tikka|kebab|kabab|koliwada|\b65\b|pakora|bhaji|soup|wings|fries|nachos|bruschetta|cutlet/],['Mains',/biryani|curry|thali|meals|pulao|rice|butter chicken|dal|naan|fish|mutton|chicken|paneer|sukka|noodles|pasta|pizza|burger|fry|roti|kulcha|mudde|khichdi|sandwich/]];
 function guessCat(n){n=String(n||'').toLowerCase();for(const [c,re] of CATKW)if(re.test(n))return c;return ''}
-function openLog(ds){
+function openLog(ds,inPlace){
  const L={mode:ds.mode||'new',name:'',spotId:ds.spot||'',spotQ:'',cat:'',catAuto:true,reaction:'',note:'',photos:[],friends:[],vis:S.me.defaultVis,hideLoc:false,date:ds.date||todayISO(),started:Date.now(),dishId:null,savedId:null,expId:null,showMiss:false,adding:false};
  if(L.mode==='revisit'){const d=dish(ds.id);L.dishId=d.id;L.name=d.name;L.spotId=d.spotId;L.cat=d.cat;L.catAuto=false;const p=latest(d.id);if(p)L.vis=p.vis}
  if(L.mode==='saved'){const s=S.saved.find(x=>x.id===ds.id);L.savedId=s.id;L.spotId=s.spotId;if(s.type==='dish'){L.name=s.name;L.cat=s.cat||guessCat(s.name);const ex=inDiary(s.name,s.spotId);if(ex){L.mode='revisit';L.dishId=ex.id}}}
  if(L.mode==='edit'){const e=S.exps.find(x=>x.id===ds.id),d=dish(e.dishId),v=visit(e.visitId);Object.assign(L,{expId:e.id,dishId:d.id,name:d.name,spotId:d.spotId,cat:d.cat||'',catAuto:false,reaction:e.reaction,note:e.note||'',photos:e.photos.map(p=>p.src||p.pid?{status:'ok',src:p.src||PH.src.get(p.pid),pid:p.pid}:{status:'ok',mock:p}),friends:v?[...(v.friends||[])]:[],vis:e.vis,hideLoc:!!e.hideLoc,date:e.date})}
  if(L.mode==='new'&&!ds.spot&&!ds.date&&UI.draft){Object.assign(L,UI.draft,{started:Date.now(),restored:true});UI.draft=null}
- UI.log=L;UI.form={};push({type:'log'});
+ UI.log=L;UI.form={};if(inPlace)render();else push({type:'log'});
  if(L.mode==='new'&&!L.name&&!L.restored)setTimeout(()=>{const f=$('#logName');if(f&&!('ontouchstart' in window))f.focus()},260);
 }
 function logMissing(){const L=UI.log,m=[];if(L.mode!=='revisit'){if(!L.name.trim())m.push('dish name');if(!L.spotId)m.push('food spot')}if(!L.reaction)m.push('how it was');return m}
@@ -2253,21 +2317,20 @@ function passportHTML(G){
    return seg+`<div class="ppane">${body}</div>`})():''}
   <p class="tiny" style="margin-top:14px;opacity:.8;text-align:center">New cities and countries get a stamp the first time you log a dish there.</p></div>`;
 }
+/* slide the highlight to a button, starting from wherever it is now */
+function slideSeg(seg,btn,from){
+ const old=seg.querySelector('.segthumb');if(old)old.remove();seg.classList.remove('sliding');if(REDUCE())return;
+ const bg=getComputedStyle(btn).backgroundColor,sr=seg.getBoundingClientRect(),own=btn.offsetParent===seg,to={left:btn.offsetLeft-(own?0:seg.offsetLeft),top:btn.offsetTop-(own?0:seg.offsetTop),width:btn.offsetWidth,height:btn.offsetHeight};
+ const th=document.createElement('i');th.className='segthumb';th.style.cssText=`background:${bg};width:${to.width}px;height:${to.height}px`;
+ seg.classList.add('sliding');seg.prepend(th);
+ th.animate([{transform:`translate(${from.left-sr.left}px,${to.top}px)`,width:from.width+'px'},{transform:`translate(${to.left}px,${to.top}px)`,width:to.width+'px'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'}).onfinish=()=>{if(th.isConnected){th.remove();seg.classList.remove('sliding')}};
+}
 /* switch tabs in place: slide the highlight, cross-fade the content, keep the scroll position */
 function swapPane(btn,sel,html){
- const seg=btn.parentElement,box=btn.closest('.ovb'),pane=box.querySelector(sel),was=seg.querySelector('.on'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const seg=btn.parentElement,box=btn.closest('.ovb,.main'),pane=box.querySelector(sel),was=seg.querySelector('.on'),reduce=REDUCE();
  const tpl=document.createElement('template');tpl.innerHTML=html;const next=document.createElement('div');next.append(...tpl.content.querySelector(sel).childNodes);
  const dir=[...seg.children].indexOf(btn)>[...seg.children].indexOf(was)?1:-1,ease='cubic-bezier(.2,.8,.2,1)',top=box.scrollTop,h0=pane.offsetHeight;
- // highlight, starting from wherever it is now
- const old=seg.querySelector('.segthumb'),from=(old||was).getBoundingClientRect();if(old)old.remove();
- was.classList.remove('on');seg.classList.remove('sliding');btn.classList.add('on');
- if(!reduce){
-  const cs=getComputedStyle(btn),sr=seg.getBoundingClientRect(),to={left:btn.offsetLeft-seg.offsetLeft,top:btn.offsetTop-seg.offsetTop,width:btn.offsetWidth,height:btn.offsetHeight};
-  if(btn.offsetParent===seg){to.left=btn.offsetLeft;to.top=btn.offsetTop}
-  const th=document.createElement('i');th.className='segthumb';th.style.cssText=`background:${btn.dataset.a==='gameTab'?'#95E329':'#fff'};width:${to.width}px;height:${to.height}px`;
-  seg.classList.add('sliding');seg.prepend(th);
-  th.animate([{transform:`translate(${from.left-sr.left}px,${to.top}px)`,width:from.width+'px'},{transform:`translate(${to.left}px,${to.top}px)`,width:to.width+'px'}],{duration:300,easing:ease,fill:'both'}).onfinish=()=>{if(th.isConnected){th.remove();seg.classList.remove('sliding')}};
- }
+ const from=(seg.querySelector('.segthumb')||was).getBoundingClientRect();was.classList.remove('on');btn.classList.add('on');slideSeg(seg,btn,from);
  // content
  pane.querySelectorAll(':scope > .paneout').forEach(x=>x.remove());
  const cur=pane.querySelector(':scope > .panein'),op=cur?+getComputedStyle(cur).opacity:1,out=document.createElement('div');out.className='paneout';out.append(...pane.childNodes);
@@ -2444,15 +2507,15 @@ function showSplash(){const el=document.createElement('div');el.className='splas
 /* ============ Onboarding ============ */
 function obHTML(){
  const f=UI.form;
- if(UI.ob===0)return `<div class="ob ob0">${orbitHTML()}<div class="obtxt"><h1 class="obh">Your food.<br>Your memories.</h1><p class="obp">Keep every dish you love and find what to try next.</p></div>
+ if(UI.ob===0)return `<div class="ob ob0" data-k="ob0">${orbitHTML()}<div class="obtxt"><h1 class="obh">Your food.<br>Your memories.</h1><p class="obp">Keep every dish you love and find what to try next.</p></div>
  <button class="btn pri full obgo" data-a="ob" data-v="1">Start my Dishlog</button><button class="btn full obalt" style="margin-top:8px" data-a="ob" data-v="1">Continue with Google</button><p class="tiny muted" style="text-align:center;margin-top:12px">Prototype: no real account is created. Everything stays in this browser.</p></div>`;
- if(UI.ob===1)return `<div class="ob"><button class="icon" data-a="ob" data-v="0">${ic('back')}</button><h1 style="margin-top:18px">Who's eating?</h1><p class="muted" style="margin-top:6px">Pick a character and a name. Friends find you by your username.</p>
+ if(UI.ob===1)return `<div class="ob" data-k="ob1"><button class="icon" data-a="ob" data-v="0">${ic('back')}</button><h1 style="margin-top:18px">Who's eating?</h1><p class="muted" style="margin-top:6px">Pick a character and a name. Friends find you by your username.</p>
  <div class="avpick" style="margin-top:14px">${AVS.map((_,i)=>`<button class="${(f.o_av??11)===i?'on':''}" data-a="oAv" data-v="${i}" aria-label="Character ${i+1}" style="${(f.o_av??11)===i?'border-color:var(--lime)':''}">${avatar({name:'',av:i})}</button>`).join('')}</div>
  <div class="label">Your name</div><input class="field" data-f="o_name" value="${esc(f.o_name||'')}" placeholder="e.g. Sufia">
  <div class="label">Username</div><input class="field" data-f="o_user" value="${esc(f.o_user||'')}" placeholder="e.g. sufia.eats" autocapitalize="off">
  <div class="label">Home city</div><select class="field" data-f="o_city">${CITYLIST.map(c=>`<option ${(f.o_city||'Mumbai')===c?'selected':''}>${c}</option>`).join('')}</select>
  ${f.err?`<p class="small" style="color:#B23A22;margin-top:10px">${esc(f.err)}</p>`:''}<div style="flex:1"></div><button class="btn dark full" style="margin-top:20px" data-a="ob1">Continue</button></div>`;
- return `<div class="ob"><button class="icon" data-a="ob" data-v="1">${ic('back')}</button><h1 style="margin-top:18px">Your diary is yours</h1><p class="muted" style="margin-top:6px">You can change all of this later in Profile.</p>
+ return `<div class="ob" data-k="ob2"><button class="icon" data-a="ob" data-v="1">${ic('back')}</button><h1 style="margin-top:18px">Your diary is yours</h1><p class="muted" style="margin-top:6px">You can change all of this later in Profile.</p>
  <div class="label">Profile type</div>
  <button class="opt-row ${(f.o_type||'private')==='private'?'on':''}" data-a="oType" data-v="private"><span class="oi">${ic('lock')}</span><div class="grow"><div style="font-weight:600">Private <span class="pill grn" style="margin-left:4px">Recommended</span></div><div class="tiny muted">People ask to connect before seeing anything you share.</div></div></button>
  <button class="opt-row ${f.o_type==='public'?'on':''}" data-a="oType" data-v="public"><span class="oi">${ic('globe')}</span><div class="grow"><div style="font-weight:600">Public</div><div class="tiny muted">Anyone can follow you and see memories you mark Everyone.</div></div></button>
@@ -2473,11 +2536,12 @@ function pop(){const o=UI.stack.pop();if(o&&o.type==='search')rememberSearch();h
 function rememberSearch(){const q=UI.search.q.trim();if(q.length>1){S.recentQ=[q,...(S.recentQ||[]).filter(x=>x.toLowerCase()!==q.toLowerCase())].slice(0,5);save()}}
 function logDirty(){const L=UI.log;return L&&(L.mode==='new'&&(L.name||L.spotId)||L.photos.length||L.note||L.reaction)&&L.mode!=='edit'?true:(L&&L.mode==='edit')}
 function requestBack(){const o=UI.stack[UI.stack.length-1];if(!o)return;if(o.type==='log'&&logDirty()){UI.modal={type:'leaveLog'};return render()}if(o.type==='log')UI.log=null;pop()}
-window.addEventListener('popstate',()=>{if(UI.skip>0){UI.skip--;return}UI.hist=Math.max(0,(UI.hist||0)-1);if(UI.modal){UI.modal=null;histAdd();return render()}if(!UI.stack.length)return;const o=UI.stack[UI.stack.length-1];if(o.type==='log'&&logDirty()){histAdd();UI.modal={type:'leaveLog'};return render()}if(o.type==='log')UI.log=null;if(o.type==='search')rememberSearch();UI.stack.pop();render()});
+window.addEventListener('popstate',ev=>{if(UI.skip>0){UI.skip--;return}UI.still=!!ev.hasUAVisualTransition;queueMicrotask(()=>UI.still=false); /* a swipe back is already animated by the phone */
+ UI.hist=Math.max(0,(UI.hist||0)-1);if(UI.modal){UI.modal=null;histAdd();return render()}if(!UI.stack.length)return;const o=UI.stack[UI.stack.length-1];if(o.type==='log'&&logDirty()){histAdd();UI.modal={type:'leaveLog'};return render()}if(o.type==='log')UI.log=null;if(o.type==='search')rememberSearch();UI.stack.pop();render()});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(UI.modal){UI.modal=null;render()}else if(UI.stack.length)requestBack();return}
- if(ev.key==='Tab'){const box=document.querySelector('.modal')||[...document.querySelectorAll('.ov')].pop();if(!box)return;const f=[...box.querySelectorAll('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])')].filter(e=>!e.disabled&&e.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus()}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus()}else if(!box.contains(document.activeElement)){ev.preventDefault();first.focus()}}});
+ if(ev.key==='Tab'){const box=document.querySelector('.modal')||[...document.querySelectorAll('.ov:not(.leave)')].pop();if(!box)return;const f=[...box.querySelectorAll('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])')].filter(e=>!e.disabled&&e.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus()}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus()}else if(!box.contains(document.activeElement)){ev.preventDefault();first.focus()}}});
 const A={
- tab:ds=>{UI.tab=ds.t;UI.calPick=false;histDrop(UI.stack.length);UI.stack=[];render();$('.main').scrollTop=0},
+ tab:ds=>{const again=UI.tab===ds.t;UI.tab=ds.t;UI.calPick=false;histDrop(UI.stack.length);UI.stack=[];render();if(again)$('.main').scrollTo({top:0,behavior:REDUCE()?'auto':'smooth'})},
  view:ds=>{UI.view=ds.v;UI.calPick=false;render()},
  calStep:ds=>{const[y,m]=calShown().split('-').map(Number),d=new Date(y,m-1+(+ds.v),1),R=calRange(),v=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;UI.calM=v<R.min?R.min:v>R.max?R.max:v;UI.calPick=false;render()},
  calPick:()=>{UI.calM=calShown();UI.calPick=!UI.calPick;render();if(!UI.calPick)$('.calt').focus({preventScroll:true})},
@@ -2502,12 +2566,12 @@ const A={
  back:()=>requestBack(),
  keepDraft:()=>{const L=UI.log;UI.draft={...L,photos:L.photos.filter(p=>p.status==='ok')};UI.log=null;UI.modal=null;pop();toast('Draft kept. Tap + to pick up where you left off.')},
  discardLog:()=>{UI.log=null;UI.modal=null;pop()},
- clearDraft:()=>{UI.log=null;UI.stack.pop();UI.hist&&histDrop(1);openLog({mode:'new'})},
+ clearDraft:()=>openLog({mode:'new'},true),
  scrim:(ds,el,ev)=>{if(ev.target===el){UI.modal=null;render()}},
  closeModal:()=>{UI.modal=null;render()},
  passTab:(ds,el)=>{if(UI.passTab===ds.v||el.classList.contains('on'))return;UI.passTab=ds.v;swapPane(el,'.ppane',passportHTML(game()));stampSoon(260)},
  openGame:ds=>{push({type:'game',id:ds.v||'badges'});},
- gameTab:(ds,el)=>{const o=UI.stack[UI.stack.length-1];if(o&&o.type==='game'&&o.id!==ds.v){o.id=ds.v;swapPane(el,'.gpane',gameOv(ds.v)[1]);UI.tx.topSig='game:'+ds.v;stampSoon(260)}},
+ gameTab:(ds,el)=>{const o=UI.stack[UI.stack.length-1];if(o&&o.type==='game'&&o.id!==ds.v){o.id=ds.v;swapPane(el,'.gpane',gameOv(ds.v)[1]);stampSoon(260)}},
  badgeInfo:ds=>{const b=game().badges.find(x=>x.id===ds.id);if(b)toast(b.e+' '+b.t+': '+(b.done?'unlocked! ':'')+b.d+(b.done?'':' ('+b.c+'/'+b.g+')'))},
  rewardSee:()=>{UI.modal=null;const o=UI.stack[UI.stack.length-1];if(o&&o.type==='game'){o.id='badges';render()}else push({type:'game',id:'badges'})},
  modalOk:()=>{const f=UI.modal.onOk;UI.modal=null;f&&f();save();render()},
@@ -2628,7 +2692,7 @@ const A={
  pickAv:ds=>{UI.form.p_av=+ds.v;render()},
  obDone:()=>{const f=UI.form,me={name:f.o_name.trim(),username:f.o_user,avatar:f.o_av??11,bio:'',city:f.o_city||'Mumbai',profileType:f.o_type||'private',defaultVis:f.o_vis||'private'};S=f.o_sample===false?emptyState(me):sample(me);resetUI();save();render();toast(f.o_sample===false?'Welcome! Log your first dish with the + button.':'Welcome! Sample memories loaded.')}
 };
-function resetUI(){Object.assign(UI,{calM:'',calPick:false,tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',showFilters:false,stack:[],modal:null,mapCity:'',mapAll:false,disc:'following',savedSeg:'want',search:{q:'',scope:'all',react:'',fav:false,cuisine:'',city:''},log:null,form:{},ob:0})}
+function resetUI(){Object.assign(UI,{scr:{},calM:'',calPick:false,tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',showFilters:false,stack:[],modal:null,mapCity:'',mapAll:false,disc:'following',savedSeg:'want',search:{q:'',scope:'all',react:'',fav:false,cuisine:'',city:''},log:null,form:{},ob:0})}
 function cleanVisits(){S.visits=S.visits.filter(v=>S.exps.some(e=>e.visitId===v.id))}
 function removeDish(id){S.exps=S.exps.filter(e=>e.dishId!==id);S.dishes=S.dishes.filter(d=>d.id!==id);S.collections.forEach(c=>c.items=c.items.filter(it=>!(it.t==='dish'&&it.id===id)));S.saved.forEach(s=>{if(s.dishId===id){s.status='want';delete s.dishId;delete s.triedOn}});cleanVisits()}
 const timers={};
