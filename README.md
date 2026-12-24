@@ -79,7 +79,7 @@ See what friends shared, or swipe through Explore: left to skip, right to save i
 
 ### A quiet game layer
 
-Three small tiles on the Diary: dishes, a weekly (not daily) streak and your level. Tap the level for Awards, a sheet of postage-stamp badges, plus the passport, quests and league.
+Three small tiles on the Diary: dishes, a weekly (not daily) streak and your level. Tap the level for Awards, a sheet of postage-stamp badges, plus the passport, quests and league. In the passport every country and city has its own illustrated stamp (the Taj Mahal for India, the Gateway of India for Mumbai), pressed in once, the first time you see it after unlocking it.
 
 <p align="center"><img src="screenshots/09-level-card.png" width="260" alt="Tiles for dishes, a 3-week streak and level 5">
 <img src="screenshots/14-awards.png" width="260" alt="Awards: badges as postage stamps"></p>
@@ -88,5 +88,6 @@ Three small tiles on the Diary: dishes, a weekly (not daily) streak and your lev
 
 - `index.html`: the whole app (HTML, CSS, JS)
 - `img/mango.svg`, `img/jalebi.svg`: splash illustrations
+- `stamp-art.js`: the passport stamp illustrations, one per country and city
 - `food-art.js`: source for the dish illustrations (already inlined in `index.html`)
 - `screenshots/`: images used in this README
