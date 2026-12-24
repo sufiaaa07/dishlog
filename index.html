@@ -596,9 +596,6 @@ h1.big{font-size:40px;line-height:.95;text-transform:uppercase;margin:0;letter-s
 .sharecard{background:#111}
 @media (max-width:380px){h1.big{font-size:34px}.bnt b{font-size:22px}.blobwrap{width:170px;height:170px}}
 /* ===== Awards: sticker badges (artwork in award-art.js) ===== */
-.awards{text-align:center;margin:18px 0 4px}
-.awards h2{font-size:40px;line-height:1;letter-spacing:-.03em}
-.awards p{font-size:13.5px;color:var(--ink2);margin-top:6px}
 .bgrid{gap:10px 6px;margin:16px -6px 12px}
 .phone{--aw0:#D3DAD2;--aw1:#59615B;--aw2:#B3BCB3;--aw3:#959E96;--aw4:#F4F6F2;--aw5:#1F9D4D}
 .phone.dk{--aw0:#2B322F;--aw1:#A6AEA8;--aw2:#454D49;--aw3:#626B65;--aw4:#7C857F;--aw5:#95E329}
@@ -623,7 +620,7 @@ h1.big{font-size:40px;line-height:.95;text-transform:uppercase;margin:0;letter-s
 .phone{--glb:radial-gradient(130% 100% at 25% 0%,#8EEBAE 0%,#2FBF63 40%,#17803D 100%);--glbs:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -8px 16px rgba(8,70,30,.35),0 12px 26px rgba(23,128,61,.32);
 --glt:linear-gradient(170deg,#FFFFFF,#ECEEF3);--gls:inset 0 1px 0 #fff,inset 0 -3px 8px rgba(20,30,60,.06),0 6px 16px rgba(20,30,60,.08);--glh:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 5px rgba(20,30,60,.08)}
 .phone.dk{--glt:linear-gradient(170deg,#272727,#151515);--gls:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -3px 8px rgba(0,0,0,.45),0 8px 18px rgba(0,0,0,.35);--glh:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 5px rgba(0,0,0,.35)}
-h1.big,.pname,.awards h2{letter-spacing:-.025em}
+h1.big,.pname{letter-spacing:-.025em}
 /* neutral glossy tiles */
 .bnt,.statg>div,.lvl,.icon,.brandpill,.dk-btn,.ng{background:var(--glt);box-shadow:var(--gls)}
 .phone.dk .ng{box-shadow:var(--gls),0 0 0 1px #262626}
@@ -689,10 +686,10 @@ h1.big,.pname,.awards h2{letter-spacing:-.025em}
 @media (prefers-reduced-motion:reduce){.oring,.oup,.oup>*,.ohero{animation:none!important}}
 
 /* bubbly title font */
-h1.big,.obh,.wm,.pname,.awards h2{font-family:'Bagel Fat One',var(--fd);font-weight:400;letter-spacing:0;text-transform:uppercase}
+h1.big,.obh,.wm,.pname{font-family:'Bagel Fat One',var(--fd);font-weight:400;letter-spacing:0;text-transform:uppercase}
 h1.big{line-height:1}
 .obh{line-height:.98}
-.phone.dk h1.big,.phone.dk .obh,.phone.dk .wm,.phone.dk .pname,.phone.dk .awards h2{color:#FFF3DC}
+.phone.dk h1.big,.phone.dk .obh,.phone.dk .wm,.phone.dk .pname{color:#FFF3DC}
 
 /* ===== Passport-style sticker stamps ===== */
 .psk,.modal .psk,.bdg.psk{position:relative;display:flex;align-items:center;justify-content:center;background:#fff;border:1.6px dashed rgba(20,20,30,.55);padding:6px;transform:rotate(var(--tilt,0deg));filter:drop-shadow(0 6px 10px rgba(0,0,0,.18));color:var(--ink);aspect-ratio:1;border-radius:14px;box-shadow:none;transition:transform .15s}
@@ -2429,7 +2426,7 @@ function gameOv(tab){
  const head=`<div class="ttl">Your progress</div>`;
  let b=lvlCard(G,true,true)+streakHTML(G)+`
  <div class="seg">${[['badges','Badges '+nb],['passport','Passport'],['dare','Dare'],['league','League']].map(([k,l])=>`<button class="${t===k?'on':''}" data-a="gameTab" data-v="${k}">${l}</button>`).join('')}</div><div class="gpane">`;
- if(t==='badges')b+=`<div class="awards"><h2>Awards</h2><p>Log dishes to collect stickers · ${nb} of ${G.badges.length}</p></div><div class="bgrid">${G.badges.slice().sort((a,b)=>b.done-a.done).map(badgeHTML).join('')}</div>`;
+ if(t==='badges')b+=`<div class="lgh"><div><small>Log dishes to collect stickers</small><h2>Awards</h2></div><span class="pill">${nb} of ${G.badges.length}</span></div><div class="bgrid">${G.badges.slice().sort((a,b)=>b.done-a.done).map(badgeHTML).join('')}</div>`;
  else if(t==='passport')b+=passportHTML(G);
  else if(t==='dare')b+=dareHTML(G)+`<h2 class="xph">How you earn XP</h2><div class="xprules">${[['Log a dish',10],['Add a photo',5],['Write a note',5],['New spot',15],['New cuisine or category',10],['New city',40],['Try a saved dish',20],['Do the weekly dare',DXP],['Unlock a badge',BXP]].map(([a,x])=>`<div><b>+${x}</b><span>${a}</span></div>`).join('')}</div>`;
  else b+=leagueHTML(G);
