@@ -1078,29 +1078,9 @@ position:relative;aspect-ratio:1/1.06;margin:-26px -16px 0;border-radius:0;overf
 .bnt .tfl{position:absolute;right:11px;top:9px;width:18px;height:21px}.bnt .tfl svg{width:100%;height:100%;overflow:visible}
 .lvl .streak,.lvl .streak.risk{display:inline-flex;align-items:center;gap:5px;background:var(--tile2);color:var(--fg)}.lvl .streak svg{width:13px;height:15px}
 @media (prefers-reduced-motion:reduce){.flo1,.flo2,.spark,.skd i{animation:none!important}.spark{opacity:0}}
-/* ===== quests and league ===== */
-.qhero,.lg .chase,.qlist,.lg .league{background:var(--tile);border-radius:24px;box-shadow:var(--gsh)}
-.qhero{display:flex;align-items:center;gap:16px;padding:16px}
-.plate{position:relative;flex:none;width:136px;height:136px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 5px var(--tile2),0 0 0 6px var(--line),0 12px 28px rgba(0,0,0,.22)}
-.plate>div,.plate .ph{position:absolute;inset:0;width:100%;height:100%;border-radius:0;object-fit:cover}.qht .btn{margin-top:12px}
-.plate .pl0{filter:saturate(.75) blur(9px) brightness(.6);transform:scale(1.15)}
-.plate i{position:absolute;background:rgba(255,255,255,.34)}.plate i:nth-of-type(1){left:0;right:0;top:calc(50% - .75px);height:1.5px}.plate i:nth-of-type(2){top:0;bottom:0;left:calc(50% - .75px);width:1.5px}
-.qht{min-width:0}.lgh small{font-size:12.5px;font-weight:500;color:var(--ink2)}
-.qht h2{font-size:22px;margin:3px 0 5px;text-wrap:balance}.qht p{font-size:13px;line-height:1.35;color:var(--ink2)}
-.qxp{display:block;margin-top:8px;font-size:13px;font-weight:700;color:var(--limetx)}
-.qwhy{margin:6px 2px 14px;font-size:14px;line-height:1.4;color:var(--ink2);text-wrap:pretty}.qwhy b{color:var(--fg);font-weight:600}.qsm em{font-style:normal;font-weight:700;color:var(--limetx);white-space:nowrap}
-.qlist{margin-top:10px;padding:2px 14px}
-.qst{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 12px;padding:14px 0}
-.qst+.qst{border-top:1px solid var(--line)}
-.qsm{order:1;min-width:0}.qsm b{display:block;font:700 16px/1.2 var(--fd);letter-spacing:-.02em}.qsm span{display:block;font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:3px;text-wrap:balance}
-.qsl{order:2;display:flex}.qsl i{width:42px;height:42px;border-radius:50%;overflow:hidden;font-style:normal;flex:none;border:1.5px dashed var(--ink3)}
-.qsl i+i{margin-left:6px}.qsl i>*{width:100%;height:100%;border-radius:0;--fs:18px}.qsl .ph small{display:none}
-.qsl i.on{border:2px solid #7CC41C}.phone.dk .qsl i.on{border-color:#95E329}.qsl i.tip .ph{opacity:.5;filter:grayscale(.5)}
-.qst{grid-template-columns:auto 1fr auto}.qsl{order:0}.qgo,.qok{order:3}
-.qst:has(.qsl i:nth-child(2)){grid-template-columns:1fr auto}.qst:has(.qsl i:nth-child(2)) .qsl{order:4;grid-column:1/-1}
-.qgo{padding:0 13px;height:38px;border-radius:999px;background:var(--tile2);font-size:13px;font-weight:600;white-space:nowrap;color:var(--fg)}
-.qgo:active,.pd:active,button.lr:active{transform:scale(.97)}
-.qok{width:32px;height:32px;margin-right:4px;border-radius:50%;background:#95E329;color:#16280A;display:flex;align-items:center;justify-content:center}
+/* ===== dare and league ===== */
+.lg .chase,.lg .league{background:var(--tile);border-radius:24px;box-shadow:var(--gsh)}
+.pd:active,button.lr:active{transform:scale(.97)}
 .xph{font-size:18px;margin:20px 2px 10px}
 .xprules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px;padding:0 2px 8px}
 .xprules b{display:block;font:700 20px/1.1 var(--fd);letter-spacing:-.03em}.xprules span{display:block;font-size:12px;line-height:1.3;color:var(--ink2);margin-top:3px}
@@ -1130,8 +1110,26 @@ position:relative;aspect-ratio:1/1.06;margin:-26px -16px 0;border-radius:0;overf
 @keyframes pdUp{from{clip-path:inset(100% 0 0 round 20px)}to{clip-path:inset(0 round 20px)}}
 .fresh .lbar i{animation:barIn .7s .15s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
 @keyframes barIn{from{transform:scaleX(0)}}
-.qhero.fresh .pl1{animation:plIn .7s .1s ease-out both}
-@keyframes plIn{from{opacity:0;transform:rotate(-20deg) scale(1.1)}}
+.lgh small{font-size:12.5px;font-weight:500;color:var(--ink2)}
+.dwhy{margin:6px 2px 0;font-size:14px;line-height:1.4;color:var(--ink2);text-wrap:pretty}.dwhy b{color:var(--fg);font-weight:600}
+.dwheel{position:relative;width:min(310px,100%);margin:30px auto 0}
+.dwrim{position:relative;aspect-ratio:1;border-radius:50%;padding:11px;background:var(--tile2);box-shadow:var(--gsh),0 22px 50px rgba(0,0,0,.28)}
+.whl-d{display:block;width:100%;height:100%;border-radius:50%;will-change:transform}
+.dwpt{position:absolute;left:50%;top:-15px;width:30px;height:38px;margin-left:-15px;background:#95E329;clip-path:path('M15 38C11 29 2 23 2 13A13 13 0 0 1 28 13C28 23 19 29 15 38Z');transform-origin:50% 30%}
+.dwgo{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;color:#111;font:700 20px/1 var(--fd);letter-spacing:-.02em;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s}
+.dwgo:active{transform:scale(.94)}.spinning .dwgo{color:transparent}
+.dwtick{min-height:2.5em;margin:16px 12px 0;text-align:center;font:600 18px/1.25 var(--fd);letter-spacing:-.02em;color:var(--ink2);text-wrap:balance}.spinning .dwtick{color:var(--fg)}
+.dcard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:100%;min-height:340px;margin:12px 0 10px;padding:20px;border-radius:28px;overflow:hidden;background:#1b201d;color:#fff;text-align:left}
+.dcard>img,.dcard>.ph{position:absolute;inset:0;width:100%;height:100%;border-radius:0;object-fit:cover}
+.dcard::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(8,12,10,.05) 25%,rgba(8,12,10,.88) 88%)}
+.dcard>div:not(.ph),.dcard>em{position:relative;z-index:1}
+.dcard small{font-size:14px;font-weight:500;opacity:.85}.dcard h3{font:800 31px/1.04 var(--fd);letter-spacing:-.035em;margin:5px 0 8px;text-wrap:balance}.dcard p{font-size:14.5px;opacity:.85}
+.dcard.done h3{font-size:24px;margin-bottom:0}.dcard em{position:absolute!important;left:16px;top:16px;display:flex;align-items:center;gap:6px;padding:7px 13px 7px 10px;border-radius:99px;background:#95E329;color:#16280A;font:700 13px/1.2 var(--fu)}
+.dcard.in{animation:dcIn .6s cubic-bezier(.2,.9,.25,1.05) both}
+@keyframes dcIn{from{opacity:0;transform:perspective(900px) rotateX(-22deg) scale(.9)}}
+.dxp{margin-left:2px;opacity:.6}.dnote{text-align:center;margin-top:12px}
+.dpast{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px}.dpast button{min-width:0}.dpast .ph{width:100%;height:auto;aspect-ratio:1;border-radius:18px}
+.dpast b{display:block;margin-top:7px;font-size:12.5px;line-height:1.25;font-weight:600}.dpast span:not(.ph span){font-size:12px;color:var(--ink2)}
 </style>
 <script>(function(){function sc(cx,cy,r,n,b){let d='';for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,am=(a0+a1)/2;if(!i)d+=`M${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)}`;d+=`Q${(cx+(r+b)*Math.cos(am)).toFixed(1)} ${(cy+(r+b)*Math.sin(am)).toFixed(1)} ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)}`}return d+'Z'}
 const d=sc(50,50,33,9,13);const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='38%' cy='30%' r='75%'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#F4F7FF'/><stop offset='1' stop-color='#C9D5F2'/></radialGradient><radialGradient id='h' cx='35%' cy='28%' r='30%'><stop offset='0' stop-color='#fff' stop-opacity='.95'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><path d='${d}' fill='url(#g)'/><path d='${d}' fill='url(#h)'/></svg>`;
@@ -1974,6 +1972,7 @@ function openLog(ds,inPlace){
  if(L.mode==='saved'){const s=S.saved.find(x=>x.id===ds.id);L.savedId=s.id;L.spotId=s.spotId;if(s.type==='dish'){L.name=s.name;L.cat=s.cat||guessCat(s.name);const ex=inDiary(s.name,s.spotId);if(ex){L.mode='revisit';L.dishId=ex.id}}}
  if(L.mode==='edit'){const e=S.exps.find(x=>x.id===ds.id),d=dish(e.dishId),v=visit(e.visitId);Object.assign(L,{expId:e.id,dishId:d.id,name:d.name,spotId:d.spotId,cat:d.cat||'',catAuto:false,reaction:e.reaction,note:e.note||'',photos:e.photos.map(p=>p.src||p.pid?{status:'ok',src:p.src||PH.src.get(p.pid),pid:p.pid}:{status:'ok',mock:p}),friends:v?[...(v.friends||[])]:[],vis:e.vis,hideLoc:!!e.hideLoc,date:e.date})}
  if(L.mode==='new'&&!ds.spot&&!ds.date&&UI.draft){Object.assign(L,UI.draft,{started:Date.now(),restored:true});UI.draft=null}
+ if(ds.dare)L.dare=ds.dare;
  UI.log=L;UI.form={};if(inPlace)render();else push({type:'log'});
  if(L.mode==='new'&&!L.name&&!L.restored)setTimeout(()=>{const f=$('#logName');if(f&&!('ontouchstart' in window))f.focus()},260);
 }
@@ -1984,6 +1983,7 @@ function logOv(){
  const title={revisit:'Add a revisit',saved:'Log what you tried',edit:'Edit memory',new:'New memory'}[L.mode];
  const head=`<div class="ttl">${title}</div><span class="pill">${ic('spark',11)} ${L.date===todayISO()?'Today':L.date===yISO(1)?'Yesterday':fmtShort(L.date)}</span>`;
  let b='';
+ {const dr=L.dare&&curDare();if(dr&&dr.id===L.dare&&!dareExp(dr))b+=`<div class="note" style="margin-top:2px">${ic('spark')}<span>Your dare: <b>${dareText(dr.id).t}</b></span></div>`}
  if(L.restored)b+=`<div class="note" style="margin-top:2px">${ic('info')}<span>We kept your unsaved draft. <button data-a="clearDraft" style="font-weight:700;text-decoration:underline">Start fresh</button></span></div>`;
  if(L.mode==='revisit'){const d=dish(L.dishId),p=latest(d.id);b+=`<div class="li" style="margin-top:4px"><div class="thumb">${photoHTML(cover(d),d.cat)}</div><div class="grow"><div class="t">${esc(d.name)}</div><div class="s">${esc(spot(d.spotId).name)}</div><div class="tiny muted" style="margin-top:3px">Last time, ${fmtShort(p.date)}: ${REACT[p.reaction].e} ${REACT[p.reaction].l}</div></div></div><div class="note">${ic('info')}<span>This adds a new visit. Your earlier photos, notes and reactions stay as they are.</span></div>`}
  if(L.mode==='edit'){const n=expsOf(L.dishId).length;b+=`<div class="note" style="margin-top:2px">${ic('info')}<span>You're editing the ${fmtD(L.date)} visit.${n>1?` Your other ${n-1} visit${n>2?'s':''} stay as they are. Changing the dish name or category updates it everywhere.`:''}</span></div>`}
@@ -2067,6 +2067,7 @@ function saveLog(force){
  const v=placeVisit(d.spotId);const prevF=[...v.friends];
  L.friends.forEach(f=>{if(!v.friends.includes(f))v.friends.push(f)});
  const eid=uid('e');S.exps.push({id:eid,dishId:d.id,visitId:v.id,date,reaction:L.reaction,photos,note:L.note.trim(),vis:L.vis,hideLoc:L.hideLoc,created:Date.now()});
+ const dr=L.dare&&curDare();if(dr&&dr.id===L.dare&&!dareExp(dr))dr.exp=eid;
  notifyTags(prevF);
  const conv=[];
  S.saved.forEach(s=>{if(s.status!=='want')return;if(s.id===L.savedId||(s.type==='dish'&&s.spotId===d.spotId&&norm(s.name)===norm(d.name))||(s.type==='spot'&&s.spotId===d.spotId)){s.status='tried';s.dishId=d.id;s.triedOn=date;conv.push(s)}});
@@ -2074,7 +2075,7 @@ function saveLog(force){
  UI.log=null;UI.stack=UI.stack.filter(o=>o.type!=='log');const top=UI.stack[UI.stack.length-1];if(!(top&&top.type==='dish'&&top.id===d.id))UI.stack.push({type:'dish',id:d.id});else histDrop(1);
  UI.pop=d.id;UI.rwDelay=2400;save();render();
  if(first)celebrate();
- {const G1=game(),pe=G1.per[eid],qd=G1.quests.filter(q=>q.done&&!G0.quests.find(o=>o.id===q.id).done);const rs=(pe?pe.r.filter(x=>x[0]!=='Logged a dish'&&x[0]!=='Photo'&&x[0]!=='Note').map(x=>x[0]+'!'):[]).concat(qd.map(q=>'Quest: '+q.t));xpBurst(G1.xp-G0.xp,rs.length?rs:[n>1?'Revisit logged':'Memory saved']);const nk=G1.countryList.filter(c=>!G0.countryList.includes(c)),nc=G1.cityList.filter(c=>!G0.cityList.includes(c)),q=[];unlockStamps(nk,nc);if(nk.length)q.push([nk[0],'country']);if(nc.length)q.push([nc[0],'city']);if(q.length)setTimeout(()=>placeTickets(q,d,eid,G1),1100)}
+ {const G1=game(),pe=G1.per[eid];const rs=(pe?pe.r.filter(x=>x[0]!=='Logged a dish'&&x[0]!=='Photo'&&x[0]!=='Note').map(x=>x[0]+'!'):[]).concat(G1.dares>G0.dares?['Dare done!']:[]);xpBurst(G1.xp-G0.xp,rs.length?rs:[n>1?'Revisit logged':'Memory saved']);const nk=G1.countryList.filter(c=>!G0.countryList.includes(c)),nc=G1.cityList.filter(c=>!G0.cityList.includes(c)),q=[];unlockStamps(nk,nc);if(nk.length)q.push([nk[0],'country']);if(nc.length)q.push([nc[0],'city']);if(q.length)setTimeout(()=>placeTickets(q,d,eid,G1),1100)}
  toast(`${n>1?'Visit '+n+' added':'Saved'} · ${secs<60?secs+'s':Math.floor(secs/60)+'m '+(secs%60)+'s'}${conv.length?' · moved to Tried':''}`,{label:'Add another dish',fn:()=>openLog({mode:'new',spot:d.spotId,date})});
 }
 /* Countries and cities unlocked but not yet stamped in the passport. Each is stamped once, the first time it is seen there. */
@@ -2243,7 +2244,7 @@ const BADGES=[
  ['loyal','💛','Loyal','Visit one spot 4 times',G=>[G.maxSpot,4]],
  ['fire','🔥','On fire','Keep a 4-week streak',G=>[G.best,4]]
 ];
-const QXP=40,BXP=30;
+const DXP=100,BXP=30;
 function weekStart(iso){const d=new Date(iso+'T12:00:00');const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return d.toISOString().slice(0,10)}
 function addDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
 function game(){
@@ -2271,18 +2272,12 @@ function game(){
  G.streak=st;G.thisWeek=wk.has(cur);
  const sw=[...wk].sort();let best=0,run=0,prev='';sw.forEach(x=>{run=prev&&addDays(prev,7)===x?run+1:1;best=Math.max(best,run);prev=x});G.best=Math.max(best,st);
  G.weeks=Array.from({length:8},(_,i)=>{const k=addDays(cur,-7*(7-i));return{k,on:wk.has(k),cur:k===cur}});
- // quests (this week)
- const inW=e=>weekStart(e.date)===cur,wex=S.exps.filter(inW);
- const firstAt={};ex.forEach(e=>{const d=dish(e.dishId);if(d&&!firstAt[d.spotId])firstAt[d.spotId]=e.date});
- const newSp=Object.values(firstAt).filter(dt=>weekStart(dt)===cur).length;
- const trW=S.saved.filter(s=>s.status==='tried'&&s.triedOn&&weekStart(s.triedOn)===cur).length;
- G.quests=[['q1','🍽️','Log 3 dishes',wex.length,3],['q2','🧭','Try somewhere new',newSp,1],['q3','✅','Try something you saved',trW,1],['q4','✍️','Write 2 notes',wex.filter(e=>e.note).length,2]].map(([id,e,t,c,g])=>({id,e,t,c:Math.min(c,g),g,done:c>=g}));
- const once=new Set;G.wk={q1:wex,q2:ex.filter(e=>{const d=dish(e.dishId);if(!d||!inW(e)||firstAt[d.spotId]!==e.date||once.has(d.spotId))return false;once.add(d.spotId);return true}),q3:S.saved.filter(s=>s.status==='tried'&&s.triedOn&&weekStart(s.triedOn)===cur),q4:wex.filter(e=>e.note)};
+ const wex=S.exps.filter(e=>weekStart(e.date)===cur),dares=(S.dares||[]).filter(x=>dareExp(x));
  G.daysLeft=7-((new Date(todayISO()+'T12:00:00').getDay()+6)%7);
- xp+=G.quests.filter(q=>q.done).length*QXP;
+ G.dares=dares.length;xp+=G.dares*DXP;
  G.badges=BADGES.map(([id,e,t,d,f])=>{const[c,g]=f(G);return{id,e,t,d,c:Math.min(c,g),g,done:c>=g}});
  xp+=G.badges.filter(b=>b.done).length*BXP;
- G.weekXP=wex.reduce((a,e)=>a+(G.per[e.id]?G.per[e.id].xp:0),0)+G.quests.filter(q=>q.done).length*QXP;
+ G.weekXP=wex.reduce((a,e)=>a+(G.per[e.id]?G.per[e.id].xp:0),0)+(dares.some(x=>x.wk===cur)?DXP:0);
  G.xp=xp;let li=0;LEVELS.forEach((l,i)=>{if(xp>=l[0])li=i});
  G.lv=li+1;G.lvName=LEVELS[li][1];G.lvE=LEVELS[li][2];G.lvMin=LEVELS[li][0];G.lvMax=LEVELS[li+1]?LEVELS[li+1][0]:null;
  G.pct=G.lvMax?Math.round((xp-G.lvMin)/(G.lvMax-G.lvMin)*100):100;
@@ -2311,55 +2306,60 @@ function lvlCard(G,big,noStreak){
 }
 /* play a pane's entrance only when its numbers have changed since it was last shown */
 function firstLook(k,sig){const o=UI.looked||(UI.looked={}),f=o[k]!==sig;o[k]=sig;return f?'fresh':''}
-/* ----- Weekly quests: each one uncovers a quarter of this week's dish ----- */
-/* the week's hidden dish: something people here loved that you have never logged or saved. Kept for the week, so it doesn't change while you uncover it */
-function weekDish(all){
- const wk=weekStart(todayISO()),had=new Set(S.dishes.map(d=>norm(d.name))),old=S.weekDish,cur=old&&old.wk===wk&&S.posts.find(p=>p.id===old.id&&canSee(p));
- if(cur&&(all||old.open||!had.has(norm(cur.dish)))){if(all&&!old.open){old.open=true;save()}return cur}
- S.saved.forEach(x=>x.name&&had.add(norm(x.name)));
- const ps=S.posts.filter(p=>p.photo&&p.reaction==='loved'&&canSee(p)&&spot(p.spotId)&&!had.has(norm(p.dish))).sort((a,b)=>a.id<b.id?-1:1);
- if(!ps.length)return null;
- const p=ps[Math.round(new Date(wk+'T12:00:00Z')/6048e5)%ps.length];S.weekDish={wk,id:p.id,open:!!all};save();return p;
+/* ----- Dare of the week: spin a wheel of dishes, get a food dare, log what you ate ----- */
+const DARES=[
+ ['next','Order what the next table is having','Point if you have to.','pinkpasta'],
+ ['hands','Eat a whole meal with your hands','No spoon, no excuses.','andhrameals'],
+ ['spicy','Go one level spicier than usual','Keep something cold close by.','chicken65'],
+ ['waiter','Let the waiter choose for you','Whatever they say, you say yes.','berrypulao'],
+ ['hundred','Find something great under ₹100','The best food rarely needs a tablecloth.','vadapav'],
+ ['brinner','Have breakfast for dinner','Dosa at 9 pm counts.','dosa'],
+ ['dessert','Eat dessert first','Then decide if you still want dinner.','cheesecake'],
+ ['pink','Eat something naturally pink','Food colouring is cheating.','solkadhi'],
+ ['letter','Eat something that starts with your initial','Get creative with the name.','momos'],
+ ['street','Eat standing up at a street stall','Ask for extra of whatever they\'re famous for.','sevpuri'],
+ ['swap','Swap plates with a friend halfway','No takebacks.','pizza'],
+ ['again','Give a dish you don\'t like one more chance','Somewhere good this time.','bhejafry'],
+ ['fav','Ask a friend for their favourite dish and order it','You have to finish it before you judge them.','kheemapav'],
+ ['state','Try a dish from a state you\'ve never visited','Cheaper than the train ticket.','neerdosa'],
+ ['odd','Skip your usual drink and order the odd one','The one you always wonder about.','coldbrew'],
+ ['blind','Pick a dish with your eyes closed','Open the menu, point, order.','kunafa']
+];
+const dareText=id=>{const[k,t,l,img]=DARES.find(d=>d[0]===id)||DARES[0];return{id:k,t:k==='letter'&&/^[a-z]/i.test(S.me.name)?`Eat something that starts with ${S.me.name[0].toUpperCase()}`:t,l,img}};
+const curDare=()=>(S.dares||[]).find(x=>x.wk===weekStart(todayISO()));
+const dareExp=x=>x.exp&&S.exps.find(e=>e.id===x.exp);
+/* eight dares on the wheel each week; the other eight take their turn the week after */
+const wheelDares=()=>{const w=Math.round(new Date(weekStart(todayISO())+'T12:00:00Z')/6048e5);return DARES.filter((_,i)=>i%2===w%2)};
+function wheelSVG(){
+ const ds=wheelDares(),a=360/ds.length,h=a/2*Math.PI/180,x=150*Math.sin(h),y=150-150*Math.cos(h);
+ return `<svg class="whl-d" viewBox="0 0 300 300" aria-hidden="true"><defs><clipPath id="dwc"><path d="M150 150L${150-x} ${y}A150 150 0 0 1 ${150+x} ${y}Z"/></clipPath></defs>${ds.map((d,i)=>`<g transform="rotate(${i*a} 150 150)"><image href="img/${d[3]}.jpg" x="85" y="-4" width="130" height="130" preserveAspectRatio="xMidYMid slice" clip-path="url(#dwc)"/></g>`).join('')}${ds.map((_,i)=>`<path d="M150 150V0" transform="rotate(${(i+.5)*a} 150 150)" stroke="#fff" stroke-width="3"/>`).join('')}</svg>`;
 }
-function plateHero(G,all,done){
- const w=weekDish(all),n=G.quests.length;if(!w)return '';
- const sp=spot(w.spotId),sv=S.saved.some(x=>x.source&&x.source.postId===w.id),mine=inDiary(w.dish,w.spotId);
- const txt=all?`<h2>${esc(w.dish)}</h2><p>${esc(user(w.userId).name.split(' ')[0])} loved it at ${esc(sp.name)}, ${esc(sp.city||sp.area)}.</p>${mine?`<button class="btn sm" data-a="openDish" data-id="${mine.id}">${ic('check',15)} In your diary</button>`:sv?`<button class="btn sm" data-a="openSpot" data-id="${w.spotId}">${ic('check',15)} On your list</button>`:`<button class="btn sm pri" data-a="savePost" data-id="${w.id}">${ic('bookmark',15)} Want to try</button>`}`
-  :`<h2>${done?`${done} of ${n} uncovered`:'What should you try next?'}</h2><p>There's a dish here you've never had. Each quest uncovers a quarter of it.</p><span class="qxp">${done*QXP} of ${n*QXP} XP earned</span>`;
- return `<section class="qhero ${firstLook('quests',G.quests.map(q=>q.c).join())}">${plateHTML(G,w)}<div class="qht">${txt}</div></section>`;
+function dareHTML(G,fresh){
+ const dr=curDare(),e=dr&&dareExp(dr),D=dr&&dareText(dr.id),past=(S.dares||[]).filter(x=>x!==dr&&dareExp(x)).reverse();
+ const head=`<div class="lgh"><h2>Dare of the week</h2><span class="pill">${G.daysLeft===1?'Last day':`${G.daysLeft} days left`}</span></div>`;
+ let b;
+ if(!dr)b=`<p class="dwhy">Spin for one surprise food dare. Do it by Sunday and log the dish to win <b>${DXP} XP</b>.</p>
+ <div class="dwheel"><div class="dwrim">${wheelSVG()}<button class="dwgo" data-a="spinDare">Spin</button></div><i class="dwpt"></i></div><p class="dwtick" aria-live="off">Where will it land?</p>`;
+ else if(!e)b=`<div class="dcard ${fresh?'in':''}"><img src="img/${D.img}.jpg" alt=""><div><small>I dare you to</small><h3>${D.t}</h3><p>${D.l}</p></div></div>
+ <button class="btn pri full" data-a="openLog" data-dare="${D.id}">${ic('camera',18)} I did it, log the dish <span class="dxp">+${DXP} XP</span></button>
+ ${dr.spins<2?`<button class="btn ghost full" data-a="respinDare">Can't do this one? Spin once more</button>`:'<p class="tiny muted dnote">That was your last spin. A new wheel arrives on Monday.</p>'}`;
+ else{const d=dish(e.dishId);b=`<button class="dcard done" data-a="openDish" data-id="${d.id}">${e.photos&&e.photos.length?photoHTML(e.photos[0],d.cat):`<img src="img/${D.img}.jpg" alt="">`}<em>${ic('check',15)} Dare done, +${DXP} XP</em><div><small>${esc(d.name)}</small><h3>${D.t}</h3></div></button><p class="tiny muted dnote">A new wheel arrives on Monday.</p>`}
+ return `<section class="dare">${head}${b}${past.length?`<h2 class="xph">Dares you've done</h2><div class="dpast">${past.map(x=>{const e=dareExp(x),d=dish(e.dishId);return `<button data-a="openDish" data-id="${d.id}">${photoHTML(e.photos&&e.photos[0],d.cat)}<b>${dareText(x.id).t}</b><span>${esc(d.name)}</span></button>`}).join('')}</div>`:''}</section>`;
 }
-function plateHTML(G,w){
- const n=G.quests.length,a=360/n,stops=G.quests.map((q,i)=>{const s=i*a,m=s+a*q.c/q.g;return `#000 ${s}deg ${m}deg,transparent ${m}deg ${s+a}deg`}).join(','),mask=`conic-gradient(${stops})`;
- const done=G.quests.filter(q=>q.done).length;
- return `<div class="plate" role="img" aria-label="${done===n?esc(w.dish):`Hidden dish, ${done} of ${n} quarters uncovered`}"><div class="pl0">${photoHTML(w.photo,w.cat)}</div><div class="pl1" style="-webkit-mask-image:${mask};mask-image:${mask}">${photoHTML(w.photo,w.cat)}</div>${done===n?'':'<i></i><i></i>'}</div>`;
-}
-/* the most useful next step for a quest that isn't finished */
-function questHint(q,G){
- const log={a:'data-a="openLog"',l:'Log a dish'};
- if(q.id==='q2'){
-  const been=new Set(S.visits.map(v=>v.spotId).concat(S.saved.map(s=>s.spotId))),ps=S.posts.filter(p=>p.photo&&p.reaction==='loved'&&!(S.weekDish&&S.weekDish.id===p.id)&&!been.has(p.spotId)&&canSee(p)&&user(p.userId)&&user(p.userId).rel!=='none'&&spot(p.spotId)).sort((a,b)=>a.date<b.date?1:-1),p=ps.find(x=>spot(x.spotId).city===S.me.city)||ps[0];
-  if(p)return{t:`${esc(user(p.userId).name.split(' ')[0])} loved ${esc(spot(p.spotId).name)}`,ph:photoHTML(p.photo,p.cat),a:`data-a="openSpot" data-id="${p.spotId}"`,l:'See spot'};
-  return{...log,t:'Any spot you haven\'t logged before'};
- }
- if(q.id==='q3'){
-  const w=S.saved.filter(s=>s.status==='want'),s=w.find(x=>x.photo)||w[0];
-  if(s)return{t:`${esc(s.type==='dish'?s.name:spot(s.spotId).name)} is on your list`,ph:s.photo?photoHTML(s.photo,s.cat):'',a:`data-a="openLog" data-mode="saved" data-id="${s.id}"`,l:'I tried it'};
-  return{t:'Save a dish first, then go and try it',a:'data-a="tab" data-t="discover"',l:'Find one'};
- }
- if(q.id==='q4'){const e=G.wk.q1.find(x=>!x.note),d=e&&dish(e.dishId);if(d)return{t:`Add one to ${esc(d.name)}`,a:`data-a="editExp" data-id="${e.id}"`,l:'Write note'};return{...log,t:'One line is enough'}}
- return{...log,t:q.c?`${q.g-q.c} more to go`:'Anything you eat this week counts'};
-}
-function questsHTML(G){
- const n=G.quests.length,done=G.quests.filter(q=>q.done).length,all=done===n;
- const card=q=>{
-  const h=q.done?null:questHint(q,G),got=G.wk[q.id].slice(0,q.g).map(x=>{const d=dish(x.dishId),ph=x.photos?x.photos[0]:d&&cover(d)||x.photo;return `<i class="on">${photoHTML(ph,d?d.cat:x.cat)}</i>`});
-  const rest=Array.from({length:Math.max(0,q.g-got.length)},(_,i)=>`<i class="${h&&h.ph&&!i?'tip':''}">${h&&h.ph&&!i?h.ph:''}</i>`);
-  return `<div class="qst ${q.done?'done':''}"><div class="qsl" role="img" aria-label="${q.c} of ${q.g} done">${got.concat(rest).join('')}</div>
-  <div class="qsm"><b>${q.t}</b><span>${q.done?`Done, +${QXP} XP earned`:`<em>+${QXP} XP</em> · ${h.t}`}</span></div>
-  ${q.done?`<span class="qok">${ic('check',18)}</span>`:`<button class="qgo" ${h.a}>${h.l}</button>`}</div>`};
- return `<div class="lgh"><h2>Weekly quests</h2><span class="pill">${G.daysLeft===1?'Last day':`${G.daysLeft} days left`}</span></div><p class="qwhy">Small food challenges. Each one you finish earns <b>${QXP} XP</b>, which raises your level and helps you climb the League.</p>
- ${plateHero(G,all,done)}
- <div class="qlist">${G.quests.map(card).join('')}</div>`;
+/* the result is saved the moment the wheel starts, so leaving halfway can't earn another spin */
+function spinDare(btn){
+ const box=btn.closest('.dare'),svg=box.querySelector('.whl-d'),pt=box.querySelector('.dwpt'),tick=box.querySelector('.dwtick');
+ const ds=wheelDares(),n=ds.length,a=360/n,wk=weekStart(todayISO()),old=UI.respin,opts=ds.map((_,i)=>i).filter(i=>!old||ds[i][0]!==old.id),k=opts[Math.floor(Math.random()*opts.length)];
+ btn.disabled=true;UI.respin=null;S.dares=(S.dares||[]).filter(x=>x.wk!==wk).concat({wk,id:ds[k][0],spins:old?old.spins+1:1});save();
+ const land=()=>{if(!box.isConnected)return;const t=document.createElement('template');t.innerHTML=dareHTML(game(),true);const nx=t.content.firstChild;box.replaceWith(nx);const f=nx.querySelector('.btn.pri');if(f)f.focus({preventScroll:true});if(navigator.vibrate)navigator.vibrate([20,50,40])};
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return land();
+ box.classList.add('spinning');
+ const end=360*6-k*a+(Math.random()-.5)*a*.7,T=5200,t0=performance.now();let seen=0;
+ const step=t=>{
+  if(!box.isConnected)return;const p=Math.min(1,(t-t0)/T),r=end*(1-Math.pow(1-p,3.6));svg.style.transform=`rotate(${r}deg)`;
+  const s=Math.round(r/a);if(s!==seen){seen=s;tick.textContent=dareText(ds[((-s)%n+n)%n][0]).t;pt.animate([{transform:'rotate(-16deg)'},{transform:'none'}],{duration:130,easing:'ease-out'});if(navigator.vibrate)navigator.vibrate(6)}
+  if(p<1)requestAnimationFrame(step);else setTimeout(land,550)};
+ requestAnimationFrame(step);
 }
 const awardSVG=b=>AWARDART.svg(b.id,b.done?null:b);
 function badgeHTML(b){return `<button class="aws" data-a="badgeInfo" data-id="${b.id}" aria-label="${esc(b.t)}${b.done?', unlocked':', locked, '+b.c+' of '+b.g}">${awardSVG(b)}</button>`}
@@ -2417,21 +2417,21 @@ function leagueHTML(G){
  const pod=(r,i)=>{const[t,a]=tap(r);return `<${t} class="pd p${i+1} ${r.me?'mine':''}" ${a} aria-label="${i+1}. ${nm(r)}, ${r.xp} XP">${i?'':CROWN}${avatar(r.u)}<b class="pdn ell">${nm(r)}</b><span class="pdb">${shot(r)}<em>${i+1}</em><small>${r.xp} XP</small></span></${t}>`};
  const row=(r,i)=>{const[t,a]=tap(r);return `<${t} class="lr ${r.me?'mine':''}" ${a}><span class="lrk">${i+1}</span>${avatar(r.u,'sm')}<span class="lrm"><span><b class="ell">${nm(r)}</b><em>${r.xp} XP</em></span><span class="lbar"><i style="width:${Math.round(r.xp/max*100)}%"></i></span></span></${t}>`};
  const gap=up?up.xp-me.xp+1:0;
- const chase=up?`<div class="chase"><div class="chd">${avatar(me.u,'sm')}<div class="chm"><b>${gap} XP to pass ${nm(up)}</b><span>${gap<=10?'One dish would do it.':gap<=20?'One dish with a photo and a note would do it.':gap<=QXP?'Finishing one quest would do it.':`About ${Math.ceil(gap/QXP)} quests would do it.`}</span></div>${avatar(up.u,'sm')}</div><div class="lbar"><i style="width:${Math.round(me.xp/(up.xp+1)*100)}%"></i></div><div class="chb"><button class="btn pri" data-a="openLog">${ic('plus',17)} Log a dish</button><button class="btn" data-a="leagueQuests">See quests</button></div></div>`
+ const chase=up?`<div class="chase"><div class="chd">${avatar(me.u,'sm')}<div class="chm"><b>${gap} XP to pass ${nm(up)}</b><span>${gap<=10?'One dish would do it.':gap<=20?'One dish with a photo and a note would do it.':gap<=DXP&&!(curDare()&&dareExp(curDare()))?'This week\'s dare would do it.':`About ${Math.ceil(gap/20)} dishes with a photo and a note would do it.`}</span></div>${avatar(up.u,'sm')}</div><div class="lbar"><i style="width:${Math.round(me.xp/(up.xp+1)*100)}%"></i></div><div class="chb"><button class="btn pri" data-a="openLog">${ic('plus',17)} Log a dish</button><button class="btn" data-a="leagueDare">See the dare</button></div></div>`
   :`<div class="chase"><div class="chd">${avatar(me.u,'sm')}<div class="chm"><b>You're in the lead</b><span>${dn?`${me.xp-dn.xp} XP ahead of ${nm(dn)}.`:''} Keep logging to hold on.</span></div></div></div>`;
  return `<section class="lg ${firstLook('league',rows.map(r=>r.xp).join())}"><div class="lgh"><div><small>Friends league</small><h2>This week</h2></div><span class="pill">${G.daysLeft===1?'Last day':`${G.daysLeft} days left`}</span></div>
  <div class="podium">${[1,0,2].filter(i=>rows[i]).map(i=>pod(rows[i],i)).join('')}</div>${chase}
  <div class="league">${rows.slice(3).map((r,i)=>row(r,i+3)).join('')}</div>
- <p class="tiny muted">XP from logging, trying saved things and finishing quests. Only friends who share with you appear here.</p></section>`;
+ <p class="tiny muted">XP from logging, trying saved things and doing the weekly dare. Only friends who share with you appear here.</p></section>`;
 }
 function gameOv(tab){
  const G=game(),t=tab||'badges';const nb=G.badges.filter(b=>b.done).length;
  const head=`<div class="ttl">Your progress</div>`;
  let b=lvlCard(G,true,true)+streakHTML(G)+`
- <div class="seg">${[['badges','Badges '+nb],['passport','Passport'],['quests','Quests'],['league','League']].map(([k,l])=>`<button class="${t===k?'on':''}" data-a="gameTab" data-v="${k}">${l}</button>`).join('')}</div><div class="gpane">`;
+ <div class="seg">${[['badges','Badges '+nb],['passport','Passport'],['dare','Dare'],['league','League']].map(([k,l])=>`<button class="${t===k?'on':''}" data-a="gameTab" data-v="${k}">${l}</button>`).join('')}</div><div class="gpane">`;
  if(t==='badges')b+=`<div class="awards"><h2>Awards</h2><p>Log dishes to collect stickers · ${nb} of ${G.badges.length}</p></div><div class="bgrid">${G.badges.slice().sort((a,b)=>b.done-a.done).map(badgeHTML).join('')}</div>`;
  else if(t==='passport')b+=passportHTML(G);
- else if(t==='quests')b+=questsHTML(G)+`<h2 class="xph">How you earn XP</h2><div class="xprules">${[['Log a dish',10],['Add a photo',5],['Write a note',5],['New spot',15],['New cuisine or category',10],['New city',40],['Try a saved dish',20],['Finish a quest',QXP],['Unlock a badge',BXP]].map(([a,x])=>`<div><b>+${x}</b><span>${a}</span></div>`).join('')}</div>`;
+ else if(t==='dare')b+=dareHTML(G)+`<h2 class="xph">How you earn XP</h2><div class="xprules">${[['Log a dish',10],['Add a photo',5],['Write a note',5],['New spot',15],['New cuisine or category',10],['New city',40],['Try a saved dish',20],['Do the weekly dare',DXP],['Unlock a badge',BXP]].map(([a,x])=>`<div><b>+${x}</b><span>${a}</span></div>`).join('')}</div>`;
  else b+=leagueHTML(G);
  return [head,b+'</div>'];
 }
@@ -2646,7 +2646,9 @@ const A={
  scrim:(ds,el,ev)=>{if(ev.target===el){UI.modal=null;render()}},
  closeModal:()=>{UI.modal=null;render()},
  passTab:(ds,el)=>{if(UI.passTab===ds.v||el.classList.contains('on'))return;UI.passTab=ds.v;swapPane(el,'.ppane',passportHTML(game()));stampSoon(260)},
- leagueQuests:(ds,el)=>{const b=el.closest('.ovb').querySelector('[data-a=gameTab][data-v=quests]');A.gameTab(b.dataset,b)},
+ spinDare:(ds,el)=>spinDare(el),
+ respinDare:(ds,el)=>{const t=document.createElement('template'),keep=S.dares,dr=curDare();UI.respin=dr;S.dares=keep.filter(x=>x!==dr);t.innerHTML=dareHTML(game());S.dares=keep;const nx=t.content.firstChild;el.closest('.dare').replaceWith(nx);const g=nx.querySelector('.dwgo');spinDare(g)},
+ leagueDare:(ds,el)=>{const b=el.closest('.ovb').querySelector('[data-a=gameTab][data-v=dare]');A.gameTab(b.dataset,b)},
  openGame:ds=>{push({type:'game',id:ds.v||'badges'});},
  gameTab:(ds,el)=>{const o=UI.stack[UI.stack.length-1];if(o&&o.type==='game'&&o.id!==ds.v){o.id=ds.v;swapPane(el,'.gpane',gameOv(ds.v)[1]);stampSoon(260)}},
  badgeInfo:ds=>{UI.modal={type:'badge',id:ds.id};render()},
