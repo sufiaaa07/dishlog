@@ -1,4 +1,4 @@
-/* ============ Passport stamp art: one original illustration per country and city ============
+/* ============ Passport stamp art: one original illustration per country, city and cuisine ============
    Every stamp is drawn in the same 120 x 120 box, so shapes differ but sizes match.
    Scenes are drawn 120 wide and 70 tall, standing on y=70; the layout then places the scene and the name. */
 const STAMPART=(()=>{
@@ -100,6 +100,48 @@ const STAMPART=(()=>{
  const sagrada=[[30,22],[44,6],[76,6],[90,22]].map(([x,y])=>P(`M${x-7} 70Q${x-8} ${y+22} ${x} ${y}Q${x+8} ${y+22} ${x+7} 70z`,orange)+C(x,y,3,red)+L(`M${x} ${y+14}v3M${x-2} ${y+22}v3M${x+2} ${y+22}v3M${x-3} ${y+31}v3M${x+3} ${y+31}v3`,brown,1.900)).join('')+P('M52 60Q50 20 60 -6Q70 20 68 60z',cream)+L('M60 -6V-12M57 -9h6',red,2)+P('M22 70V54L60 36L98 54V70z',brown)+D(52,50,16,20,cream)+C(60,46,2.500,red)+both(D(33,56,9,14,cream));
  const watarun=P('M56 24L60 -8L64 24z',cream)+P('M50 44Q54 28 56 20H64Q66 28 70 44z',white)+P('M44 58L50 42H70L76 58z',cream)+P('M34 70L42 56H78L86 70z',white)+L('M54 30h12M51 41h18M47 49h26M43 58h34M39 65h42',red,2)+both(P('M16 70L22 26L28 70z',cream)+L('M20 46h4M18.500 56h7M17.500 64h9',red,1.800)+P('M12 70h20v-4H12z',white))+D(55,59,10,11,violet);
 
+ // ---- food scenes for cuisines ----
+ const leaf=O(60,56,56,14,green)+L('M8 56H112',"#3DB795",1.800)+row(7,24,12,x=>L(`M${x} 56l5 -7M${x} 56l5 7`,'#3DB795',1.200));
+ const plateOf=(f=white,rim=lilac)=>O(60,56,52,14,f)+O(60,55,40,9.500,rim);
+ const chilli=(x,y,t=0,f=red)=>`<g transform="translate(${x} ${y}) rotate(${t})">${P('M0 0q9 -6 22 3q-13 5 -20 3q-4 -2 -2 -6z',f)+L('M0 1q-4 -2 -4 -6',green,2.400)}</g>`;
+ const herb=(x,y,t=0)=>O(x,y,5,2.600,green,t-25)+O(x+6,y-2,5,2.600,green,t+25);
+ const lime=(x,y,r=8)=>C(x,y,r,green)+C(x,y,r*.8,cream)+[0,60,120].map(a=>`<g transform="rotate(${a} ${x} ${y})">${L(`M${x-r*.7} ${y}h${r*1.4}`,green,1.300)}</g>`).join('');
+ const prawn=(x,y,s=1,f=orange)=>`<g transform="translate(${x} ${y}) scale(${s})">${L('M-14 8Q-16 -14 4 -14Q20 -12 16 6',f,11)+L('M-9 -9l5 6M1 -14l1 8M12 -9l-5 5',cream,2)+P('M10 6l-3 13l8 -5l8 4l-2 -13z',red)+C(-14,3,1.500,navy)}</g>`;
+ const dosa=leaf+P('M14 50L92 14Q106 18 104 34L30 60Q14 60 14 50z',orange)+P('M92 14Q106 18 104 34Q96 34 92 14z',brown)+L('M30 48L88 22M40 51L94 30',cream,2)+C(76,55,9,white)+C(76,55,6.500,green)+C(97,52,9,white)+C(97,52,6.500,red);
+ const thali=leaf+P('M36 54Q40 22 60 22T84 54z',white)+row(5,46,7,(x,i)=>L(`M${x} ${36+i%2*8}l3 2`,lilac,1.800))+P('M48 28Q60 12 74 28Q78 38 70 36Q66 46 60 36Q52 42 48 28z',red)+herb(58,24)+C(24,52,9,brown)+C(24,51,6.500,orange)+C(97,52,9,brown)+C(97,51,6.500,cream)+chilli(84,30,-20)+chilli(16,34,20);
+ const platter=C(60,36,36,white)+C(60,36,31,lilac)+C(60,22,9,brown)+C(60,22,6.500,orange)+C(80,31,9,brown)+C(80,31,6.500,green)+C(40,31,9,brown)+C(40,31,6.500,cream)+P('M44 56a16 14 0 0 1 32 0q-16 9 -32 0z',white)+row(3,53,7,(x,i)=>L(`M${x} ${52-i%2*3}l3 1`,orange,1.800))+C(60,41,4,red);
+ const loaf=P('M18 62V38Q10 14 36 16H86Q110 16 102 38V62Q102 66 98 66H22Q18 66 18 62z',orange)+P('M26 60V38Q18 22 36 22H60Q74 22 68 38V60z',cream)+L('M80 24l-4 12M92 26l-4 12M94 44l-6 10',brown,3)+C(40,40,2,orange)+C(52,34,2,orange)+C(48,50,2,orange)+C(36,52,1.600,orange);
+ const pancakes=plateOf()+[52,42,32].map((y,i)=>R(26+i,y-5,68-i*2,11,orange,5.500)+R(28+i,y-5,64-i*2,4,cream,2)).join('')+P('M32 26Q60 16 88 26Q90 32 84 32V42a3 3 0 0 1 -6 0V34H50V48a3 3 0 0 1 -6 0V34Q30 34 32 26z',brown)+R(52,15,16,9,cream,2)+C(80,20,5,red)+C(88,23,4.500,violet)+herb(76,14);
+ const latte=O(56,62,46,9,white)+P('M22 20H86Q90 58 66 60H42Q18 58 22 20z',red)+L('M86 28q18 -3 16 10q-2 11 -20 11',red,6)+O(54,20,32,9.500,white)+O(54,20,28,7.500,brown)+P('M54 26Q42 20 47 15.500Q51 13.500 54 17Q57 13.500 61 15.500Q66 20 54 26z',cream)+L('M30 34q1 10 6 16',pink,3)+steam(54,6,white);
+ const puri=(x,y,f=cream)=>C(x,y,12.500,orange)+O(x,y-5,8.500,5,brown)+O(x,y-6,6.500,3.500,f)+C(x-3,y-7,1.500,red)+C(x+3,y-6,1.500,green)+L(`M${x-8} ${y+3}q3 5 8 5`,cream,1.800);
+ const chaat=plateOf(teal,sky)+puri(30,44)+puri(90,44)+puri(60,48)+puri(45,26)+puri(75,26)+L('M44 12l3 3M60 8v4M76 12l-3 3',cream,2.200);
+ const fish=plateOf()+P('M18 42Q46 12 82 36L104 20Q100 42 106 60L82 48Q46 68 18 42z',sky)+P('M18 42Q46 68 82 48L84 42Q50 48 18 42z',white)+C(33,38,3.200,white)+C(33,38,1.700,navy)+L('M44 30q6 10 0 20',teal,2.400)+row(3,54,10,x=>L(`M${x} 36q4 5 0 10`,teal,2))+P('M52 27Q62 12 72 29z',teal)+lime(98,60,7)+herb(22,58);
+ const cake=plateOf(white,pink)+P('M22 30L84 16L98 34V56H22z',pink)+P('M22 38H98V46H22z',cream)+P('M22 30L84 16Q98 20 98 34H22z',white)+row(6,28,13,x=>C(x,34,5.500,white))+C(62,16,7,red)+L('M62 9q2 -8 9 -9',green,2.400)+L('M58 14l2 -2',white,1.800)+[[40,51],[60,51],[82,51]].map(([x,y])=>C(x,y,1.800,red)).join('');
+ const biryani=P('M18 40H102Q102 68 76 70H44Q18 68 18 40z',orange)+L('M24 50q36 9 72 0',brown,2.400)+R(12,36,96,7,brown,3.500)+P('M22 37Q30 8 60 8T98 37z',cream)+row(6,34,10,(x,i)=>L(`M${x} ${30-i%3*6}l4 -3`,i%2?orange:white,2.600))+P('M58 24Q66 8 80 16Q88 26 76 32Q64 34 58 24z',brown)+L('M80 17l10 -9',white,4.500)+C(91,7,3.200,white)+O(42,24,8,6,white)+C(42,24,3.600,orange)+herb(56,14);
+ const irani=plateOf()+P('M14 48Q14 26 38 26T62 48z',orange)+R(12,46,52,6,cream,3)+R(14,51,48,8,orange,4)+L('M26 34q5 -4 10 -4',cream,2.400)+P('M72 18H102L98 62H76z',white)+P('M74 26H100L97.500 58H76.500z',brown)+L('M80 32l1.500 20',orange,2.600)+steam(88,12,white);
+ const pizza=C(60,36,36,orange)+C(60,36,30,cream)+[[48,22],[72,26],[44,44],[64,50],[80,44]].map(([x,y])=>C(x,y,6,red)+C(x-1.500,y-1.500,1.500,pink)).join('')+herb(56,35)+herb(70,37,60)+herb(36,32,90)+L('M60 6V66M34 51L86 21M34 21L86 51',orange,1.500);
+ const rice=(x,y,top)=>O(x,y+7,21,9,white)+R(x-21,y-3,42,11,white,5)+top;
+ const sushi=R(12,58,96,7,brown,2)+R(24,64,10,6,brown)+R(86,64,10,6,brown)+rice(36,48,P('M12 46Q16 28 38 30Q60 32 60 46Q36 40 12 46z',orange)+L('M24 36l5 5M34 33l5 6M45 34l5 6',cream,2.200))+R(70,30,34,27,navy,5)+O(87,30,17,8,navy)+O(87,30,14,6,white)+O(87,30,6,3,red)+C(58,18,6,green)+C(63,14,4.500,green)+L('M14 14L50 4M16 20L52 10',cream,2.600);
+ const crab=both(L('M36 48q-16 0 -20 12M38 54q-10 4 -12 14M36 42q-14 -4 -22 4',red,4)+L('M34 36Q18 32 20 20',red,5)+P('M20 24Q6 16 14 2Q18 6 18 12Q22 4 30 4Q34 18 20 24z',red))+O(60,44,31,21,red)+L('M40 40q20 -12 40 0',pink,3)+both(L('M52 26V16',red,3)+C(52,14,4.500,white)+C(52.500,14,2.200,navy))+L('M54 52q6 5 12 0',cream,2.400);
+ const mangalore=leaf+C(36,38,23,brown)+C(36,38,18,white)+C(36,38,11,sky)+L('M20 24l-4 -5M54 24l4 -5',brown,2.400)+prawn(80,36,1.350,orange)+herb(52,60)+chilli(56,62,-6);
+ const skewer=(y,t)=>`<g transform="rotate(${t} 60 ${y})">${L(`M6 ${y}H114`,cream,2.600)+R(24,y-7,17,14,brown,6)+R(42,y-6,9,12,green,3)+R(52,y-7,17,14,orange,6)+R(70,y-6,9,12,red,3)+R(80,y-7,17,14,brown,6)+L(`M28 ${y-3}h7M56 ${y-3}h7M84 ${y-3}h7`,cream,1.800)}</g>`;
+ const kebab=plateOf()+skewer(20,-8)+skewer(40,-8)+C(28,58,6,red)+lime(92,58,7);
+ const paratha=O(60,48,50,20,white)+O(60,44,42,17,orange)+O(60,42,38,14.500,cream)+[[42,40],[58,35],[76,40],[66,49],[48,48]].map(([x,y])=>O(x,y,5,2.600,orange,15)).join('')+P('M54 34l12 -3l6 6l-12 4z',white)+P('M54 34v4l6 7v-4zM60 41l12 -4v4l-12 4z',sky)+C(20,22,11,red)+C(20,21,7.500,orange)+C(100,22,11,green)+C(100,21,7.500,white)+chilli(80,58,-10,green);
+ const vadapav=plateOf()+P('M26 32Q24 8 60 8T94 32z',orange)+L('M40 18q6 -5 14 -5',cream,3)+R(22,31,76,7,green,3.500)+C(60,37,15,brown)+C(38,38,8,brown)+C(82,38,8,brown)+L('M50 32q6 -5 12 -3',orange,2.400)+P('M26 42H94Q96 58 82 58H38Q24 58 26 42z',orange)+L('M34 42q6 6 12 0t12 0t12 0t12 0',red,3.400)+chilli(92,22,-30,green);
+ const momo=(x,y)=>P(`M${x-15} ${y+9}Q${x-18} ${y-6} ${x} ${y-13}Q${x+18} ${y-6} ${x+15} ${y+9}z`,white)+L(`M${x} ${y-12}q-9 5 -10 13M${x} ${y-12}q-3 6 -3 13M${x} ${y-12}q4 6 4 13M${x} ${y-12}q10 5 11 13`,lilac,1.800);
+ const momos=steam(60,10)+momo(38,33)+momo(82,33)+momo(60,36)+R(14,42,92,24,orange,4)+R(14,42,92,5,brown,2.500)+R(14,61,92,5,brown,2.500)+row(8,25,10,x=>L(`M${x} 49v10`,brown,1.800));
+ const karahi=P('M16 32H88Q86 62 62 64H42Q18 62 16 32z',navy)+L('M14 34q-10 -2 -8 -10M90 34q10 -2 8 -10',navy,4.500)+O(52,32,36,11,red)+O(40,30,8,5,orange,-10)+O(62,34,9,5,orange,10)+O(56,27,7,3.500,orange)+L('M32 34q10 5 22 1',cream,2.400)+herb(48,24)+P('M76 66Q72 44 92 36Q114 36 114 56Q108 70 76 66z',cream)+[[88,48],[100,46],[96,58]].map(([x,y])=>O(x,y,3.500,2.200,orange)).join('');
+ const dhokla=plateOf()+[[22,38],[62,38],[42,16]].map(([x,y])=>P(`M${x} ${y}l8 -8h30l-6 8z`,cream)+R(x,y,32,16,'#F7C948',2)+C(x+8,y+7,1.600,orange)+C(x+18,y+10,1.600,orange)+C(x+25,y+5,1.600,orange)+herb(x+14,y-3)+C(x+25,y-4,1.600,brown)).join('')+chilli(88,30,-30,green);
+ const rosogolla=P('M18 36H102Q100 66 74 68H46Q20 66 18 36z',red)+O(60,36,42,12,cream)+C(42,30,13,white)+C(78,30,13,white)+C(60,24,14,white)+L('M52 18q4 -4 8 -4M34 26q3 -4 6 -4M71 26q3 -4 6 -4',lilac,2.200)+L('M30 48q30 10 60 0',cream,2.400);
+ const noodles=P('M30 30H90L82 70H38z',red)+P('M30 30L24 20H96L90 30z',white)+[[38,18],[50,12],[62,14],[74,12],[82,19]].map(([x,y],i)=>L(`M${x-8} 22q0 ${y-26} 8 ${y-24}t8 12`,i%2?orange:cream,3.600)).join('')+C(60,48,10,cream)+star(60,48,8,red)+L('M66 12L96 -6M72 15L106 0',brown,3)+C(44,20,3,green)+C(70,21,3,green);
+ const thaibowl=steam(48,8)+P('M16 34H104Q102 66 74 68H46Q18 66 16 34z',violet)+O(60,34,44,12,cream)+O(60,34,39,9.500,orange)+prawn(52,28,.8,pink)+lime(84,30,8)+chilli(62,38,-6)+herb(34,36)+L('M30 48q30 10 60 0',pink,2.400);
+ const taco=P('M16 58Q18 14 60 14T104 58z',orange)+row(7,24,12,(x,i)=>C(x,[42,27,18,14,18,27,42][i],8,[green,red,green,cream,green,red,green][i]))+P('M12 62Q16 24 58 24T104 62z',cream)+[[36,48],[54,38],[72,46],[52,54],[86,54]].map(([x,y])=>C(x,y,2.200,orange)).join('')+lime(100,18,8);
+ const wrap=`<g transform="rotate(28 60 40)">${C(50,8,8,green)+C(62,5,8,brown)+C(71,9,6,red)+R(43,10,34,34,cream,5)+C(54,20,2,orange)+C(66,17,2,orange)+P('M42 28L78 22V70Q60 76 42 70z',red)+L('M42 40L78 32M42 52L78 44M42 64L78 56',white,3)}</g>`+C(20,58,8,brown)+C(34,62,8,brown)+C(26,48,8,brown)+C(24,46,1.500,cream)+C(18,57,1.500,cream)+C(34,60,1.500,cream);
+ const salad=C(40,24,12,green)+C(60,18,14,'#3DB795')+C(82,24,12,green)+C(50,26,7,red)+C(74,28,7,red)+R(56,20,11,11,white,2)+R(32,26,10,10,white,2)+O(66,14,5,3.500,violet)+O(86,30,5,3.500,violet)+P('M16 32H104Q102 66 74 68H46Q18 66 16 32z',teal)+L('M28 46q32 10 64 0',cream,2.400);
+ const cone=P('M44 38H76L60 74z',orange)+L('M50 40L66 60M60 40L70 52M70 40L54 60M60 40L50 52',brown,1.500)+C(48,28,13,pink)+C(72,28,13,cream)+C(60,14,13,white)+R(42,33,36,7,brown,3.500)+C(60,0,4,red)+L('M54 8l3 3M64 12l3 -3M44 24l3 3M74 24l3 -2',red,2);
+ const cloche=R(14,58,92,6,white,3)+P('M20 56a40 38 0 0 1 80 0z',lilac)+L('M32 48Q34 32 48 26',white,4)+C(60,14,5,orange)+R(18,53,84,5,orange,2.500);
+ const cutlery=C(60,38,28,white)+C(60,38,20,cream)+star(60,38,13,red)+R(15,30,5,38,red,2.500)+L('M11 8V22M17.500 8V22M24 8V22M11 22q6.500 8 13 0',red,3)+R(100,34,5,34,red,2.500)+P('M99 36V12Q110 14 108 36z',red);
+
  // ---- [scene, shape, edge, sky, ground, lettering, name layout, details behind the scene] ----
  // layouts: b = inside, below the scene; t = inside, above it; s = lettering across the front, over the edge
  const COUNTRY={
@@ -161,21 +203,73 @@ const STAMPART=(()=>{
  const suitcase=L('M48 20V8H72V20',brown,5)+R(24,18,72,50,orange,8)+R(36,18,7,50,brown)+R(77,18,7,50,brown)+C(60,36,8,cream)+star(60,36,7,red)+R(50,50,20,9,sky,2)+C(34,69,3,navy)+C(86,69,3,navy);
  const globe=C(60,34,33,white)+C(60,34,30,sky)+P('M38 16Q52 8 60 14Q58 26 48 28Q46 38 36 36Q28 26 38 16zM66 34Q82 28 88 40Q82 56 70 60Q62 50 66 34zM70 8Q80 10 84 18Q76 22 70 16z',green)+`<g transform="rotate(-20 60 34)">${L('M22 40Q60 60 98 40',white,2.400)}</g>`+P('M88 22l12 -10l3 3l-7 13l8 3l-1 3l-10 -2l-5 5l-3 -1l2 -6z',red);
  const bowl=steam(60,14)+P('M22 30H98Q96 64 70 66H50Q24 64 22 30z',red)+O(60,30,38,8,cream)+L('M34 30q6 -5 12 0t12 0t12 0t12 0',orange,3)+L('M70 26L98 2M77 27L106 8',brown,3)+R(46,65,28,4,white,2)+L('M32 44q28 10 56 0',cream,2.400);
+ const CUISINE={
+  'South Indian':[dosa,'arch',orange,sky,violet,white],
+  Andhra:[thali,'burst',red,cream,cream,red,'s'],
+  Bakery:[loaf,'perf',pink,violet,red,white],
+  Brunch:[pancakes,'scallop',violet,sky,sky,violet,'s'],
+  'Café':[latte,'round',brown,cream,cream,brown,'s'],
+  Chaat:[chaat,'ticket',green,pink,violet,white],
+  Coastal:[fish,'box',teal,orange,teal,white],
+  Desserts:[cake,'flower',red,sky,sky,red,'s'],
+  Hyderabadi:[biryani,'tag',green,violet,green,white],
+  'Irani café':[`<g transform="translate(9 8) scale(.85)">${irani}</g>`,'hex',orange,green,green,red,'s'],
+  Italian:[pizza,'shield',green,sky,sky,green,'s'],
+  Japanese:[sushi,'perf',orange,pink,violet,white],
+  'Malvani seafood':[crab,'round',navy,sky,sky,navy,'s'],
+  Mangalorean:[mangalore,'oct',green,pink,pink,green,'s'],
+  Mughlai:[kebab,'arch',violet,pink,violet,cream],
+  'North Indian street food':[paratha,'box',red,violet,violet,red,'s'],
+  'Street food':[vadapav,'ticket',red,sky,red,white],
+  Tibetan:[momos,'tag',red,teal,red,cream],
+  Indian:[platter,'round',orange,sky,sky,red,'s'],
+  'North Indian':[karahi,'perf',cream,green,red,white],
+  Punjabi:[karahi,'flower',orange,cream,cream,red,'s'],
+  Gujarati:[dhokla,'scallop',red,sky,sky,red,'s'],
+  Bengali:[rosogolla,'hex',red,sky,sky,red,'s'],
+  Maharashtrian:[vadapav,'shield',orange,violet,violet,red,'s'],
+  Goan:[plateOf(white,sky)+prawn(58,30,1.500,orange)+lime(94,54,8)+herb(24,56),'burst',teal,cream,cream,teal,'s'],
+  Kerala:[mangalore,'arch',green,cream,brown,white],
+  Seafood:[crab,'box',teal,cream,teal,white],
+  Chinese:[noodles,'round',red,sky,sky,red,'s'],
+  Thai:[thaibowl,'tag',violet,cream,green,white],
+  Korean:[bibim,'scallop',navy,pink,pink,navy,'s'],
+  Vietnamese:[bowl,'oct',green,cream,cream,green,'s'],
+  Mexican:[taco,'perf',green,violet,red,white],
+  American:[burger,'box',navy,sky,red,white],
+  French:[croissant,'arch',navy,pink,navy,white],
+  Spanish:[paella,'ticket',red,cream,red,white],
+  Mediterranean:[salad,'round',teal,cream,cream,teal,'s'],
+  'Middle Eastern':[wrap,'hex',green,sky,sky,green,'s'],
+  'Fast food':[burger,'flower',orange,cream,cream,red,'s'],
+  'Ice cream':[cone,'arch',pink,sky,violet,white],
+  Healthy:[salad,'box',green,pink,green,white],
+  Pizza:[pizza,'burst',red,sky,sky,red,'s']
+ };
+ // people type cuisines themselves, so ignore case and accents, and let close relatives share a drawing
+ const plain=s=>String(s).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
+ const ALIAS={cafe:'Café',coffee:'Café',coffeeshop:'Café',irani:'Irani café',parsi:'Irani café',dessert:'Desserts',sweets:'Bengali',breakfast:'Brunch',biryani:'Hyderabadi',mughal:'Mughlai',mangalore:'Mangalorean',malvani:'Malvani seafood',fish:'Coastal',momos:'Tibetan',nepali:'Tibetan',nepalese:'Tibetan',sushi:'Japanese',marathi:'Maharashtrian',keralite:'Kerala',malayali:'Kerala',tamil:'South Indian',udupi:'South Indian',indochinese:'Chinese',asian:'Chinese',burger:'Fast food',burgers:'Fast food',lebanese:'Middle Eastern',turkish:'Middle Eastern',arabic:'Middle Eastern',arabian:'Middle Eastern',greek:'Mediterranean',vegan:'Healthy',salad:'Healthy',gelato:'Ice cream'};
+ const CUISKEY=Object.fromEntries(Object.keys(CUISINE).map(k=>[plain(k),k]));
+ const cuisine=name=>CUISINE[CUISKEY[plain(name)]||ALIAS[plain(name)]];
+ const SPAREFOOD=[bowl,cloche,cutlery];
  const SPARE=[skyline,suitcase,globe,bowl],SPAREC=[[pink,violet,green,white],[orange,sky,violet,white],[green,cream,red,white],[violet,pink,teal,white],[red,lilac,navy,white]],SPARES=['perf','box','ticket','arch','tag'];
- function spare(name){let h=7;for(const ch of name)h=(h*31+ch.codePointAt(0))>>>0;const [edge,bg,gr,ink]=SPAREC[h%5];return [SPARE[(h>>>3)%4],SPARES[(h>>>6)%5],edge,bg,gr,ink,'b','']}
+ function spare(name,kind){let h=7;for(const ch of name)h=(h*31+ch.codePointAt(0))>>>0;const [edge,bg,gr,ink]=SPAREC[h%5];return [kind==='cuisines'?SPAREFOOD[(h>>>3)%3]:SPARE[(h>>>3)%4],SPARES[(h>>>6)%5],edge,bg,gr,ink,'b','']}
 
  const xml=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
+ // a long name with a space in it goes on two lines, split as evenly as possible
+ const lines=n=>{if(n.length<=12||!n.includes(' '))return [n];const w=n.split(' ');let best;for(let i=1;i<w.length;i++){const p=[w.slice(0,i).join(' '),w.slice(i).join(' ')],l=Math.max(p[0].length,p[1].length);if(!best||l<best.l)best={l,p}}return best.p};
  let uid=0;
  function svg(name,kind){
-  const [scene,shape,edge,bg,ground,ink,lay,back]=(kind==='cities'?CITY:COUNTRY)[name]||spare(name);
+  let [scene,shape,edge,bg,ground,ink,lay='b',back='']=(kind==='cuisines'?cuisine(name):(kind==='cities'?CITY:COUNTRY)[name])||spare(name,kind);
+  const ls=lines(name.toUpperCase()),two=ls.length>1;if(two&&lay==='b'){lay='s';ink=ground}
   const s=SH[shape],id='st'+(++uid),max=lay==='s'?108:lay==='t'?s.t:s.b;
-  const size=Math.min(lay==='s'?25:21,max/(name.length*.66)),tight=name.length*.66*size>max-.5;
-  const y=lay==='t'?35:lay==='s'?98+size*.25:97+size*.36,[top,k]=lay==='t'?[38,.94]:lay==='s'?[18,.94]:s.hole?[25,.83]:[16,.96]; // a tag's scene sits lower, clear of its hole
-  const text=(extra)=>`<text x="60" y="${y.toFixed(1)}" text-anchor="middle" font-size="${size.toFixed(1)}" ${tight?`textLength="${max}" lengthAdjust="spacingAndGlyphs"`:''} ${extra}>${xml(name.toUpperCase())}</text>`;
+  const long=Math.max(...ls.map(l=>l.length)),size=Math.min(two?18:lay==='s'?25:21,max/(long*.66));
+  const y=lay==='t'?35:two?90+size*.2:lay==='s'?98+size*.25:97+size*.36,[top,k]=lay==='t'?[38,.94]:two?[14,.9]:lay==='s'?[18,.94]:s.hole?[25,.83]:[16,.96]; // a tag's scene sits lower, clear of its hole
+  const text=extra=>ls.map((l,i)=>`<text x="60" y="${(y+i*size*.98).toFixed(1)}" text-anchor="middle" font-size="${size.toFixed(1)}" ${l.length*.66*size>max-.5?`textLength="${max}" lengthAdjust="spacingAndGlyphs"`:''} ${extra}>${xml(l)}</text>`).join('');
   return `<svg class="stsvg" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="${id}"><path d="${s.i}"/></clipPath></defs>
    <path d="${s.o}" fill="${edge}"/><g clip-path="url(#${id})"><rect width="120" height="120" fill="${bg}"/><rect y="${top+70*k-1}" width="120" height="60" fill="${ground}"/><g transform="translate(${60-60*k} ${top}) scale(${k})">${back+scene}</g></g>
    ${s.hole?`<circle cx="60" cy="13" r="4" fill="${white}" stroke="${edge}" stroke-width="2"/>`:''}
    ${lay==='s'?text(`fill="${white}" stroke="${white}" stroke-width="7" stroke-linejoin="round"`):''}${text(`fill="${ink}"`)}</svg>`;
  }
- return {svg,countries:Object.keys(COUNTRY),cities:Object.keys(CITY)};
+ return {svg,countries:Object.keys(COUNTRY),cities:Object.keys(CITY),cuisines:Object.keys(CUISINE)};
 })();
