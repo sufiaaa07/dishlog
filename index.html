@@ -2164,16 +2164,12 @@ function questsHTML(G,compact){
  return `<div class="sec" style="margin-top:${compact?16:8}px"><h2>This week's quests</h2><span class="tiny muted">${done}/${G.quests.length} · resets in ${G.daysLeft}d</span></div>
  <div class="quests ${compact?'scroll':''}">${G.quests.map(q=>`<div class="quest ${q.done?'done':''}"><div class="qr">${ring(q.c,q.g,48,q.done?'#2BCB6B':'var(--lime)')}<span>${q.done?'✓':q.e}</span></div><div class="qt">${q.t}</div><div class="qs">${q.done?'Done!':q.c+' / '+q.g} · +${QXP} XP</div></div>`).join('')}</div>`;
 }
-const INKS=['#2B4FD8','#1E9B5A','#E0362C','#7A4CD9','#1BA3D6','#D9502B','#4C5FA8'];
-const SHAPES=['rect','circ','oval','rect','circ','tag'];
 const STAMPPAL=[['#2F5BEA','#E6ECFF','#1D3FB8'],['#FF4B3E','#FFE6E3','#C42A1F'],['#FFC83D','#FFF6DA','#8A6300'],['#2FBF63','#E2F7E9','#17803D'],['#FF7AB8','#FFE8F3','#C2336F'],['#FF8A3D','#FFEEDF','#B4520E'],['#8B5CF6','#EFE8FF','#5B30C2']];
 function badgeHTML(b,i=0){const k=[...b.id].reduce((a,c)=>a+c.charCodeAt(0),0)%STAMPPAL.length,[c,pale,ink]=STAMPPAL[k];return `<button class="bdg stampx ${b.done?'on':''}" style="--sc:${c};--sp:${pale};--si:${ink}" data-a="badgeInfo" data-id="${b.id}" aria-label="${esc(b.t)}${b.done?', unlocked':', locked, '+b.c+' of '+b.g}"><span class="sin"><span class="sart"><span class="bi">${b.e}</span><i class="sdots"></i></span><span class="bt">${b.t}</span>${b.done?'':`<span class="bp"><i style="width:${Math.round(b.c/b.g*100)}%"></i></span>`}</span></button>`}
-const STAMPC=['#FF4B4B','#3D6BFF','#1FA855','#FF8DC7','#FF6B2C','#8B5CF6','#C8A200'];
-function stamp(label,sub,on,i,top){const ink=INKS[i%INKS.length],sh=SHAPES[i%SHAPES.length],tilt=on?((i*37)%11)-5:0;return `<div class="psk ${sh} ${on?'on':''}" data-k="${esc(label)}" style="--ink:${ink};--tilt:${tilt}deg"><span class="pskin"><small class="ptop">${on?'✈ '+esc(top||'ARRIVAL').toUpperCase()+' ✈':'NOT YET'}</small><b class="bt">${esc(label)}</b><small class="pbot">${on?esc(sub).toUpperCase():'· · ·'}</small></span></div>`}
 function placeStamp(name,date,i,kind){const tilt=((i*37)%11)-5;return `<div class="stw" role="img" aria-label="${esc(name)}, first dish ${esc(date)}"><div class="psk art on ${freshStamps(kind).includes(name)?'fresh':''}" data-k="${esc(name)}" data-kind="${kind}" style="--ink:#fff;--tilt:${tilt}deg">${STAMPART.svg(name,kind)}</div><small aria-hidden="true">${esc(date)}</small></div>`}
 function passportHTML(G){
  const first={city:{},country:{},cuis:{}},cityCo={};S.exps.slice().sort((a,b)=>a.date<b.date?-1:1).forEach(e=>{const d=dish(e.dishId);if(!d)return;const sp=spot(d.spotId),co=countryOf(sp);if(sp.city&&!first.city[sp.city]){first.city[sp.city]=e.date;cityCo[sp.city]=co}if(co&&!first.country[co])first.country[co]=e.date;if(sp.cuisine&&!first.cuis[sp.cuisine])first.cuis[sp.cuisine]=e.date});
- const dt=d=>fmtShort(d)+' '+d.slice(2,4),row=(o,sub,off,top)=>Object.entries(o).sort((a,b)=>a[1]<b[1]?1:-1).map(([k,d],i)=>stamp(k,sub(k,d),true,i+off,top&&top(k))).join(''),places=(o,off,kind)=>Object.entries(o).sort((a,b)=>a[1]<b[1]?1:-1).map(([k,d],i)=>placeStamp(k,dt(d),i+off,kind)).join('');
+ const dt=d=>fmtShort(d)+' '+d.slice(2,4),places=(o,off,kind)=>Object.entries(o).sort((a,b)=>a[1]<b[1]?1:-1).map(([k,d],i)=>placeStamp(k,dt(d),i+off,kind)).join('');
  const nC=Object.keys(first.country).length,nCi=Object.keys(first.city).length,nCu=Object.keys(first.cuis).length,tot=nC+nCi+nCu;
  return `<div class="pass"><div class="row between"><div><div class="eyebrow" style="color:#776E66">Food passport</div><h2 style="font-size:24px">${esc(S.me.name.split(' ')[0])}'s stamps</h2></div><div class="pnum"><b>${tot}</b><small>Stamps</small></div></div>
   ${tot?'':`<p class="small" style="margin-top:12px;opacity:.85">Log a dish somewhere new and a stamp lands here.</p>`}
@@ -2181,7 +2177,7 @@ function passportHTML(G){
    const seg=`<div class="ptabs">${tabs.map(([k,l,n])=>`<button class="${tab===k?'on':''}" data-a="passTab" data-v="${k}">${l} <span>${n}</span></button>`).join('')}</div>`;
    let body='';
    if(tab==='countries')body=`<div class="stamps">${places(first.country,5,'countries')}</div>`;
-   else if(tab==='cuisines')body=`<div class="stamps">${row(first.cuis,(k,d)=>fmtShort(d),3)}</div>`;
+   else if(tab==='cuisines')body=`<div class="stamps">${places(first.cuis,3,'cuisines')}</div>`;
    else{const by={};Object.keys(first.city).forEach(c=>{const co=cityCo[c]||'Other';(by[co]=by[co]||{})[c]=first.city[c]});
     body=Object.entries(by).sort((x,y)=>Object.keys(y[1]).length-Object.keys(x[1]).length||x[0].localeCompare(y[0])).map(([co,o],gi)=>`<div class="pgroup"><div class="pgh"><b>${esc(co)}</b><span>${Object.keys(o).length} ${Object.keys(o).length===1?'City':'Cities'}</span></div><div class="stamps">${places(o,gi*2,'cities')}</div></div>`).join('')}
    return seg+body})():''}
