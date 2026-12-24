@@ -25,7 +25,7 @@ Data is sample data, stored only in your browser (localStorage, with your own ph
 
 ## Design
 
-Frosted glass over a soft, fixed backdrop: translucent tiles with a hairline edge, and real blur on the layers that float (navigation, sheets, dropdowns, messages). Lime is the one accent, used for the selected tab, the log button and progress. Heavy display headings, black or white pill buttons, and badges as collectible postage stamps. The map is a soft illustrated city that fades into the page, with your food photos as square pins, a line through the spots in the order you visited, and a list below. The intro screen has your character in the middle with dishes slowly orbiting around it. Dark mode by default, with a light mode one tap away on the sun/moon button.
+Frosted glass over a soft, fixed backdrop: translucent tiles with a hairline edge, and real blur on the layers that float (navigation, sheets, dropdowns, messages). Lime is the one accent, used for the selected tab, the log button and progress. Heavy display headings, black or white pill buttons, and badges as collectible award stickers. The map is a soft illustrated city that fades into the page, with your food photos as square pins, a line through the spots in the order you visited, and a list below. The intro screen has your character in the middle with dishes slowly orbiting around it. Dark mode by default, with a light mode one tap away on the sun/moon button.
 
 ## Screenshots
 
@@ -79,15 +79,16 @@ See what friends shared, or swipe through Explore: left to skip, right to save i
 
 ### A quiet game layer
 
-Three small tiles on the Diary: dishes, a weekly (not daily) streak and your level. Tap the level for Awards, a sheet of postage-stamp badges, plus the passport, quests and league. In the passport every country and city has its own illustrated stamp (the Taj Mahal for India, the Gateway of India for Mumbai), pressed in once, the first time you see it after unlocking it. Cuisines have food stamps in the same style.
+Three small tiles on the Diary: dishes, a weekly (not daily) streak and your level. Tap the level for Awards, a set of 18 illustrated award stickers (locked ones stay grey and show your progress round the edge), plus the passport, quests and league. In the passport every country and city has its own illustrated stamp (the Taj Mahal for India, the Gateway of India for Mumbai), pressed in once, the first time you see it after unlocking it. Cuisines have food stamps in the same style.
 
 <p align="center"><img src="screenshots/09-level-card.png" width="260" alt="Tiles for dishes, a 3-week streak and level 5">
-<img src="screenshots/14-awards.png" width="260" alt="Awards: badges as postage stamps"></p>
+<img src="screenshots/14-awards.png" width="260" alt="Awards: badges as illustrated stickers"></p>
 
 ## Files
 
 - `index.html`: the whole app (HTML, CSS, JS)
 - `img/mango.svg`, `img/jalebi.svg`: splash illustrations
 - `stamp-art.js`: the passport stamp illustrations, one per country, city and cuisine
+- `award-art.js`: the award stickers, one per badge (lettering outlined from Montserrat, SIL Open Font License)
 - `food-art.js`: source for the dish illustrations (already inlined in `index.html`)
 - `screenshots/`: images used in this README
