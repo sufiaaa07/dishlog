@@ -21,6 +21,7 @@ Data is sample data, stored only in your browser (localStorage, with your own ph
 - **Discover:** a feed from friends, a swipeable Explore deck (left to skip, right to save, tap to see who posted it), and follow requests
 - **Saved:** want to try, then tried, plus collections
 - **Game layer:** XP and levels, weekly streaks, badges, food passport, a weekly food dare, friends league
+- **Friends' profiles:** the same top as your own, then a photo grid. Tap a photo to open that dish, and scroll on through the rest
 - **Profile:** your dishes, followers and following at the top, then level, passport, league and settings as one tidy list
 - **Privacy:** private or public profile, bulk visibility, preview as a friend or a stranger, export, delete
 
