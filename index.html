@@ -382,7 +382,7 @@ h1.big{font-size:clamp(34px,11vw,46px)}
 .stamp.on{border:3px double var(--c);box-shadow:inset 0 0 0 5px #F3E9D2,inset 0 0 0 7px var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
 .stamp.on b,.stamp.on small{color:var(--c)}
 .av.sm{width:34px;height:34px;border-radius:11px}
-.rwbig{font-size:84px;line-height:1;margin:6px 0 10px;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both,wob 3s 0.6s ease-in-out infinite}
+.rwbig{font-size:64px;line-height:1;margin:6px 0 10px;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both,wob 3s 0.6s ease-in-out infinite}
 @keyframes pop{0%{transform:scale(.2) rotate(-30deg);opacity:0}100%{transform:scale(1);opacity:1}}
 .xpburst{pointer-events:none;position:absolute;left:14px;right:14px;top:calc(var(--sat) + 12px);z-index:90;background:#15110F;color:#fff;border-radius:24px;padding:12px 14px;box-shadow:0 16px 40px rgba(0,0,0,.45),inset 0 0 0 2px var(--lime);animation:dropin .45s cubic-bezier(.2,1.4,.4,1) both}
 .xpburst.out{animation:dropout .4s ease-in both}
@@ -590,7 +590,7 @@ h1.big{margin:0}
 .flo{filter:drop-shadow(0 12px 14px rgba(0,0,0,.15))}
 .wm{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#111;filter:none;text-transform:uppercase;font-size:54px;letter-spacing:-.04em}
 .loadbar{background:#EDEDEA;height:8px;left:100px;right:100px}.loadbar i{background:#111}
-.ob h1{font-size:30px;line-height:1.1}
+.ob h1{font-size:24px;line-height:1.15}
 .ob .stk{position:static!important;background:#F3F3F1;color:#111;box-shadow:none}
 .ob .field{color:#111}
 .sharecard{background:#111}
@@ -689,8 +689,9 @@ h1.big,.pname{letter-spacing:-.025em}
 /* bubbly title font */
 /* titles: small, plain and in sentence case on every screen */
 h1.big,.obh,.wm,.pname{font-family:var(--fd);font-weight:700;letter-spacing:-.035em;text-transform:none}
-h1.big,.pname{font-size:24px;line-height:1.15}
-.obh{font-size:30px;line-height:1.1}
+h1,h1.big,.pname,.modal h2,.empty h2{font-size:24px;line-height:1.15}
+.ob .obh{font-size:28px;line-height:1.12}
+.swlbl,.ctk-tag{text-transform:none;letter-spacing:0;font-weight:700}
 
 /* ===== Passport-style sticker stamps ===== */
 .psk,.modal .psk,.bdg.psk{position:relative;display:flex;align-items:center;justify-content:center;background:#fff;border:1.6px dashed rgba(20,20,30,.55);padding:6px;transform:rotate(var(--tilt,0deg));filter:drop-shadow(0 6px 10px rgba(0,0,0,.18));color:var(--ink);aspect-ratio:1;border-radius:14px;box-shadow:none;transition:transform .15s}
@@ -820,9 +821,9 @@ h1.big,.pname{font-size:24px;line-height:1.15}
 .ctk{position:relative;width:100%;max-width:310px;background:#fff;color:#111;border-radius:26px;overflow:visible;animation:ctkIn .75s cubic-bezier(.2,1.35,.4,1) both}
 .ctk-art{position:relative;height:150px;margin:8px 8px 0;border-radius:20px;overflow:hidden;background:radial-gradient(70% 60% at 50% 28%,#9BE82A,#DDF5B8)}
 .ctk-art .ctk-ph{width:100%;height:100%;object-fit:cover;display:block}
-.ctk-tag{position:absolute;left:10px;top:10px;background:#111;color:#C6F53D;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.ctk-tag{position:absolute;left:10px;top:10px;background:#111;color:#C6F53D;font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px}
 .ctk-body{padding:14px 18px 16px}
-.ctk-h{text-align:center}.ctk-city{display:block;font-family:var(--fd);font-weight:700;font-size:26px;line-height:1.1;letter-spacing:-.03em}
+.ctk-h{text-align:center}.ctk-city{display:block;font-family:var(--fd);font-weight:700;font-size:24px;line-height:1.1;letter-spacing:-.03em}
 .ctk-h span{display:block;font-size:13px;color:#777;margin-top:4px}
 .ctk-cut{position:relative;height:0;border-top:2px dashed #DADADA;margin:14px -18px}
 .ctk-cut::before,.ctk-cut::after{content:'';position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:#1b1b1b}
@@ -1121,7 +1122,7 @@ position:relative;aspect-ratio:1/1.06;margin:-26px -16px 0;border-radius:0;overf
 .dcard>img,.dcard>.ph{position:absolute;inset:0;width:100%;height:100%;border-radius:0;object-fit:cover}
 .dcard::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(8,12,10,.05) 25%,rgba(8,12,10,.88) 88%)}
 .dcard>div:not(.ph),.dcard>em{position:relative;z-index:1}
-.dcard small{font-size:14px;font-weight:500;opacity:.85}.dcard h3{font:800 31px/1.04 var(--fd);letter-spacing:-.035em;margin:5px 0 8px;text-wrap:balance}.dcard p{font-size:14.5px;opacity:.85}
+.dcard small{font-size:14px;font-weight:500;opacity:.85}.dcard h3{font:700 24px/1.12 var(--fd);letter-spacing:-.035em;margin:5px 0 8px;text-wrap:balance}.dcard p{font-size:14.5px;opacity:.85}
 .dcard.done h3{font-size:24px;margin-bottom:0}.dcard em{position:absolute!important;left:16px;top:16px;display:flex;align-items:center;gap:6px;padding:7px 13px 7px 10px;border-radius:99px;background:#95E329;color:#16280A;font:700 13px/1.2 var(--fu)}
 .dcard.in{animation:dcIn .6s cubic-bezier(.2,.9,.25,1.05) both}
 @keyframes dcIn{from{opacity:0;transform:perspective(900px) rotateX(-22deg) scale(.9)}}
@@ -1832,7 +1833,7 @@ function dishOv(d){
  <div class="row" style="gap:6px;margin-bottom:6px"><span class="pill">${CATICON[d.cat]||'🍽️'} ${d.cat||'Uncategorised'}</span>${d.fav?'<span class="pill red">♥ Favourite</span>':''}</div>
  <h1>${esc(d.name)}</h1>
  <button class="spotlink" data-a="openSpot" data-id="${s.id}" style="margin-top:6px">${ic('pin')} ${esc(s.name)} · ${esc(s.area)}, ${esc(s.city||s.country||'')}</button>
- <div class="box" style="margin-top:14px;display:flex;gap:12px;align-items:center"><div class="grow"><div class="tiny muted" style="font-weight:600">LATEST · ${fmtD(L.date).toUpperCase()}</div><div style="margin-top:4px">${rxPill(L.reaction)}</div></div><div style="text-align:right"><div class="serif" style="font-size:24px">${ex.length}×</div><div class="tiny muted">${ex.length===1?'had once':'times had'}</div></div></div>
+ <div class="box" style="margin-top:14px;display:flex;gap:12px;align-items:center"><div class="grow"><div class="tiny muted" style="font-weight:600">Latest · ${fmtD(L.date)}</div><div style="margin-top:4px">${rxPill(L.reaction)}</div></div><div style="text-align:right"><div class="serif" style="font-size:24px">${ex.length}×</div><div class="tiny muted">${ex.length===1?'had once':'times had'}</div></div></div>
  <button class="btn pri full" data-a="openLog" data-mode="revisit" data-id="${d.id}">${ic('redo')} Had it again? Add a revisit</button>
  <div class="sec"><h2>Your history</h2><span class="tiny muted">Every visit is kept</span></div><div class="hist">`;
  ex.forEach((e,i)=>{const v=visit(e.visitId),n=chron.findIndex(x=>x.id===e.id)+1;
@@ -1861,7 +1862,7 @@ function spotOv(s){
  ${st==='visited'?'':sv?`<button class="btn" data-a="removeSaved" data-id="${sv.id}">${ic('bookmark')} Saved</button>`:`<button class="btn" data-a="saveSpot" data-id="${s.id}">${ic('bookmark')} Save</button>`}</div>
  <a class="btn full" style="margin-top:8px;text-decoration:none" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name+', '+s.area+', '+s.city)}" target="_blank" rel="noopener">${ic('map')} Open in Maps</a>`;
  const dup=dupOf(s);if(dup)b+=`<div class="warn" style="margin-top:12px"><b>Looks like a duplicate</b> of ${esc(dup.name)} (${esc(dup.area)}). Merging moves all your visits there and keeps every memory.<div class="row" style="margin-top:8px"><button class="btn sm dark" data-a="mergeSpot" data-id="${s.id}" data-to="${dup.id}">Merge into ${esc(dup.name)}</button></div></div>`;
- if(ds.length)b+=`<div class="tiny muted" style="margin:16px 2px 6px;font-weight:600">HAD ONE OF THESE AGAIN?</div><div class="chips">${ds.map(d=>`<button class="chip sm" data-a="openLog" data-mode="revisit" data-id="${d.id}">${ic('redo',13)} ${esc(d.name)}</button>`).join('')}</div>`;
+ if(ds.length)b+=`<div class="tiny muted" style="margin:16px 2px 6px;font-weight:600">Had one of these again?</div><div class="chips">${ds.map(d=>`<button class="chip sm" data-a="openLog" data-mode="revisit" data-id="${d.id}">${ic('redo',13)} ${esc(d.name)}</button>`).join('')}</div>`;
  if(ds.length)b+=`<div class="sec"><h2>Dishes you've had here</h2></div><div class="grid">${ds.sort((a,b)=>cmpExp(latest(a.id),latest(b.id))).map(d=>dishCard(d)).join('')}</div>`;
  if(vs.length)b+=`<div class="sec"><h2>Your visits</h2><span class="tiny muted">${vs.length} visit${vs.length>1?'s':''}</span></div><div class="list">${vs.map(v=>{const ve=S.exps.filter(e=>e.visitId===v.id);return `<div class="box" style="margin:0"><div class="row between"><b>${fmtD(v.date)}</b>${v.friends&&v.friends.length?`<span class="tiny muted">${ic('users',12)} ${v.friends.map(f=>esc(user(f)?.name.split(' ')[0])).join(', ')}</span>`:''}</div><div class="chips wrap" style="margin:8px 0 0">${ve.map(e=>`<button class="chip sm" data-a="openDish" data-id="${e.dishId}">${REACT[e.reaction].e} ${esc(dish(e.dishId).name)}</button>`).join('')}</div></div>`}).join('')}</div>`;
  if(friendPosts.length){const by={};friendPosts.forEach(p=>{(by[p.userId]=by[p.userId]||[]).push(p)});const sum=Object.entries(by).map(([u,ps])=>{const l=ps.filter(p=>p.reaction==='loved').length;return `${esc(user(u).name.split(' ')[0])} ${l?'loved '+l+' dish'+(l>1?'es':''):'tried '+ps.length+' dish'+(ps.length>1?'es':'')} here`}).join(' · ');b+=`<div class="sec"><h2>From people you follow</h2></div><p class="small muted" style="margin:-4px 0 10px">${sum}</p>${friendPosts.map(postHTML).join('')}`}
@@ -1991,7 +1992,7 @@ function logOv(){
   const names=[...new Set(S.dishes.map(d=>d.name).concat(S.posts.map(p=>p.dish),S.saved.filter(s=>s.type==='dish').map(s=>s.name)))].sort();
   b+=`<div class="label"><label for="logName">Dish <span class="req">*</span></label></div><div class="${mc('dish name')}"><input class="field" id="logName" data-lf="name" list="dishNames" placeholder="e.g. Butter chicken, Filter coffee" value="${esc(L.name)}" autocomplete="off"><datalist id="dishNames">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
   <div class="label"><span>Food spot <span class="req">*</span></span></div><div class="${mc('food spot')}">${L.mode==='edit'&&expsOf(L.dishId).length>1?`<div class="picked"><span style="color:var(--accent)">${ic('pin')}</span><div class="grow"><div style="font-weight:600">${esc(spot(L.spotId).name)}</div><div class="tiny muted">The place is shared by all visits of this dish</div></div></div>`:logSpotHTML()}</div>`;
-  if(L.mode==='new'&&L.spotId){const had=dishesAt(L.spotId);if(had.length)b+=`<div class="tiny muted" style="margin:10px 2px 6px;font-weight:600">HAD ONE OF THESE AGAIN?</div><div class="chips">${had.map(d=>`<button class="chip sm" data-a="toRevisit" data-id="${d.id}">${ic('redo',13)} ${esc(d.name)}</button>`).join('')}</div>`}
+  if(L.mode==='new'&&L.spotId){const had=dishesAt(L.spotId);if(had.length)b+=`<div class="tiny muted" style="margin:10px 2px 6px;font-weight:600">Had one of these again?</div><div class="chips">${had.map(d=>`<button class="chip sm" data-a="toRevisit" data-id="${d.id}">${ic('redo',13)} ${esc(d.name)}</button>`).join('')}</div>`}
   b+=`<div class="label"><span>Category</span><span class="opt">${L.catAuto&&L.cat?'suggested · ':''}optional</span></div><div class="chips wrap" id="logCats">${logCatsHTML()}</div>`;
  }
  b+=`<div class="label"><span>How was it? <span class="req">*</span></span></div><div class="rxs ${mc('how it was')}" role="radiogroup" aria-label="How was it?">${Object.entries(REACT).map(([k,r])=>`<button class="rx ${k} ${L.reaction===k?'on':''}" role="radio" aria-checked="${L.reaction===k}" data-a="logReact" data-v="${k}"><b aria-hidden="true">${r.e}</b>${r.l}</button>`).join('')}</div>
@@ -2033,7 +2034,7 @@ function spotSugHTML(){
  if(!t){const recent=[...new Set(S.visits.slice().sort((a,b)=>a.date<b.date?1:-1).map(v=>v.spotId))].slice(0,4);list=recent.map(spot)}
  else list=allSpots().filter(s=>(s.name+' '+s.area+' '+s.city+' '+s.cuisine).toLowerCase().includes(t)).sort((a,b)=>(spotStatus(b.id)?1:0)-(spotStatus(a.id)?1:0)).slice(0,6);
  const exact=list.some(s=>s.name.toLowerCase()===t);
- return `<div class="sug">${!t&&list.length?'<div class="tiny muted" style="padding:8px 12px 0;font-weight:600">RECENT</div>':''}${list.map(s=>{const st=spotStatus(s.id);return `<button data-a="pickSpot" data-id="${s.id}"><span style="color:var(--ink3)">${ic('pin',16)}</span><div class="grow"><div style="font-weight:600;font-size:14px">${esc(s.name)}</div><div class="tiny muted">${esc(s.area)}, ${esc(s.city||s.country||'')} · ${esc(s.cuisine)}</div></div>${st?`<span class="pill ${st==='visited'?'grn':'amb'}">${st==='visited'?'Visited':'Saved'}</span>`:''}</button>`}).join('')}
+ return `<div class="sug">${!t&&list.length?'<div class="tiny muted" style="padding:8px 12px 0;font-weight:600">Recent</div>':''}${list.map(s=>{const st=spotStatus(s.id);return `<button data-a="pickSpot" data-id="${s.id}"><span style="color:var(--ink3)">${ic('pin',16)}</span><div class="grow"><div style="font-weight:600;font-size:14px">${esc(s.name)}</div><div class="tiny muted">${esc(s.area)}, ${esc(s.city||s.country||'')} · ${esc(s.cuisine)}</div></div>${st?`<span class="pill ${st==='visited'?'grn':'amb'}">${st==='visited'?'Visited':'Saved'}</span>`:''}</button>`}).join('')}
  ${t&&!exact?`<button data-a="startAdd"><span style="color:var(--accent)">${ic('plus',16)}</span><div class="grow"><div style="font-weight:600;font-size:14px">Add “${esc(L.spotQ.trim())}”</div><div class="tiny muted">Can't find it? Add it yourself.</div></div></button>`:''}
  ${t&&!list.length?'':''}</div>`;
 }
@@ -2361,7 +2362,7 @@ function spinDare(btn){
 }
 const awardSVG=b=>AWARDART.svg(b.id,b.done?null:b);
 function badgeHTML(b){return `<button class="aws" data-a="badgeInfo" data-id="${b.id}" aria-label="${esc(b.t)}${b.done?', unlocked':', locked, '+b.c+' of '+b.g}">${awardSVG(b)}</button>`}
-function badgeModal(M){const b=game().badges.find(x=>x.id===M.id);return `<div style="text-align:center"><div class="awbig">${awardSVG(b)}</div><h2 style="font-size:28px">${esc(b.t)}</h2><p class="muted">${esc(b.d)}</p><p class="small" style="margin-top:6px;font-weight:600">${b.done?`Unlocked · +${BXP} XP`:`${b.c} of ${b.g} so far · +${BXP} XP when you get it`}</p><button class="btn full" style="margin-top:18px" data-a="closeModal">Close</button></div>`}
+function badgeModal(M){const b=game().badges.find(x=>x.id===M.id);return `<div style="text-align:center"><div class="awbig">${awardSVG(b)}</div><h2>${esc(b.t)}</h2><p class="muted">${esc(b.d)}</p><p class="small" style="margin-top:6px;font-weight:600">${b.done?`Unlocked · +${BXP} XP`:`${b.c} of ${b.g} so far · +${BXP} XP when you get it`}</p><button class="btn full" style="margin-top:18px" data-a="closeModal">Close</button></div>`}
 function placeStamp(name,date,i,kind){const tilt=((i*37)%11)-5;return `<div class="stw" role="img" aria-label="${esc(name)}, first dish ${esc(date)}"><div class="psk art on ${freshStamps(kind).includes(name)?'fresh':''}" data-k="${esc(name)}" data-kind="${kind}" style="--ink:#fff;--tilt:${tilt}deg">${STAMPART.svg(name,kind)}</div><small aria-hidden="true">${esc(date)}</small></div>`}
 function passportHTML(G){
  const first={city:{},country:{},cuis:{}},cityCo={};S.exps.slice().sort((a,b)=>a.date<b.date?-1:1).forEach(e=>{const d=dish(e.dishId);if(!d)return;const sp=spot(d.spotId),co=countryOf(sp);if(sp.city&&!first.city[sp.city]){first.city[sp.city]=e.date;cityCo[sp.city]=co}if(co&&!first.country[co])first.country[co]=e.date;if(sp.cuisine&&!first.cuis[sp.cuisine])first.cuis[sp.cuisine]=e.date});
@@ -2445,8 +2446,8 @@ function checkRewards(){
 }
 function rewardModal(M){
  const G=game(),bs=M.badges.map(id=>G.badges.find(b=>b.id===id)).filter(Boolean);
- const top=M.up?`<div class="rwbig">${G.lvE}</div><div class="stk lime" style="position:static;display:inline-block;margin-bottom:8px">Level up!</div><h2 style="font-size:30px">You're a ${G.lvName}</h2><p class="muted small">Level ${G.lv} · ${G.xp} XP${G.lvMax?' · '+(G.lvMax-G.xp)+' XP to '+LEVELS[G.lv][1]:''}</p>`
-  :`<div class="awbig new">${awardSVG(bs[0])}</div><div class="stk lime" style="position:static;display:inline-block;margin-bottom:8px">Badge unlocked</div><h2 style="font-size:30px">${esc(bs[0].t)}</h2><p class="muted small">${esc(bs[0].d)} · +${BXP} XP</p>`;
+ const top=M.up?`<div class="rwbig">${G.lvE}</div><div class="stk lime" style="position:static;display:inline-block;margin-bottom:8px">Level up!</div><h2>You're a ${G.lvName}</h2><p class="muted small">Level ${G.lv} · ${G.xp} XP${G.lvMax?' · '+(G.lvMax-G.xp)+' XP to '+LEVELS[G.lv][1]:''}</p>`
+  :`<div class="awbig new">${awardSVG(bs[0])}</div><div class="stk lime" style="position:static;display:inline-block;margin-bottom:8px">Badge unlocked</div><h2>${esc(bs[0].t)}</h2><p class="muted small">${esc(bs[0].d)} · +${BXP} XP</p>`;
  const more=(M.up?bs:bs.slice(1));
  return `<div style="text-align:center">${top}${more.length?`<div class="label" style="margin-top:14px">${M.up?'Also unlocked':'And'}</div><div class="awmore">${more.map(badgeHTML).join('')}</div>`:''}
  <div class="row" style="margin-top:18px"><button class="btn" style="flex:1" data-a="rewardSee">See badges</button><button class="btn pri" style="flex:1" data-a="closeModal">Nice!</button></div></div>`;
@@ -2522,8 +2523,8 @@ function shareData(M){
 }
 function shareModal(M){
  const D=shareData(M);
- const card=M.t==='col'?`<div class="sharecard"><div class="eyebrow">Collection</div><div class="disp" style="font-size:28px;line-height:1;margin:6px 0 10px">${esc(D.title)}</div><pre style="white-space:pre-wrap;font:500 13px/1.5 'Inter Tight',-apple-system,'Helvetica Neue',Arial,sans-serif;color:#E9E4DC">${esc(D.text.split('\n\n')[0].split('\n').slice(1).join('\n'))}</pre><div class="wm" style="font-size:26px;margin-top:12px">dishlog</div></div>`:
- `<div class="sharecard"><div class="sct">${photoHTML(D.photo,D.cat)}</div><div class="disp" style="font-size:26px;line-height:1;margin-top:12px">${esc(D.title)}</div><div class="small" style="color:#C9C2B9;margin-top:4px">${ic('pin',13)} ${esc(D.where)}</div><div style="margin-top:8px">${rxPill(D.react)}</div>${D.note?`<div class="small" style="margin-top:8px;color:#E9E4DC">“${esc(D.note)}”</div>`:''}<div class="wm" style="font-size:24px;margin-top:10px">dishlog</div></div>`;
+ const card=M.t==='col'?`<div class="sharecard"><div class="eyebrow">Collection</div><div class="disp" style="font-size:22px;line-height:1.15;margin:6px 0 10px">${esc(D.title)}</div><pre style="white-space:pre-wrap;font:500 13px/1.5 'Inter Tight',-apple-system,'Helvetica Neue',Arial,sans-serif;color:#E9E4DC">${esc(D.text.split('\n\n')[0].split('\n').slice(1).join('\n'))}</pre><div class="wm" style="font-size:18px;margin-top:12px">dishlog</div></div>`:
+ `<div class="sharecard"><div class="sct">${photoHTML(D.photo,D.cat)}</div><div class="disp" style="font-size:22px;line-height:1.15;margin-top:12px">${esc(D.title)}</div><div class="small" style="color:#C9C2B9;margin-top:4px">${ic('pin',13)} ${esc(D.where)}</div><div style="margin-top:8px">${rxPill(D.react)}</div>${D.note?`<div class="small" style="margin-top:8px;color:#E9E4DC">“${esc(D.note)}”</div>`:''}<div class="wm" style="font-size:18px;margin-top:10px">dishlog</div></div>`;
  return `<h2>Share ${M.t==='col'?'this collection':'this dish'}</h2><p class="muted small" style="margin-bottom:12px">Sends a card and a short message. Nothing else from your diary is shared.${D.hidden?' The exact place stays hidden, as you set.':''}${D.priv?' This memory is set to Only me in Dishlog; sharing it here is a one-off.':''}</p>${card}
  <div class="row" style="margin-top:14px"><button class="btn pri" style="flex:1" data-a="doShare">${ic('share')} Share</button><button class="btn" data-a="copyShare">${ic('copy')} Copy text</button>${M.t==='col'?'':`<button class="btn" data-a="saveCard" aria-label="Save image">${ic('dl')}</button>`}</div>`;
 }
@@ -2532,13 +2533,14 @@ async function cardPNG(D){
  g.fillStyle='#0E0C0B';g.fillRect(0,0,1080,1350);
  const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
  rr(80,80,920,800,80);g.save();g.clip();
- if(D.photo&&(D.photo.src||D.photo.art)){const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src=D.photo.src||ART.url(D.photo.art)});const sc=Math.max(920/im.width,800/im.height)||1;g.drawImage(im,80+(920-im.width*sc)/2,80+(800-im.height*sc)/2,im.width*sc,im.height*sc)}
- else{const h=D.photo?D.photo.h:40;const gr=g.createRadialGradient(300,250,50,540,480,700);gr.addColorStop(0,`hsl(${h} 100% 80%)`);gr.addColorStop(1,`hsl(${h} 80% 50%)`);g.fillStyle=gr;g.fillRect(80,80,920,800);g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.ellipse(540,600,330,150,0,0,Math.PI*2);g.fill();g.font='330px serif';g.textAlign='center';g.fillText(D.photo?D.photo.emoji:(CATICON[D.cat]||'🍽️'),540,600)}
+ const ph=D.photo,src=ph&&(ph.src||(ph.pid&&PH.src.get(ph.pid))||(ph.img&&`img/${ph.img}.jpg`)||(ph.art&&ART.url(ph.art)));
+ if(src){const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src=src});const sc=Math.max(920/im.width,800/im.height)||1;g.drawImage(im,80+(920-im.width*sc)/2,80+(800-im.height*sc)/2,im.width*sc,im.height*sc)}
+ else{const h=ph&&ph.h!=null?ph.h:40;const gr=g.createRadialGradient(300,250,50,540,480,700);gr.addColorStop(0,`hsl(${h} 100% 80%)`);gr.addColorStop(1,`hsl(${h} 80% 50%)`);g.fillStyle=gr;g.fillRect(80,80,920,800);g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.ellipse(540,600,330,150,0,0,Math.PI*2);g.fill();g.font='330px serif';g.textAlign='center';g.fillText((ph&&ph.emoji)||(CATICON[D.cat]||'🍽️'),540,600)}
  g.restore();
- g.textAlign='left';g.fillStyle='#F6F2EC';g.font='800 84px "Inter Tight", Helvetica, Arial, sans-serif';g.fillText(D.title.slice(0,22),80,1000);
+ g.textAlign='left';g.fillStyle='#F6F2EC';g.font='700 68px "Inter Tight", Helvetica, Arial, sans-serif';g.fillText(D.title.slice(0,22),80,1000);
  g.fillStyle='#C9C2B9';g.font='500 40px "Inter Tight", Helvetica, Arial, sans-serif';g.fillText('📍 '+D.where.slice(0,42),80,1065);
  g.fillStyle='#C8F23A';g.font='700 44px "Inter Tight", Helvetica, Arial, sans-serif';g.fillText(REACT[D.react].e+' '+REACT[D.react].l,80,1140);
- const wg=g.createLinearGradient(0,1200,0,1280);wg.addColorStop(0,'#B5CAFF');wg.addColorStop(1,'#2ECF6E');g.fillStyle=wg;g.font='800 72px "Inter Tight", Helvetica, Arial, sans-serif';g.fillText('dishlog',80,1270);
+ g.fillStyle='#F6F2EC';g.font='700 48px "Inter Tight", Helvetica, Arial, sans-serif';g.fillText('dishlog',80,1270);
  return c.toDataURL('image/png');
 }
 /* bulk visibility */
