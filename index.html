@@ -735,8 +735,6 @@ h1,h1.big,.pname,.modal h2,.empty h2{font-size:24px;line-height:1.15}
 .fpbtn svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--ink2)}
 .fpclear{align-self:flex-start;font-size:13px;font-weight:600;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0}
 /* calmer chips: no gloss */
-.chip.fchip.open{background:transparent;box-shadow:inset 0 0 0 1.5px var(--fg);color:var(--fg)}
-.chip.fchip.act{background:#17803D;color:#fff}
 .chip{box-shadow:none}
 .chip.on,.phone.dk .chip.on{background:var(--invbg);box-shadow:none}
 
@@ -750,11 +748,9 @@ h1,h1.big,.pname,.modal h2,.empty h2{font-size:24px;line-height:1.15}
 .fpo span{color:var(--ink2)}.fpo:hover{background:var(--tile)}.fpo.on{background:var(--invbg);color:var(--invfg)}.fpo.on span{color:inherit;opacity:.7}
 
 /* clean filter row */
-.fchips{margin-top:-2px}
 .chip svg{flex:none}
 .spchip span{max-width:150px;overflow:hidden;text-overflow:ellipsis}
 .spchip>svg:last-child{opacity:.6;transition:transform .2s}.spchip.open>svg:last-child{transform:rotate(180deg)}
-.chip.fclr{background:transparent;color:var(--ink2)}
 .fpwrap{margin:0 0 12px}
 .fpwrap .fplist{border:0;background:var(--tile);border-radius:18px;padding:6px 18px 6px 6px;max-height:220px}
 .fpo{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px}
@@ -777,7 +773,6 @@ h1,h1.big,.pname,.modal h2,.empty h2{font-size:24px;line-height:1.15}
 .brandpill i{background:#34C759;box-shadow:none}
 .fab,.phone.dk .fab,.bnt.lv,.lvb,.memcard,.dk-btn.keep,.ob0 .obgo{box-shadow:none!important}
 .ob0 .obgo{background:#22A653!important}
-.chip.fchip.act{background:#22A653}
 
 /* lime glow tiles (her reference) */
 .bnt.lv,.memcard,.lvb,.phone.dk .bnt.lv{background:radial-gradient(90% 80% at 50% 50%,#070A05 40%,#101C08 70%,#24400B 100%)!important;box-shadow:inset 0 0 10px 1px rgba(198,245,61,.6),inset 0 0 26px 6px rgba(110,170,25,.3)!important;color:#fff;--ink2:rgba(255,255,255,.75);--ink3:rgba(255,255,255,.6)}
@@ -792,8 +787,6 @@ h1,h1.big,.pname,.modal h2,.empty h2{font-size:24px;line-height:1.15}
 .bnt.lv{overflow:hidden}
 .bnt.lv .lvname{font-size:16px;margin-top:auto}
 .bnt.lv .mini{margin-top:8px;height:4px}
-.chip.fchip,.chip.fchip.open{background:var(--tile);color:var(--fg);box-shadow:none}
-.chip.fchip.open{box-shadow:inset 0 0 0 1.5px var(--ink3)}
 
 /* equal tiles, values on one line */
 .bento3{grid-template-columns:repeat(3,1fr);gap:8px}
@@ -858,7 +851,6 @@ h1,h1.big,.pname,.modal h2,.empty h2{font-size:24px;line-height:1.15}
 .phone{--glb:#95E329;--lime2:#95E329}
 .fab,.phone.dk .fab{background:#95E329;color:#3F7A12}
 .ob0 .obgo{background:#95E329!important;color:#1F3A08!important}
-.chip.fchip.act{background:#95E329;color:#1F3A08}
 .dk-btn.keep,.phone.dk .dk-btn.keep{background:#95E329;color:#1F3A08}
 .phone select option:checked{background:#95E329;color:#1F3A08}
 .brandpill i{background:#95E329}
@@ -1165,8 +1157,9 @@ document.documentElement.style.setProperty('--puff',`url("data:image/svg+xml,${e
 .tiny,.eyebrow,.pill,.chip .n,.bnt small,.lhi span,.xprules span,.dpast span:not(.ph span),.qchip b,.lgt small{font-size:13.5px}
 .stk,.hero .stk,.mapcap,.stw>small,.ptile.add,.ptile.err,.nsec em,.stamps .psk .bt,.qchip small{font-size:13px}
 .cdw,.lvn,.cd.has i{font-size:12px}.dot{font-size:11px}
-.fltb{position:relative}.fltb.open{background:var(--fg);color:var(--bg)}.fltb .dot{top:-2px;right:-2px;background:#95E329;color:#16280A}
+.fltb{position:relative}.fltb .dot{top:-2px;right:-2px;background:#95E329;color:#16280A}
 .xsel .xchip{min-height:44px}
+.flth{min-height:44px}.modal .flth h2{margin:0}.modal .spchip+.fpwrap{margin:8px 0 0}.modal[data-k=filter]{display:flex;flex-direction:column;overflow:hidden}.fltbd{flex:1;min-height:0;overflow-y:auto;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none}.flth,.fltgo{flex:none}.fltgo{margin-top:14px}
 @media (max-width:374px){.seg button{font-size:13px!important}.li .btn.sm{padding:8px 11px;font-size:13.5px}.topbar{gap:6px}.topbar .brandpill{padding-left:9px;padding-right:9px}.nav{gap:5px}.ng{padding:4px;gap:0}.ng button{width:58px;height:54px}.fab{width:58px;height:62px}.nl{font-size:11.5px}}
 </style>
 </head>
@@ -1328,7 +1321,7 @@ async function phInit(){
  }catch(e){}
  PH.ready=true;if(S.onboarded&&userPhotos().length&&!UI.log)render();
 }
-const UI={scr:{},tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',showFilters:false,stack:[],modal:null,mapCity:'',disc:'following',savedSeg:'want',search:{q:'',scope:'all',react:'',fav:false,cuisine:'',city:''},log:null,form:{},ob:0};
+const UI={scr:{},tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',spotOpen:false,stack:[],modal:null,mapCity:'',disc:'following',savedSeg:'want',search:{q:'',scope:'all',react:'',fav:false,cuisine:'',city:''},log:null,form:{},ob:0};
 
 /* ============ Helpers ============ */
 const $=s=>document.querySelector(s);
@@ -1541,7 +1534,19 @@ function appHTML(){
 /* ----- Diary ----- */
 function topHTML(eyebrow,title,right){const dk=document.querySelector('.phone')?.classList.contains('dk');return `<div class="topbar"><span class="brandpill"><i></i>dishlog</span><div class="row"><button class="icon" data-a="toggleTheme" aria-label="${dk?'Switch to light mode':'Switch to dark mode'}">${ic(dk?'sun':'moon',18)}</button>${bellBtn()}${right||searchBtn()}</div></div><div class="hdr"><h1 class="big">${title}</h1>${eyebrow?`<div class="sub">${esc(eyebrow)}</div>`:''}</div>`}
 function searchBtn(){return `<button class="icon" data-a="openSearch" aria-label="Search">${ic('search',18)}</button>`}
-function filterBtn(n,open){return `<button class="icon fltb ${open?'open':''}" data-a="toggleFilters" aria-label="Filter dishes${n?', '+n+' on':''}" aria-expanded="${!!open}" ${UI.view==='map'?'disabled':''}>${ic('filter',18)}${n?`<span class="dot">${n}</span>`:''}</button>`}
+const filterCount=()=>(UI.cat!=='All')+!!UI.fReact+!!UI.fFav+!!UI.fSpot;
+function filterBtn(){const n=filterCount();return `<button class="icon fltb" data-a="openFilters" aria-label="Filter dishes${n?', '+n+' on':''}" aria-haspopup="dialog" ${UI.view==='map'?'disabled':''}>${ic('filter',18)}${n?`<span class="dot">${n}</span>`:''}</button>`}
+function filterModal(){
+ const counts={};S.dishes.forEach(d=>counts[d.cat]=(counts[d.cat]||0)+1);
+ const spots=[...new Set(S.dishes.map(d=>d.spotId))].map(spot).sort((a,b)=>a.name.localeCompare(b.name)),cur=spots.find(s=>s.id===UI.fSpot),n=filteredDishes().length;
+ const chip=(on,a,v,l)=>`<button class="chip ${on?'on':''}" data-a="${a}" data-v="${v}" aria-pressed="${!!on}">${l}</button>`;
+ const opt=(id,label)=>`<button class="fpo ${UI.fSpot===id?'on':''}" data-a="fSpotPick" data-v="${id}">${label}</button>`;
+ return `<div class="row between flth"><h2>Filter</h2>${filterCount()?`<button class="btn sm" data-a="clearFilters">Clear all</button>`:''}</div>
+ <div class="fltbd"><div class="label">Type of dish</div><div class="chips wrap">${chip(UI.cat==='All','cat','All','All')}${CATS.filter(c=>counts[c]).map(c=>chip(UI.cat===c,'cat',c,`<i class="cdotc" style="background:${CATDOT[c]}"></i>${c} <span class="n">${counts[c]}</span>`)).join('')}</div>
+ <div class="label">How it was</div><div class="chips wrap">${Object.entries(REACT).map(([k,r])=>chip(UI.fReact===k,'fReact',k,r.e+' '+r.l)).join('')}${chip(UI.fFav,'fFav','',ic('heart',14)+' Favourites')}</div>
+ <div class="label">Food spot</div><button class="chip spchip ${UI.fSpot?'on':''} ${UI.spotOpen?'open':''}" data-a="spotOpen" aria-expanded="${!!UI.spotOpen}">${ic('pin',14)} <span>${cur?esc(cur.name):'Any spot'}</span>${ic('down',14)}</button>${UI.spotOpen?`<div class="fpwrap"><div class="fplist" role="listbox">${opt('','Any spot')}${spots.map(s=>opt(s.id,esc(s.name)+' <span>'+esc(s.city||s.country||'')+'</span>')).join('')}</div><i class="fptrack"><b class="fpthumb"></b></i></div>`:''}</div>
+ <button class="btn pri full fltgo" data-a="closeModal">${n?`Show ${n} dish${n===1?'':'es'}`:'No dishes match'}</button>`;
+}
 function greet(){const h=new Date().getHours();return(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', '+(S.me.name||'').split(' ')[0]}
 function filteredDishes(){
  return S.dishes.filter(d=>{const L=latest(d.id);if(!L)return false;
@@ -1553,22 +1558,13 @@ function filteredDishes(){
 }
 function diaryHTML(){
  const nd=S.dishes.length,nv=S.visits.length,ns=new Set(S.visits.map(v=>v.spotId)).size,nc=new Set(S.visits.map(v=>spot(v.spotId).city)).size;
- const nf=(UI.fReact?1:0)+(UI.fFav?1:0)+(UI.fSpot?1:0),fo=UI.showFilters&&UI.view!=='map';
- let h=topHTML('',esc(greet()),nd?filterBtn(nf,fo)+searchBtn():'');
+ let h=topHTML('',esc(greet()),nd?filterBtn()+searchBtn():'');
  if(!nd)return h+`<div class="empty">${emptyArt(11)}<h2>Your food diary starts here</h2><p>Log the last thing you ate that you want to remember. It takes under a minute, and only you can see it unless you choose otherwise.</p><br><button class="btn pri" data-a="openLog">${ic('camera')} Log your first dish</button></div>`;
  const G=game();h+=`<div class="bento3"><div class="bnt"><small>Dishes</small><b>${nd}</b></div><div class="bnt"><small>Streak</small><span class="tfl">${flameSVG(G.streak>0)}</span><b>${G.streak}<em>Wk${G.streak===1?'':'s'}</em></b></div><button class="bnt lv" data-a="openGame" data-v="badges" aria-label="Level ${G.lv} ${esc(G.lvName)}. Open progress"><small>${esc(G.lvName)}</small><b><em class="pre">Level</em>${G.lv}</b><span class="mini"><i style="width:${G.pct}%"></i></span></button></div>`+`
  <div class="seg">${[['grid','Photos'],['timeline','Timeline'],['map','Map']].map(([k,l])=>`<button class="${UI.view===k?'on':''}" data-a="view" data-v="${k}">${l}</button>`).join('')}</div>`+PANE;
  if(UI.view==='map')return h+mapHTML();
- const counts={};S.dishes.forEach(d=>counts[d.cat]=(counts[d.cat]||0)+1);
- h+=`<div class="chips"><button class="chip ${UI.cat==='All'?'on':''}" data-a="cat" data-v="All">All <span class="n">${nd}</span></button>
-  ${CATS.filter(c=>counts[c]).map(c=>`<button class="chip ${UI.cat===c?'on':''}" data-a="cat" data-v="${c}"><i class="cdotc" style="background:${CATDOT[c]}"></i>${c} <span class="n">${counts[c]}</span></button>`).join('')}</div>`;
- if(UI.showFilters){
-  const spots=[...new Set(S.dishes.map(d=>d.spotId))].map(spot).sort((a,b)=>a.name.localeCompare(b.name));
-  const cur=spots.find(s=>s.id===UI.fSpot);const opt=(id,label)=>`<button class="fpo ${UI.fSpot===id?'on':''}" data-a="fSpotPick" data-v="${id}">${label}</button>`;
-  h+=`<div class="chips fchips">${nf?`<button class="chip fclr" data-a="clearFilters" aria-label="Clear filters">${ic('x',13)} Clear</button>`:''}<button class="chip spchip ${UI.fSpot?'on':''} ${UI.spotOpen?'open':''}" data-a="spotOpen" aria-expanded="${!!UI.spotOpen}">${ic('pin',13)} <span>${cur?esc(cur.name):'Any spot'}</span>${ic('down',13)}</button>${Object.entries(REACT).map(([k,r])=>`<button class="chip ${UI.fReact===k?'on':''}" data-a="fReact" data-v="${k}">${r.e} ${r.l}</button>`).join('')}<button class="chip ${UI.fFav?'on':''}" data-a="fFav">${ic('heart',13)} Favourites</button></div>`+(UI.spotOpen?`<div class="fpwrap"><div class="fplist" role="listbox">${opt('','Any spot')}${spots.map(s=>opt(s.id,esc(s.name)+' <span>'+esc(s.city||s.country||'')+'</span>')).join('')}</div><i class="fptrack"><b class="fpthumb"></b></i></div>`:'');
- }
  const ds=filteredDishes();
- if(!ds.length)return h+`<div class="empty">${emptyArt(6)}<h2>Nothing matches</h2><p>Try another category or clear your filters.</p><br><button class="btn" data-a="clearFilters">Clear filters</button></div>`;
+ if(!ds.length)return h+`<div class="empty">${emptyArt(6)}<h2>Nothing matches</h2><p>Try other filters or clear them.</p><br><button class="btn" data-a="clearFilters">Clear filters</button></div>`;
  if(UI.view==='grid')return h+`<div class="grid">${ds.map(d=>dishCard(d)).join('')}</div>`;
  // timeline + calendar
  const ids=new Set(ds.map(d=>d.id));const all=S.exps.filter(e=>ids.has(e.dishId)).sort(cmpExp);
@@ -2494,6 +2490,7 @@ function xpBurst(delta,reasons){
 function modalHTML(){
  const M=UI.modal,f=UI.form;
  if(M.type==='leaveLog'){const ed=UI.log&&UI.log.mode==='edit',nw=UI.log&&UI.log.mode==='new';return `<h2>${ed?'Discard your changes?':'Leave this memory?'}</h2><p class="muted" style="margin-bottom:16px">${ed?'Your edits to this visit won\'t be saved.':nw?'Keep it as a draft and finish it later, or discard it.':'What you\'ve entered won\'t be saved.'}</p>${nw?`<button class="btn pri full" data-a="keepDraft">Keep as draft</button>`:''}<button class="btn full danger" style="margin-top:8px" data-a="discardLog">Discard</button><button class="btn full ghost" style="margin-top:6px" data-a="closeModal">Keep editing</button>`}
+ if(M.type==='filter')return filterModal();
  if(M.type==='share')return shareModal(M);
  if(M.type==='day'){const es=dayExps(M.v);return `<h2>${fmtD(M.v)}</h2><p class="muted" style="margin-bottom:14px">${es.length} memories. Which one?</p><div class="list">${es.map(e=>{const d=dish(e.dishId);return `<button class="li" data-a="dayPick" data-id="${e.id}"><div class="thumb">${photoHTML(e.photos[0],d.cat)}</div><div class="grow"><div class="t ell">${esc(d.name)}</div><div class="s ell">${esc(spot(d.spotId).name)}</div></div><span style="font-size:22px" role="img" aria-label="${REACT[e.reaction].l}">${REACT[e.reaction].e}</span></button>`}).join('')}</div>`}
  if(M.type==='reward')return rewardModal(M);
@@ -2658,12 +2655,12 @@ const A={
  calDay:ds=>{const es=dayExps(ds.v);if(es.length===1)openExp(es[0].id);else if(es.length){UI.modal={type:'day',v:ds.v};render()}},
  dayPick:ds=>{UI.modal=null;openExp(ds.id)},
  cat:ds=>{UI.cat=ds.v;render()},
- toggleFilters:()=>{UI.showFilters=!UI.showFilters;render()},
- spotOpen:()=>{UI.spotOpen=!UI.spotOpen;render();fpThumb()},
+ openFilters:()=>{UI.spotOpen=false;UI.modal={type:'filter'};render()},
+ spotOpen:()=>{UI.spotOpen=!UI.spotOpen;render();fpThumb();const b=$('.fltbd');if(b&&UI.spotOpen)b.scrollTo({top:b.scrollHeight,behavior:REDUCE()?'auto':'smooth'})},
  fSpotPick:ds=>{UI.fSpot=ds.v||'';UI.spotOpen=false;render()},
  fReact:ds=>{UI.fReact=UI.fReact===ds.v?'':ds.v;render()},
  fFav:()=>{UI.fFav=!UI.fFav;render()},
- clearFilters:()=>{UI.fReact='';UI.fFav=false;UI.fSpot='';UI.cat='All';UI.showFilters=false;render()},
+ clearFilters:()=>{UI.fReact='';UI.fFav=false;UI.fSpot='';UI.cat='All';UI.spotOpen=false;render()},
  openDish:ds=>push({type:'dish',id:ds.id}),
  openSpot:ds=>push({type:'spot',id:ds.id}),
  openUser:ds=>push({type:'user',id:ds.uid||ds.id}),
@@ -2805,7 +2802,7 @@ const A={
  pickAv:ds=>{UI.form.p_av=+ds.v;render()},
  obDone:()=>{const f=UI.form,me={name:f.o_name.trim(),username:f.o_user,avatar:f.o_av??11,bio:'',city:f.o_city||'Mumbai',profileType:f.o_type||'private',defaultVis:f.o_vis||'private'};S=f.o_sample===false?emptyState(me):sample(me);resetUI();save();render();toast(f.o_sample===false?'Welcome! Log your first dish with the + button.':'Welcome! Sample memories loaded.')}
 };
-function resetUI(){Object.assign(UI,{scr:{},calM:'',calPick:false,tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',showFilters:false,stack:[],modal:null,mapCity:'',mapAll:false,disc:'following',savedSeg:'want',search:{q:'',scope:'all',react:'',fav:false,cuisine:'',city:''},log:null,form:{},ob:0})}
+function resetUI(){Object.assign(UI,{scr:{},calM:'',calPick:false,tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',spotOpen:false,stack:[],modal:null,mapCity:'',mapAll:false,disc:'following',savedSeg:'want',search:{q:'',scope:'all',react:'',fav:false,cuisine:'',city:''},log:null,form:{},ob:0})}
 function cleanVisits(){S.visits=S.visits.filter(v=>S.exps.some(e=>e.visitId===v.id))}
 function removeDish(id){S.exps=S.exps.filter(e=>e.dishId!==id);S.dishes=S.dishes.filter(d=>d.id!==id);S.collections.forEach(c=>c.items=c.items.filter(it=>!(it.t==='dish'&&it.id===id)));S.saved.forEach(s=>{if(s.dishId===id){s.status='want';delete s.dishId;delete s.triedOn}});cleanVisits()}
 const timers={};
