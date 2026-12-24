@@ -367,17 +367,7 @@ h1.big{font-size:clamp(34px,11vw,46px)}
 .qr>span{position:absolute;font-size:18px;font-weight:800}.qr.sm>span{font-size:13px}
 .qchip.done .qr>span{color:#2BCB6B}
 .bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.bgrid.six{grid-template-columns:repeat(6,1fr);gap:6px;margin:4px 0 8px}
-.bdg{background:var(--bg2);border:1.5px dashed var(--chipbd);border-radius:22px;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--fg);min-width:0}
-.bdg .bi{font-size:30px;line-height:1;filter:grayscale(1);opacity:.35}
-.bdg .bt{font-size:11.5px;font-weight:700;text-align:center;line-height:1.15;opacity:.6}
-.bdg .bp{width:70%;height:5px;border-radius:9px;background:rgba(127,127,127,.25);overflow:hidden}.bdg .bp i{display:block;height:100%;background:var(--lime)}
-.bdg.on{background:linear-gradient(180deg,#FFF6CC,#FFD84D);border:0;color:#15110F;box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(0,0,0,.1)}
-.bdg.on .bi{filter:none;opacity:1;animation:wob 3s ease-in-out infinite}.bdg.on .bt{opacity:1}
-.bgrid.six .bdg{padding:8px 2px;border-radius:16px}.bgrid.six .bi{font-size:22px}.bgrid.six .bt{display:none}
-.bgrid.six .bdg.more{background:var(--bg2);border:1.5px solid var(--line)}.bgrid.six .more .bi{font-size:13px;font-weight:800;filter:none;opacity:1}
 @keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.06)}}
-.modal .bdg{background:#ECE5DA}.modal .bdg.on{background:linear-gradient(180deg,#FFF6CC,#FFD84D)}
 .wkrow{display:flex;justify-content:center;gap:6px;margin:2px 0 12px}
 .wkrow span{width:30px;height:30px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px}
 .wkrow span.on{background:#FFE7D6;border-color:#FF9A5C}.wkrow span.cur{outline:2px solid var(--lime);outline-offset:2px}
@@ -404,8 +394,8 @@ h1.big{font-size:clamp(34px,11vw,46px)}
 .xpb2{font-family:'Inter Tight',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:10px;color:#A39B92}
 @keyframes dropin{0%{transform:translateY(-120%) scale(.9);opacity:0}100%{transform:none;opacity:1}}
 @keyframes dropout{to{transform:translateY(-130%);opacity:0}}
-.phone.light .qchip,.phone.light .bdg:not(.on),.phone.light .wkrow span:not(.on){background:#fff}
-@media (prefers-reduced-motion:reduce){.bdg.on .bi,.rwbig{animation:none}.xpburst{animation:none}}
+.phone.light .qchip,.phone.light .wkrow span:not(.on){background:#fff}
+@media (prefers-reduced-motion:reduce){.rwbig{animation:none}.xpburst{animation:none}}
 .lgt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;margin:0 0 14px;border-radius:22px;background:linear-gradient(160deg,#FFE7F3,#FF8DC7);color:#15110F;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.08)}
 .lgt b{display:block;font-size:15px}.lgt small{display:block;font-size:12px;font-weight:600;opacity:.7}.lgr{font-size:30px;line-height:1}
 @media (max-width:360px){.lvb{width:50px;height:50px;border-radius:15px}.lve{font-size:22px}.lvt{font-size:18px}.lvl:not(.big) .lvm span+span{display:none}.lvl{gap:10px;padding:10px 12px 10px 10px}}
@@ -553,9 +543,6 @@ h1.big{font-size:40px;line-height:.95;text-transform:uppercase;margin:0;letter-s
 .xpn{font-family:var(--fu);font-weight:700}
 .xpbar{background:var(--tile2);box-shadow:none;height:8px}.xpbar i{background:var(--fg)}.xpbar i::after{display:none}
 .streak{background:#fff;color:#111}
-.bdg.on,.modal .bdg.on{background:#FFF3CC;box-shadow:none}
-.bdg{border-style:solid;border-color:var(--line);background:var(--tile)}
-.bdg .bp i{background:var(--green)}
 .lgt{background:var(--pink);box-shadow:none}
 .xpburst{box-shadow:0 16px 40px rgba(0,0,0,.25)}
 .xpbig{color:var(--green)}
@@ -608,29 +595,21 @@ h1.big{font-size:40px;line-height:.95;text-transform:uppercase;margin:0;letter-s
 .ob .field{color:#111}
 .sharecard{background:#111}
 @media (max-width:380px){h1.big{font-size:34px}.bnt b{font-size:22px}.blobwrap{width:170px;height:170px}}
-/* ===== Awards: postage-stamp badges ===== */
+/* ===== Awards: sticker badges (artwork in award-art.js) ===== */
 .awards{text-align:center;margin:18px 0 4px}
 .awards h2{font-size:40px;line-height:1;letter-spacing:-.03em}
 .awards p{font-size:13.5px;color:var(--ink2);margin-top:6px}
-.bgrid{gap:14px 10px;margin-top:16px}
-.bdg.stampx,.modal .bdg.stampx{position:relative;display:block;padding:7px;border:0;border-radius:0;background:radial-gradient(circle at 6px 6px,var(--bg) 3.6px,var(--sp) 4.1px) -6px -6px/12px 12px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.08));transform:rotate(var(--tilt,0deg));transition:transform .15s}
-.bgrid .stampx:nth-child(3n+1){--tilt:-2deg}.bgrid .stampx:nth-child(3n+2){--tilt:1.5deg}.bgrid .stampx:nth-child(3n){--tilt:-1deg}
-.stampx:active{transform:rotate(0) scale(.96)}
-.stampx .sin{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--sp);padding:4px 4px 6px}
-.stampx .sart{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;background:var(--sc);border-radius:6px;overflow:hidden}
-.stampx .sart::before{content:'';position:absolute;left:-20%;right:-20%;bottom:-38%;height:70%;border-radius:50%;background:rgba(255,255,255,.18)}
-.stampx .sdots{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.55) 1.2px,transparent 1.6px) 6px 8px/22px 26px;opacity:.6}
-.stampx .bi{position:relative;z-index:1;font-size:40px;line-height:1;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18));opacity:1;animation:none}
-.stampx .bt{font-family:var(--fd);font-weight:700;font-size:12.5px;line-height:1.1;color:var(--si);text-align:center;opacity:1;letter-spacing:-.01em}
-.stampx .bp{width:70%;height:5px;border-radius:9px;background:rgba(0,0,0,.1);overflow:hidden;display:block}.stampx .bp i{display:block;height:100%;background:var(--si)}
-.stampx:not(.on){--sc:#D9D9D6!important;--sp:#F1F1EF!important;--si:#9A9A96!important}
-.stampx:not(.on) .bi{filter:grayscale(1);opacity:.45}
-.phone.dk .stampx:not(.on){--sc:#333!important;--sp:#1E1E1E!important;--si:#777!important}
-.bgrid.six{gap:8px}
-.bgrid.six .stampx{padding:4px;background-size:8px 8px;background-position:-4px -4px;background-image:radial-gradient(circle at 4px 4px,var(--bg) 2.3px,var(--sp) 2.7px)}
-.bgrid.six .stampx .sin{padding:2px}.bgrid.six .stampx .bi{font-size:20px}.bgrid.six .stampx .bt,.bgrid.six .stampx .bp{display:none}
-.bgrid.six .bdg.more{background:var(--tile);border-radius:12px;filter:none}
-.modal .stampx{--bg:var(--bg)}
+.bgrid{gap:10px 6px;margin:16px -6px 12px}
+.phone{--aw0:#D3DAD2;--aw1:#59615B;--aw2:#B3BCB3;--aw3:#959E96;--aw4:#F4F6F2;--aw5:#1F9D4D}
+.phone.dk{--aw0:#2B322F;--aw1:#A6AEA8;--aw2:#454D49;--aw3:#626B65;--aw4:#7C857F;--aw5:#95E329}
+.awsvg{display:block;width:100%;height:auto;overflow:visible}
+.aws{display:block;min-width:0;padding:0;border:0;background:none;border-radius:50%;transform:rotate(var(--tilt,0deg));transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.aws:nth-child(3n+1){--tilt:-5deg}.aws:nth-child(3n+2){--tilt:4deg}.aws:nth-child(3n){--tilt:-2deg}.aws:nth-child(4n){--tilt:6deg}
+.aws:active{transform:rotate(0) scale(.95)}
+.awbig{width:min(270px,76%);margin:4px auto 14px}
+.awbig.new{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.awmore{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:8px}.awmore .aws{width:104px}
+@media (prefers-reduced-motion:reduce){.awbig.new{animation:none}.aws{transition:none}}
 .bnt.lv .lvname{font-size:15px}
 /* dark by default: onboarding + splash too */
 .phone.dk .ob,.phone.dk .splash{--fg:#F5F5F5;--ink2:#9A9A9A;--ink3:#5E5E5E;--line:#262626;--soft:#1C1C1C;--tile:#1A1A1A;--fieldbg:#1A1A1A;--segbg:#1A1A1A;--invbg:#F5F5F5;--invfg:#111;--bg:#0B0B0B;--bg2:#1A1A1A;--onseg:#333;--paper:#1A1A1A;background:radial-gradient(70% 45% at 50% 38%,#0F3D1E 0,#0B0B0B 72%);color:#F5F5F5}
@@ -674,7 +653,6 @@ h1.big,.pname,.awards h2{letter-spacing:-.025em}
 /* puffy numerals */
 .dot{background:radial-gradient(circle at 35% 30%,#FF9A90,#FF3B30 55%,#D51E14);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 4px rgba(0,0,0,.3)}
 .dk-btn.keep,.phone.dk .dk-btn.keep{background:var(--glb);color:#fff;box-shadow:var(--glbs)}
-.stampx .sart{box-shadow:inset 0 2px 1px rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,0,0,.18)}
 .brandpill i{background:radial-gradient(circle at 35% 30%,#9CF5B5,#34C759 60%,#1F9E42);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 
 /* ===== Orbiting food intro ===== */
@@ -802,7 +780,6 @@ h1.big{line-height:1}
 .puff{filter:none}
 .puffn b{text-shadow:none}
 .dot{background:#FF3B30;box-shadow:none}
-.stampx .sart{box-shadow:none}
 .brandpill i{background:#34C759;box-shadow:none}
 .fab,.phone.dk .fab,.bnt.lv,.lvb,.memcard,.dk-btn.keep,.ob0 .obgo{box-shadow:none!important}
 .ob0 .obgo{background:#22A653!important}
@@ -1184,6 +1161,7 @@ document.documentElement.style.setProperty('--puff',`url("data:image/svg+xml,${e
   <input type="file" id="file" accept="image/*" multiple hidden>
 </div>
 <script src="stamp-art.js"></script>
+<script src="award-art.js"></script>
 <script>
 /* ============ Constants ============ */
 const CATS=['Breakfast','Starters','Mains','Street food','Desserts','Drinks','Coffee & tea'];
@@ -2302,8 +2280,9 @@ function questsHTML(G){
  return `<section class="qhero ${all?'all':''} ${firstLook('quests',G.quests.map(q=>q.c).join())}">${plateHTML(G)}<div class="qht"><small>Resets in ${G.daysLeft} day${G.daysLeft===1?'':'s'}</small><h2>${all?esc(weekDish().name):done?`${done} of ${n} uncovered`:'What\'s on the plate?'}</h2><p>${all?'You uncovered the whole plate. A new dish arrives on Monday.':`Each quest uncovers a quarter of this week's dish.`}</p><span class="qxp">${all?`+${n*QXP} XP earned`:`${left} XP to earn`}</span></div></section>
  <div class="qlist">${G.quests.map(card).join('')}</div>`;
 }
-const STAMPPAL=[['#2F5BEA','#E6ECFF','#1D3FB8'],['#FF4B3E','#FFE6E3','#C42A1F'],['#FFC83D','#FFF6DA','#8A6300'],['#2FBF63','#E2F7E9','#17803D'],['#FF7AB8','#FFE8F3','#C2336F'],['#FF8A3D','#FFEEDF','#B4520E'],['#8B5CF6','#EFE8FF','#5B30C2']];
-function badgeHTML(b,i=0){const k=[...b.id].reduce((a,c)=>a+c.charCodeAt(0),0)%STAMPPAL.length,[c,pale,ink]=STAMPPAL[k];return `<button class="bdg stampx ${b.done?'on':''}" style="--sc:${c};--sp:${pale};--si:${ink}" data-a="badgeInfo" data-id="${b.id}" aria-label="${esc(b.t)}${b.done?', unlocked':', locked, '+b.c+' of '+b.g}"><span class="sin"><span class="sart"><span class="bi">${b.e}</span><i class="sdots"></i></span><span class="bt">${b.t}</span>${b.done?'':`<span class="bp"><i style="width:${Math.round(b.c/b.g*100)}%"></i></span>`}</span></button>`}
+const awardSVG=b=>AWARDART.svg(b.id,b.done?null:b);
+function badgeHTML(b){return `<button class="aws" data-a="badgeInfo" data-id="${b.id}" aria-label="${esc(b.t)}${b.done?', unlocked':', locked, '+b.c+' of '+b.g}">${awardSVG(b)}</button>`}
+function badgeModal(M){const b=game().badges.find(x=>x.id===M.id);return `<div style="text-align:center"><div class="awbig">${awardSVG(b)}</div><h2 style="font-size:28px">${esc(b.t)}</h2><p class="muted">${esc(b.d)}</p><p class="small" style="margin-top:6px;font-weight:600">${b.done?`Unlocked · +${BXP} XP`:`${b.c} of ${b.g} so far · +${BXP} XP when you get it`}</p><button class="btn full" style="margin-top:18px" data-a="closeModal">Close</button></div>`}
 function placeStamp(name,date,i,kind){const tilt=((i*37)%11)-5;return `<div class="stw" role="img" aria-label="${esc(name)}, first dish ${esc(date)}"><div class="psk art on ${freshStamps(kind).includes(name)?'fresh':''}" data-k="${esc(name)}" data-kind="${kind}" style="--ink:#fff;--tilt:${tilt}deg">${STAMPART.svg(name,kind)}</div><small aria-hidden="true">${esc(date)}</small></div>`}
 function passportHTML(G){
  const first={city:{},country:{},cuis:{}},cityCo={};S.exps.slice().sort((a,b)=>a.date<b.date?-1:1).forEach(e=>{const d=dish(e.dishId);if(!d)return;const sp=spot(d.spotId),co=countryOf(sp);if(sp.city&&!first.city[sp.city]){first.city[sp.city]=e.date;cityCo[sp.city]=co}if(co&&!first.country[co])first.country[co]=e.date;if(sp.cuisine&&!first.cuis[sp.cuisine])first.cuis[sp.cuisine]=e.date});
@@ -2370,7 +2349,7 @@ function gameOv(tab){
  const head=`<div class="ttl">Your progress</div>`;
  let b=lvlCard(G,true,true)+streakHTML(G)+`
  <div class="seg">${[['badges','Badges '+nb],['passport','Passport'],['quests','Quests'],['league','League']].map(([k,l])=>`<button class="${t===k?'on':''}" data-a="gameTab" data-v="${k}">${l}</button>`).join('')}</div><div class="gpane">`;
- if(t==='badges')b+=`<div class="awards"><h2>Awards</h2><p>Log dishes to collect stamps · ${nb} of ${G.badges.length}</p></div><div class="bgrid">${G.badges.slice().sort((a,b)=>b.done-a.done).map(badgeHTML).join('')}</div>`;
+ if(t==='badges')b+=`<div class="awards"><h2>Awards</h2><p>Log dishes to collect stickers · ${nb} of ${G.badges.length}</p></div><div class="bgrid">${G.badges.slice().sort((a,b)=>b.done-a.done).map(badgeHTML).join('')}</div>`;
  else if(t==='passport')b+=passportHTML(G);
  else if(t==='quests')b+=questsHTML(G)+`<h2 class="xph">How you earn XP</h2><div class="xprules">${[['Log a dish',10],['Add a photo',5],['Write a note',5],['New spot',15],['New cuisine or category',10],['New city',40],['Try a saved dish',20],['Finish a quest',QXP],['Unlock a badge',BXP]].map(([a,x])=>`<div><b>+${x}</b><span>${a}</span></div>`).join('')}</div>`;
  else b+=leagueHTML(G);
@@ -2389,9 +2368,9 @@ function checkRewards(){
 function rewardModal(M){
  const G=game(),bs=M.badges.map(id=>G.badges.find(b=>b.id===id)).filter(Boolean);
  const top=M.up?`<div class="rwbig">${G.lvE}</div><div class="stk lime" style="position:static;display:inline-block;margin-bottom:8px">Level up!</div><h2 style="font-size:30px">You're a ${G.lvName}</h2><p class="muted small">Level ${G.lv} · ${G.xp} XP${G.lvMax?' · '+(G.lvMax-G.xp)+' XP to '+LEVELS[G.lv][1]:''}</p>`
-  :`<div class="rwbig">${bs[0].e}</div><div class="stk lime" style="position:static;display:inline-block;margin-bottom:8px">Badge unlocked</div><h2 style="font-size:30px">${esc(bs[0].t)}</h2><p class="muted small">${esc(bs[0].d)} · +${BXP} XP</p>`;
+  :`<div class="awbig new">${awardSVG(bs[0])}</div><div class="stk lime" style="position:static;display:inline-block;margin-bottom:8px">Badge unlocked</div><h2 style="font-size:30px">${esc(bs[0].t)}</h2><p class="muted small">${esc(bs[0].d)} · +${BXP} XP</p>`;
  const more=(M.up?bs:bs.slice(1));
- return `<div style="text-align:center">${top}${more.length?`<div class="label" style="margin-top:14px">${M.up?'Also unlocked':'And'}</div><div class="bgrid" style="grid-template-columns:repeat(${Math.min(3,more.length)},1fr)">${more.map(badgeHTML).join('')}</div>`:''}
+ return `<div style="text-align:center">${top}${more.length?`<div class="label" style="margin-top:14px">${M.up?'Also unlocked':'And'}</div><div class="awmore">${more.map(badgeHTML).join('')}</div>`:''}
  <div class="row" style="margin-top:18px"><button class="btn" style="flex:1" data-a="rewardSee">See badges</button><button class="btn pri" style="flex:1" data-a="closeModal">Nice!</button></div></div>`;
 }
 function xpBurst(delta,reasons){
@@ -2407,6 +2386,7 @@ function modalHTML(){
  if(M.type==='share')return shareModal(M);
  if(M.type==='day'){const es=dayExps(M.v);return `<h2>${fmtD(M.v)}</h2><p class="muted" style="margin-bottom:14px">${es.length} memories. Which one?</p><div class="list">${es.map(e=>{const d=dish(e.dishId);return `<button class="li" data-a="dayPick" data-id="${e.id}"><div class="thumb">${photoHTML(e.photos[0],d.cat)}</div><div class="grow"><div class="t ell">${esc(d.name)}</div><div class="s ell">${esc(spot(d.spotId).name)}</div></div><span style="font-size:22px" role="img" aria-label="${REACT[e.reaction].l}">${REACT[e.reaction].e}</span></button>`}).join('')}</div>`}
  if(M.type==='reward')return rewardModal(M);
+ if(M.type==='badge')return badgeModal(M);
  if(M.type==='bulkVis')return bulkModal();
  if(M.type==='savedMore'){const it=S.saved.find(x=>x.id===M.id);return `<h2>${esc(it?(it.type==='dish'?it.name:spot(it.spotId).name):'Saved')}</h2><p class="muted" style="margin-bottom:14px">What would you like to do?</p><button class="btn full" data-a="addToCol" data-t="saved" data-id="${M.id}">${ic('plus',16)} Add to a collection</button><button class="btn full danger" style="margin-top:8px" data-a="removeSaved" data-id="${M.id}">${ic('trash',16)} Remove from saved</button><button class="btn full ghost" style="margin-top:6px" data-a="closeModal">Cancel</button>`}
  if(M.type==='confirm')return `<h2>${esc(M.title)}</h2><p class="muted" style="margin-bottom:16px">${M.body}</p><div class="row"><button class="btn" style="flex:1" data-a="closeModal">Cancel</button><button class="btn ${M.danger?'dark':'pri'}" style="flex:1;${M.danger?'background:#B23A22;border-color:#B23A22':''}" data-a="modalOk">${esc(M.ok)}</button></div>`;
@@ -2588,7 +2568,7 @@ const A={
  leagueQuests:(ds,el)=>{const b=el.closest('.ovb').querySelector('[data-a=gameTab][data-v=quests]');A.gameTab(b.dataset,b)},
  openGame:ds=>{push({type:'game',id:ds.v||'badges'});},
  gameTab:(ds,el)=>{const o=UI.stack[UI.stack.length-1];if(o&&o.type==='game'&&o.id!==ds.v){o.id=ds.v;swapPane(el,'.gpane',gameOv(ds.v)[1]);UI.tx.topSig='game:'+ds.v;stampSoon(260)}},
- badgeInfo:ds=>{const b=game().badges.find(x=>x.id===ds.id);if(b)toast(b.e+' '+b.t+': '+(b.done?'unlocked! ':'')+b.d+(b.done?'':' ('+b.c+'/'+b.g+')'))},
+ badgeInfo:ds=>{UI.modal={type:'badge',id:ds.id};render()},
  rewardSee:()=>{UI.modal=null;const o=UI.stack[UI.stack.length-1];if(o&&o.type==='game'){o.id='badges';render()}else push({type:'game',id:'badges'})},
  modalOk:()=>{const f=UI.modal.onOk;UI.modal=null;f&&f();save();render()},
  toastAct:()=>{const a=UI.toastAct;$('#toast').innerHTML='';a&&a.fn();save();render()},
