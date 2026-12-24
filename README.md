@@ -21,6 +21,7 @@ Data is sample data, stored only in your browser (localStorage, with your own ph
 - **Discover:** a feed from friends, a swipeable Explore deck (left to skip, right to save, tap to see who posted it), and follow requests
 - **Saved:** want to try, then tried, plus collections
 - **Game layer:** XP and levels, weekly streaks, badges, food passport, a weekly food dare, friends league
+- **Profile:** your counts and friends at the top, then level, passport, league and settings as one tidy list
 - **Privacy:** private or public profile, bulk visibility, preview as a friend or a stranger, export, delete
 
 ## Design
@@ -64,7 +65,8 @@ Memories are private by default. You choose who sees each one, set a default, ch
 
 <p align="center">
 <img src="screenshots/12-visibility-per-memory.png" width="260" alt="Who can see this memory: Only me, Friends, Everyone">
-<img src="screenshots/11-privacy-controls.png" width="260" alt="Privacy settings in the profile">
+<img src="screenshots/15-profile.png" width="260" alt="Profile with counts, friends and settings">
+<img src="screenshots/11-privacy-controls.png" width="260" alt="Choosing who sees new dishes">
 </p>
 
 ### Discover and Saved: from a friend's tip to a real meal

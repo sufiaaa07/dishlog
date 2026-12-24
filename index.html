@@ -1129,6 +1129,32 @@ position:relative;aspect-ratio:1/1.06;margin:-26px -16px 0;border-radius:0;overf
 .dxp{margin-left:2px;opacity:.6}.dnote{text-align:center;margin-top:12px}
 .dpast{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px}.dpast button{min-width:0}.dpast .ph{width:100%;height:auto;aspect-ratio:1;border-radius:18px}
 .dpast b{display:block;margin-top:7px;font-size:12.5px;line-height:1.25;font-weight:600}.dpast span:not(.ph span){font-size:12px;color:var(--ink2)}
+/* ===== profile ===== */
+.pfbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 10px}
+.pfbar b{display:flex;align-items:center;gap:7px;font:700 20px/1.2 var(--fd);letter-spacing:-.03em;min-width:0}
+.pfhd{display:grid;grid-template-columns:92px repeat(3,1fr);align-items:center;gap:4px}
+.pfhd .av.lg{width:88px;height:88px;border-radius:28px;margin:0;box-shadow:none}
+.pfhd button{text-align:center;min-height:56px}.pfhd b{display:block;font:700 21px/1.15 var(--fd);letter-spacing:-.03em}.pfhd button span{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+.pfhd+.pname{font-size:18px;margin:12px 0 2px}.pfbio{font-size:14px;line-height:1.4}
+.pfbt{gap:8px;margin:14px 0 18px}.pfbt .btn{flex:1;min-height:40px;border-radius:14px;font-size:14px;box-shadow:var(--gsh)}
+.pfcs{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 18px;padding:2px 16px 0}.pfcs::-webkit-scrollbar{display:none}
+.pfc{position:relative;flex:none;width:66px;text-align:center;transition:transform .15s}.pfc:active{transform:scale(.95)}
+.pfc .av{width:64px;height:64px;border-radius:50%;margin:0 auto;box-shadow:0 0 0 2px var(--ring,rgba(128,140,130,.4));border:3px solid transparent;background-clip:padding-box}
+.pfc.nw{--ring:#95E329}
+.pfc>span{display:block;font-size:12.5px;margin-top:7px}
+.pfc em{position:absolute;left:50%;top:53px;transform:translateX(-50%);padding:2px 7px;border-radius:99px;background:#95E329;color:#1F3A08;font:700 10.5px/1.2 var(--fu)}
+.stg{background:var(--tile);border-radius:22px;box-shadow:var(--gsh);padding:0 14px}
+.stl{font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--ink2);margin:20px 4px 8px}
+.strow{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;font-size:15px;text-align:left}
+.stg>*+.strow{border-top:1px solid var(--line)}
+.strow>svg{flex:none;color:var(--ink2)}.strow .go{width:16px;transform:rotate(180deg);color:var(--ink3)}
+.strow .grow{white-space:nowrap;flex:1 0 auto}.strow em{font-style:normal;font-size:14px;color:var(--ink2);min-width:0}
+.strow.del,.strow.del>svg:first-child{color:#C8261C}.phone.dk .strow.del,.phone.dk .strow.del>svg:first-child{color:#FF7A6E}
+.strow small{display:block;font-size:12.5px;color:var(--ink2);margin-top:1px}.strow:has(small){min-height:60px}
+.phone.dk .modal .opt-row{--ink2:#A6ABA7}
+.pflv{display:block;width:100%;padding:14px 0;text-align:left}.pflv b{font-size:16px;font-weight:600}.pflv small{display:block;font-size:12.5px;color:var(--ink2)}
+.pfwk{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:600}.pfwk svg{width:13px;height:15px}
+.pflv .lbar{margin:11px 0 8px}.pflv .lbar i{background:#7CC41C}.phone.dk .pflv .lbar i{background:#95E329}
 </style>
 <script>(function(){function sc(cx,cy,r,n,b){let d='';for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,am=(a0+a1)/2;if(!i)d+=`M${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)}`;d+=`Q${(cx+(r+b)*Math.cos(am)).toFixed(1)} ${(cy+(r+b)*Math.sin(am)).toFixed(1)} ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)}`}return d+'Z'}
 const d=sc(50,50,33,9,13);const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='38%' cy='30%' r='75%'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#F4F7FF'/><stop offset='1' stop-color='#C9D5F2'/></radialGradient><radialGradient id='h' cx='35%' cy='28%' r='30%'><stop offset='0' stop-color='#fff' stop-opacity='.95'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><path d='${d}' fill='url(#g)'/><path d='${d}' fill='url(#h)'/></svg>`;
@@ -1775,37 +1801,35 @@ function savedRow(s){
 function itemPhoto(it){if(it.t==='saved'){const sv=S.saved.find(x=>x.id===it.id);return sv&&sv.type==='dish'?photoHTML(sv.photo,sv.cat):`<div class="ph" style="--h:40;--fs:24px"><span>📍</span></div>`}if(it.t==='dish'){const d=dish(it.id);return d?photoHTML(cover(d),d.cat):'<div class="ph none"></div>'}const ds=dishesAt(it.id);return ds.length?photoHTML(cover(ds[0]),ds[0].cat):`<div class="ph" style="--h:40;--fs:24px"><span>📍</span></div>`}
 
 /* ----- Profile ----- */
+const many=(n,one,more)=>`${n} ${n===1?one:more}`;
 function profileHTML(){
- const m=S.me,cnt={private:0,connections:0,public:0};S.exps.forEach(e=>cnt[e.vis]++);
- const nd=S.dishes.length,nv=S.visits.length,ns=new Set(S.visits.map(v=>v.spotId)).size,nc=new Set(S.visits.map(v=>spot(v.spotId).city)).size;
- const fol=S.users.filter(u=>u.rel==='following'||u.rel==='connected').length;
- return `<div style="text-align:center;padding:4px 0 4px">${blobWrap(avatar(meU(),'lg'))}
-  <h1 class="pname">${esc(m.name)}</h1><div class="muted small">@${esc(m.username)} · ${esc(m.city)}</div>
-  ${m.bio?`<p class="small" style="margin-top:6px">${esc(m.bio)}</p>`:''}
-  <div class="row" style="justify-content:center;margin-top:10px">${m.profileType==='private'?`<span class="pill">${ic('lock',12)} Private profile</span>`:`<span class="pill">${ic('globe',12)} Public profile</span>`}<button class="btn sm" data-a="editProfile">${ic('edit',14)} Edit</button></div></div>
- <div class="statg"><div><b>${nd}</b><span>Dishes</span></div><div><b>${nv}</b><span>Visits</span></div><div><b>${ns}</b><span>Spots</span></div><div><b>${nc}</b><span>Cities</span></div></div>
- ${(()=>{const G=game(),got=G.badges.filter(b=>b.done);return `<div class="sec"><h2>Progress</h2><button class="tiny" style="font-weight:700;color:var(--lime)" data-a="openGame" data-v="badges">See all</button></div>${lvlCard(G,true)}
- <div class="row" style="gap:8px;margin-top:4px"><button class="btn sm" style="flex:1" data-a="openGame" data-v="passport">🛂 Passport · ${G.countries+G.cities+G.cuis}</button><button class="btn sm" style="flex:1" data-a="openGame" data-v="league">🏅 Friends league</button></div>`})()}
- <div class="sec"><h2>Privacy</h2></div>
- <div class="box">
-  <div style="font-weight:600;margin-bottom:6px">Profile type</div>
-  <div class="seg" style="margin-bottom:6px"><button class="${m.profileType==='private'?'on':''}" data-a="ptype" data-v="private">${ic('lock',14)} Private</button><button class="${m.profileType==='public'?'on':''}" data-a="ptype" data-v="public">${ic('globe',14)} Public</button></div>
-  <p class="tiny muted">${m.profileType==='private'?'People must ask to connect before they can see anything you share. Nothing appears in public Discover.':'Anyone can follow you and see memories marked Everyone. Friends-only and Only-me memories stay restricted.'}</p>
-  <div style="font-weight:600;margin:14px 0 6px">Default for new memories</div>
-  <div class="seg" style="margin-bottom:6px">${Object.entries(VIS).map(([k,v])=>`<button class="${m.defaultVis===k?'on':''}" data-a="dvis" data-v="${k}">${v.l}</button>`).join('')}</div>
-  <p class="tiny muted">You can still change it for each memory. Photos, notes and location always follow the memory's setting.</p>
-  <div class="row" style="margin-top:12px;flex-wrap:wrap;gap:6px"><span class="pill">${ic('lock',11)} ${cnt.private} only me</span><span class="pill">${ic('users',11)} ${cnt.connections} friends</span><span class="pill">${ic('globe',11)} ${cnt.public} everyone</span></div>
-  <button class="btn sm" style="margin-top:10px" data-a="openBulk">${ic('eye',14)} Change many at once</button>
-  <div style="font-weight:600;margin:14px 0 6px">See your profile as…</div>
-  <div class="row"><button class="btn sm" data-a="preview" data-v="friend">${ic('eye',14)} A friend</button><button class="btn sm" data-a="preview" data-v="public">${ic('eye',14)} Anyone else</button></div>
- </div>
- <div class="box"><button class="setrow" data-a="openConn"><div><div style="font-weight:600">Connections</div><div class="tiny muted">${fol} following · ${S.followers.length} followers${S.incoming.length?' · '+S.incoming.length+' request':''}</div></div>${S.incoming.length?'<span class="pill red">1 new</span>':''}</button>
-  <button class="setrow" data-a="locToggle"><div style="text-align:left"><div style="font-weight:600">Location</div><div class="tiny muted">Only while the app is open, for "near you". Never in the background.</div></div><span class="tog ${S.location==='granted'?'on':''}"></span></button></div>
- <div class="sec"><h2>Appearance</h2></div><div class="box"><div class="seg" style="margin:0">${[['dark','Dark'],['light','Light'],['system','Match phone']].map(([k,l])=>`<button class="${(m.theme||'dark')===k?'on':''}" data-a="theme" data-v="${k}">${l}</button>`).join('')}</div></div>
- <div class="sec"><h2>Your data</h2></div>
- <div class="box"><button class="setrow" data-a="openExport"><div><div style="font-weight:600">Export my Dishlog</div><div class="tiny muted">Dishes, visits, photos, notes, saved items and collections</div></div>${ic('dl')}</button>
-  <button class="setrow" data-a="deleteAcct"><div><div style="font-weight:600;color:#B23A22">Delete account</div><div class="tiny muted">Permanently removes your profile and all records</div></div>${ic('trash')}</button></div>
- <div style="text-align:center;margin:18px 0"><p class="tiny muted">Dishlog prototype · sample data · stored only in this browser.<br>Signing out clears this browser's copy.</p><div class="row" style="justify-content:center;margin-top:8px"><button class="btn sm ghost" data-a="resetData">Reset sample data</button><button class="btn sm ghost" data-a="signOut">Sign out</button></div></div>`;
+ const m=S.me,G=game(),pv=m.profileType==='private',cnt={private:0,connections:0,public:0};S.exps.forEach(e=>cnt[e.vis]++);
+ const fr=S.users.filter(u=>u.rel==='following'||u.rel==='connected'),ask=S.incoming.map(user).filter(Boolean),fans=S.followers.map(user).filter(u=>u&&!fr.includes(u)),L=leagueRows(G),rank=L.findIndex(r=>r.me)+1;
+ const face=(u,nw)=>`<button class="pfc ${nw?'nw':''}" data-a="${nw?'openConn':'openUser'}" data-id="${u.id}" aria-label="${esc(u.name)}${nw?' wants to follow you':''}">${avatar(u)}${nw?'<em>New</em>':''}<span class="ell">${esc(u.name.split(' ')[0])}</span></button>`;
+ const go=ic('back',16).replace('class="i"','class="i go"');
+ const row=(i,at,l,v='',end=go,cls='')=>`<button class="strow ${cls}" ${at}>${ic(i,19)}<span class="grow">${l}</span>${v?`<em class="ell">${v}</em>`:''}${end}</button>`;
+ return `<div class="pfbar"><b class="ell">${ic(pv?'lock':'globe',16)}${esc(m.username)}</b>${bellBtn()}</div>
+ <div class="pfhd">${avatar(meU(),'lg')}<button data-a="tab" data-t="diary"><b>${S.dishes.length}</b><span>${S.dishes.length===1?'Dish':'Dishes'}</span></button><button data-a="openConn"><b>${S.followers.length}</b><span>${S.followers.length===1?'Follower':'Followers'}</span></button><button data-a="openConn"><b>${fr.length}</b><span>Following</span></button></div>
+ <h1 class="pname">${esc(m.name)}</h1>${m.bio?`<p class="pfbio">${esc(m.bio)}</p>`:''}
+ <p class="pfbio muted">${esc(m.city)}${S.visits.length?` · ${many(S.visits.length,'visit','visits')} to ${many(new Set(S.visits.map(v=>v.spotId)).size,'spot','spots')} in ${many(G.cities,'city','cities')}`:''}</p>
+ <div class="row pfbt"><button class="btn sm" data-a="editProfile">Edit profile</button><button class="btn sm" data-a="pick" data-v="view">View as a visitor</button></div>
+ ${ask.length||fr.length||fans.length?`<div class="pfcs">${ask.map(u=>face(u,1)).join('')}${fr.concat(fans).map(u=>face(u)).join('')}</div>`:''}
+ <div class="stg"><button class="pflv" data-a="openGame" data-v="badges"><span class="row between"><b>Level ${G.lv}, ${G.lvName}</b>${G.streak?`<span class="pfwk">${flameSVG(true)} ${many(G.streak,'week','weeks')}${G.streak>1?' in a row':''}</span>`:''}</span><i class="lbar"><i style="width:${G.pct}%"></i></i><small>${G.lvMax?`${G.lvMax-G.xp} points to ${LEVELS[G.lv][1]}`:'You reached the top level'}</small></button>
+ ${row('globe','data-a="openGame" data-v="passport"','Passport',many(G.countries+G.cities+G.cuis,'stamp','stamps'))}${row('users','data-a="openGame" data-v="league"','Friends league',G.weekXP?`No. ${rank} this week`:'')}</div>
+ <h2 class="stl">Privacy</h2><div class="stg">${row('lock','data-a="pick" data-v="ptype"','Profile',pv?'Private':'Public')}${row('plus','data-a="pick" data-v="dvis"','New dishes',VIS[m.defaultVis].l)}${S.exps.length?row('book','data-a="openBulk"','Logged dishes<small>'+[['private','only me'],['connections','friends'],['public','everyone']].filter(([k])=>cnt[k]).map(([k,l])=>`${cnt[k]} ${l}`).join(', ')+'</small>'):''}</div>
+ <h2 class="stl">App</h2><div class="stg">${row('pin','data-a="locToggle"','Location','',`<span class="tog ${S.location==='granted'?'on':''}"></span>`)}${row('moon','data-a="pick" data-v="theme"','Appearance',THEMES[m.theme||'dark'][0])}</div>
+ <h2 class="stl">Your data</h2><div class="stg">${row('dl','data-a="openExport"','Export my Dishlog')}${row('redo','data-a="resetData"','Reset sample data')}${row('user','data-a="signOut"','Sign out')}${row('trash','data-a="deleteAcct"','Delete account','',go,'del')}</div>
+ <p class="tiny muted" style="text-align:center;margin:16px 0">Prototype. Everything stays in this browser.</p>`;
+}
+/* one setting, opened from its row on the profile */
+const THEMES={dark:['Dark','moon'],light:['Light','sun'],system:['Match phone','spark']};
+function pickModal(k){
+ const m=S.me,P={
+  ptype:['Who can follow you?',m.profileType,[['private','lock','Private','People ask first, and you approve them'],['public','globe','Public','Anyone can follow you. They only see dishes you share']]],
+  dvis:['Who sees your new dishes?',m.defaultVis,Object.entries(VIS).map(([k,v])=>[k,v.ic,v.l,{private:'Nobody else sees them',connections:'People you approved',public:'Anyone on Dishlog'}[k]]),'You can still change it for each dish.'],
+  theme:['Appearance',m.theme||'dark',Object.entries(THEMES).map(([k,v])=>[k,v[1],v[0]])],
+  view:['View your profile as','',[['friend','users','A friend','Someone you approved'],['public','globe','Anyone else','Someone who doesn\'t know you']]]}[k];
+ return `<h2 style="margin-bottom:14px">${P[0]}</h2>${P[2].map(([v,i,l,d])=>`<button class="opt-row ${P[1]===v?'on':''}" style="align-items:center" data-a="${k==='view'?'preview':k}" data-v="${v}"><span class="oi">${ic(i)}</span><span class="grow"><span style="display:block;font-weight:600">${l}</span>${d?`<span class="tiny muted" style="display:block">${d}</span>`:''}</span>${P[1]===v?ic('check'):''}</button>`).join('')}${P[3]?`<p class="tiny muted">${P[3]}</p>`:''}`;
 }
 
 /* ============ Overlays ============ */
@@ -1926,7 +1950,7 @@ function connOv(){
  if(S.incoming.length)b+=`<div class="sec"><h2>Requests</h2></div><div class="list">${S.incoming.map(id=>{const u=user(id);return `<div class="li">${avatar(u)}<div class="grow"><div class="t">${esc(u.name)}</div><div class="s">Wants to see what you share with friends</div></div><button class="btn sm dark" data-a="approve" data-id="${id}">Approve</button><button class="btn sm" data-a="decline" data-id="${id}">${ic('x',14)}</button></div>`}).join('')}</div>`;
  b+=`<div class="sec"><h2>Followers</h2><span class="tiny muted">Can see Friends memories</span></div>${S.followers.length?`<div class="list">${S.followers.map(id=>{const u=user(id);return `<div class="li">${avatar(u)}<button class="grow" data-a="openUser" data-id="${id}"><div class="t">${esc(u.name)}</div><div class="s">@${esc(u.handle)}</div></button><button class="btn sm" data-a="removeFollower" data-id="${id}">Remove</button></div>`}).join('')}</div>`:'<p class="muted small">No followers yet.</p>'}`;
  b+=`<div class="sec"><h2>Following</h2></div>${fol.length?`<div class="list">${fol.map(u=>`<div class="li">${avatar(u)}<button class="grow" data-a="openUser" data-id="${u.id}"><div class="t">${esc(u.name)}</div><div class="s">@${esc(u.handle)}</div></button>${relBtn(u)}</div>`).join('')}</div>`:'<p class="muted small">You are not following anyone yet.</p>'}`;
- return [`<div class="ttl">Connections</div>`,b];
+ return [`<div class="ttl">Friends</div>`,b];
 }
 
 /* ----- Search ----- */
@@ -2407,8 +2431,9 @@ function swapPane(btn,sel,html){
 }
 /* ----- Friends league ----- */
 const CROWN='<svg class="crown" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 20L1.5 6.5L9.5 12L16 2L22.5 12L30.5 6.5L29 20Z" fill="#F4C245" stroke="#F4C245" stroke-width="2" stroke-linejoin="round"/><path d="M4 20.5H28" stroke="#B9831A" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const leagueRows=G=>[{u:user('u1'),xp:146},{u:user('u6'),xp:118},{u:user('u3'),xp:72},{u:user('u2'),xp:40},{u:user('u5'),xp:22}].filter(r=>r.u).concat([{me:1,u:meU(),xp:G.weekXP}]).sort((a,b)=>b.xp-a.xp);
 function leagueHTML(G){
- const rows=[{u:user('u1'),xp:146},{u:user('u6'),xp:118},{u:user('u3'),xp:72},{u:user('u2'),xp:40},{u:user('u5'),xp:22}].filter(r=>r.u).concat([{me:1,u:meU(),xp:G.weekXP}]).sort((a,b)=>b.xp-a.xp);
+ const rows=leagueRows(G);
  const nm=r=>r.me?'You':esc(r.u.name.split(' ')[0]),max=Math.max(1,rows[0].xp),mi=rows.findIndex(r=>r.me),me=rows[mi],up=rows[mi-1],dn=rows[mi+1];
  // the latest dish of theirs that you're allowed to see
  const shot=r=>{if(r.me){const e=S.exps.slice().sort(cmpExp).find(x=>x.photos&&x.photos.length);return e?photoHTML(e.photos[0]):''}const p=S.posts.filter(x=>x.userId===r.u.id&&x.photo&&canSee(x)).sort((a,b)=>a.date<b.date?1:-1)[0];return p?photoHTML(p.photo,p.cat):''};
@@ -2465,6 +2490,7 @@ function modalHTML(){
  if(M.type==='share')return shareModal(M);
  if(M.type==='day'){const es=dayExps(M.v);return `<h2>${fmtD(M.v)}</h2><p class="muted" style="margin-bottom:14px">${es.length} memories. Which one?</p><div class="list">${es.map(e=>{const d=dish(e.dishId);return `<button class="li" data-a="dayPick" data-id="${e.id}"><div class="thumb">${photoHTML(e.photos[0],d.cat)}</div><div class="grow"><div class="t ell">${esc(d.name)}</div><div class="s ell">${esc(spot(d.spotId).name)}</div></div><span style="font-size:22px" role="img" aria-label="${REACT[e.reaction].l}">${REACT[e.reaction].e}</span></button>`}).join('')}</div>`}
  if(M.type==='reward')return rewardModal(M);
+ if(M.type==='pick')return pickModal(M.id);
  if(M.type==='badge')return badgeModal(M);
  if(M.type==='bulkVis')return bulkModal();
  if(M.type==='savedMore'){const it=S.saved.find(x=>x.id===M.id);return `<h2>${esc(it?(it.type==='dish'?it.name:spot(it.spotId).name):'Saved')}</h2><p class="muted" style="margin-bottom:14px">What would you like to do?</p><button class="btn full" data-a="addToCol" data-t="saved" data-id="${M.id}">${ic('plus',16)} Add to a collection</button><button class="btn full danger" style="margin-top:8px" data-a="removeSaved" data-id="${M.id}">${ic('trash',16)} Remove from saved</button><button class="btn full ghost" style="margin-top:6px" data-a="closeModal">Cancel</button>`}
@@ -2636,9 +2662,10 @@ const A={
  openUser:ds=>push({type:'user',id:ds.uid||ds.id}),
  openCol:ds=>push({type:'col',id:ds.id}),
  openSearch:()=>{UI.focus='#sq';push({type:'search'})},
+ pick:ds=>{UI.modal={type:'pick',id:ds.v};render()},
  openConn:()=>push({type:'conn'}),
  openExport:()=>{UI.modal=null;push({type:'export'})},
- preview:ds=>push({type:'preview',id:ds.v}),
+ preview:ds=>{UI.modal=null;push({type:'preview',id:ds.v})},
  back:()=>requestBack(),
  keepDraft:()=>{const L=UI.log;UI.draft={...L,photos:L.photos.filter(p=>p.status==='ok')};UI.log=null;UI.modal=null;pop();toast('Draft kept. Tap + to pick up where you left off.')},
  discardLog:()=>{UI.log=null;UI.modal=null;pop()},
@@ -2674,7 +2701,7 @@ const A={
  applyBulk:()=>{const list=bulkTargets(),v=UI.form.bvis||'private',snap=snapshot();list.forEach(e=>e.vis=v);UI.modal=null;save();render();toast(`${list.length} memories now visible to: ${VIS[v].l}`,{label:'Undo',fn:()=>restore(snap)})},
  mergeSpot:ds=>{const from=spot(ds.id),to=spot(ds.to);UI.modal={type:'confirm',title:`Merge into ${esc(to.name)}?`,body:`Your visits and dishes at “${esc(from.name)}” move to ${esc(to.name)}. Nothing is deleted, and matching dishes are combined into one history.`,ok:'Merge',onOk:()=>{const snap=snapshot();mergeSpot(from.id,to.id);UI.stack[UI.stack.length-1]={type:'spot',id:to.id};toast('Merged',{label:'Undo',fn:()=>restore(snap)})}};render()},
  toggleTheme:()=>{const dk=document.querySelector('.phone').classList.contains('dk');S.me.theme=dk?'light':'dark';save();render();toast(dk?'Light mode':'Dark mode')},
- theme:ds=>{S.me.theme=ds.v;save();render()},
+ theme:ds=>{UI.modal=null;S.me.theme=ds.v;save();render()},
  svSrc:ds=>{UI.svSrc=ds.v;render()},
  clearRecent:()=>{S.recentQ=[];save();render()},
  // map
@@ -2749,8 +2776,8 @@ const A={
  dupRevisit:()=>{const id=UI.modal.id;UI.modal=null;UI.log.dishId=id;UI.log.mode='revisit';saveLog()},
  dupSeparate:()=>{UI.modal=null;UI.log.separate=true;saveLog()},
  // profile
- ptype:ds=>{S.me.profileType=ds.v;save();render();toast(ds.v==='private'?'Profile is private. New people must ask to connect.':'Profile is public. Only memories marked Everyone are public.')},
- dvis:ds=>{S.me.defaultVis=ds.v;save();render();toast('New memories will default to: '+VIS[ds.v].l)},
+ ptype:ds=>{UI.modal=null;S.me.profileType=ds.v;save();render();toast(ds.v==='private'?'Profile is private. New people must ask to connect.':'Profile is public. Only memories marked Everyone are public.')},
+ dvis:ds=>{UI.modal=null;S.me.defaultVis=ds.v;save();render();toast('New dishes are now seen by: '+VIS[ds.v].l)},
  editProfile:()=>{UI.form={p_av:meU().av,p_name:S.me.name,p_user:S.me.username,p_bio:S.me.bio||'',p_city:S.me.city};UI.modal={type:'profile'};render()},
  saveProfile:()=>{const f=UI.form,u=f.p_user.trim().toLowerCase();if(!f.p_name.trim()){f.err='Add your name';return render()}if(!/^[a-z0-9._]{3,20}$/.test(u)){f.err='Use 3–20 lowercase letters, numbers, dots or underscores.';return render()}if(S.users.some(x=>x.handle===u)){f.err='That username is taken.';return render()}Object.assign(S.me,{avatar:f.p_av,name:f.p_name.trim(),username:u,bio:f.p_bio.trim(),city:f.p_city});UI.modal=null;save();render();toast('Profile updated')},
  download:async()=>{const fn=`dishlog-${S.me.username}-${todayISO()}.json`,txt=JSON.stringify(exportData(),null,2);
