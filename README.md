@@ -16,8 +16,8 @@ Data is sample data, stored only in your browser (localStorage, with your own ph
 ## What's in it
 
 - **Diary:** photo grid, a timeline with a month calendar, and a map of your food spots
-- **Log a dish:** in under a minute, with reaction, note, friends, and visibility per memory (Only me / Friends / Everyone)
-- **Revisits:** a repeat visit never overwrites earlier ones
+- **Log a dish:** in under a minute, with how it was, note, friends, and visibility per memory (Only me / Friends / Everyone)
+- **Revisits:** a repeat visit never overwrites earlier ones, and a line on the dish page shows how your opinion changed
 - **Discover:** a feed from friends, a swipeable Explore deck (left to skip, right to save, tap to see who posted it), and follow requests
 - **Search:** opens on photos of dishes you haven't had yet. Start typing and it finds dishes, food spots, people and saves, with filters on top
 - **Saved:** want to try, then tried, plus collections
@@ -28,7 +28,7 @@ Data is sample data, stored only in your browser (localStorage, with your own ph
 
 ## Design
 
-Frosted glass over a soft, fixed backdrop: translucent tiles with a hairline edge, and real blur on the layers that float (navigation, sheets, dropdowns, messages). Lime is the one accent, used for the selected tab, the log button and progress. Small, plain headings in one typeface, black or white pill buttons, and badges as collectible award stickers. The map is a soft illustrated city that fades into the page, with your food photos as square pins, a line through the spots in the order you visited, and a list below. The intro screen has your character in the middle with dishes slowly orbiting around it. Made to suit all ages: every tab is always named, Add stays in the middle, and text and buttons are sized to be easy to read and tap. Dark mode by default, with a light mode one tap away on the sun/moon button.
+Frosted glass over a soft, fixed backdrop: translucent tiles with a hairline edge, and real blur on the layers that float (navigation, sheets, dropdowns, messages). Lime is the one accent, used for the selected tab, the log button and progress. Small, plain headings in one typeface, black or white pill buttons, line icons and never emojis, and badges as collectible award stickers. The map is a soft illustrated city that fades into the page, with your food photos as square pins, a line through the spots in the order you visited, and a list below. The intro screen has your character in the middle with dishes slowly orbiting around it. Made to suit all ages: every tab is always named, Add stays in the middle, and text and buttons are sized to be easy to read and tap. Dark mode by default, with a light mode one tap away on the sun/moon button.
 
 ## Screenshots
 
