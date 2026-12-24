@@ -27,7 +27,7 @@ Data is sample data, stored only in your browser (localStorage, with your own ph
 
 ## Design
 
-Frosted glass over a soft, fixed backdrop: translucent tiles with a hairline edge, and real blur on the layers that float (navigation, sheets, dropdowns, messages). Lime is the one accent, used for the selected tab, the log button and progress. Small, plain headings in one typeface, black or white pill buttons, and badges as collectible award stickers. The map is a soft illustrated city that fades into the page, with your food photos as square pins, a line through the spots in the order you visited, and a list below. The intro screen has your character in the middle with dishes slowly orbiting around it. Dark mode by default, with a light mode one tap away on the sun/moon button.
+Frosted glass over a soft, fixed backdrop: translucent tiles with a hairline edge, and real blur on the layers that float (navigation, sheets, dropdowns, messages). Lime is the one accent, used for the selected tab, the log button and progress. Small, plain headings in one typeface, black or white pill buttons, and badges as collectible award stickers. The map is a soft illustrated city that fades into the page, with your food photos as square pins, a line through the spots in the order you visited, and a list below. The intro screen has your character in the middle with dishes slowly orbiting around it. Made to suit all ages: every tab is always named, Add stays in the middle, and text and buttons are sized to be easy to read and tap. Dark mode by default, with a light mode one tap away on the sun/moon button.
 
 ## Screenshots
 
