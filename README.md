@@ -20,7 +20,7 @@ Data is sample data, stored only in your browser (localStorage, with your own ph
 - **Diary:** photo grid, a timeline with a month calendar, and a map of your food spots
 - **Log a dish:** in under a minute, with how it was, note, friends, and visibility per memory (Only me / Friends / Everyone)
 - **Revisits:** a repeat visit never overwrites earlier ones, and a line on the dish page shows how your opinion changed
-- **Discover:** a feed from friends, a swipeable Explore deck (left to skip, right to save, tap to see who posted it), and follow requests
+- **Discover:** one feed of dishes from people you follow, with a dish from someone new after every two, ready to save or follow
 - **Search:** opens on photos of dishes you haven't had yet. Start typing and it finds dishes, food spots, people and saves, with filters on top
 - **Saved:** want to try, then tried, plus collections
 - **Game layer:** XP and levels, weekly streaks, badges, food passport, a weekly food dare, friends league
@@ -76,11 +76,10 @@ Memories are private by default. You choose who sees each one, set a default, ch
 
 ### Discover and Saved: from a friend's tip to a real meal
 
-See what friends shared, or swipe through Explore: left to skip, right to save it as "Want to try", tap to open the poster's profile. Then tap "I tried it" to log it.
+See what friends shared, mixed with dishes from people you don't follow yet. Save one as "Want to try", or follow the person from their post. Then tap "I tried it" to log it.
 
 <p align="center">
-<img src="screenshots/10-discover-feed.png" width="260" alt="A friend's post in Discover with a Want to try button">
-<img src="screenshots/13-explore-swipe.png" width="260" alt="Explore deck mid-swipe with a Save label">
+<img src="screenshots/10-discover-feed.png" width="260" alt="A suggested post in Discover with Follow and Want to try buttons">
 <img src="screenshots/08-saved-to-tried.png" width="260" alt="Saved list with I tried it buttons and friend attribution">
 </p>
 
