@@ -25,7 +25,7 @@ Data is sample data, stored only in your browser (localStorage, with your own ph
 - **Saved:** want to try, then tried, plus collections
 - **Game layer:** XP and levels, weekly streaks, badges, food passport, a weekly food dare, friends league
 - **Friends' profiles:** the same top as your own, then a photo grid. Tap a photo to open that dish, and scroll on through the rest
-- **Your profile:** looks the way other people's do, with a photo grid of the dishes you share. Settings, privacy and your data are behind the gear. The diary keeps everything, including what only you can see
+- **Your profile:** looks the way other people's do, with a photo grid of the dishes you share. Your level sits beside Edit profile, and only you see it. Settings, privacy and your data are behind the gear. The diary keeps everything, including what only you can see
 - **Privacy:** private or public profile, bulk visibility, preview as a friend or a stranger, export, delete
 
 ## Design
@@ -79,7 +79,7 @@ Memories are private by default. You choose who sees each one, set a default, ch
 See what friends shared, mixed with dishes from people you don't follow yet. Save one as "Want to try", or follow the person from their post. Then tap "I tried it" to log it.
 
 <p align="center">
-<img src="screenshots/10-discover-feed.png" width="260" alt="A suggested post in Discover with Follow and Want to try buttons">
+<img src="screenshots/10-discover-feed.png" width="260" alt="Discover: a note, then a tall dish photo with the dish, place and verdict on it">
 <img src="screenshots/08-saved-to-tried.png" width="260" alt="Saved list with I tried it buttons and friend attribution">
 </p>
 
