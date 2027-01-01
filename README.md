@@ -17,7 +17,7 @@ Data is sample data, stored only in your browser (localStorage, with your own ph
 
 ## What's in it
 
-- **Your profile:** everything you logged as photos, a timeline (a month calendar, tap a day to open it) or a map, with filters beside them. A small lock marks dishes only you can see. Your level sits beside Edit profile; settings, privacy and your data are behind the gear
+- **Your profile:** everything you logged as photos, a timeline (a month calendar, tap a day to open it) or a map. Photos can be filtered. A small lock marks dishes only you can see. Your level sits beside Edit profile; settings, privacy and your data are behind the gear
 - **Log a dish:** in under a minute, with how it was, note, friends, and visibility per memory (Only me / Friends / Everyone)
 - **Revisits:** a repeat visit never overwrites earlier ones, and a line on the dish page shows how your opinion changed
 - **Discover:** one feed of dishes from people you follow, with a dish from someone new after every two, ready to save or follow
