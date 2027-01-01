@@ -1168,7 +1168,9 @@ document.documentElement.style.setProperty('--puff',`url("data:image/svg+xml,${e
 /* diary summary: one tile, level first */
 .dlv{display:block;width:100%;margin:0 0 12px;padding:15px 18px;border-radius:24px;background:var(--tile);box-shadow:var(--gsh);color:var(--fg);text-align:left}
 .dlv:active{transform:scale(.985)}.dlr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;font-size:14.5px;color:var(--ink2)}.dlr b{font-size:18px;font-weight:650;letter-spacing:-.02em;color:var(--fg)}
-.dlr svg{vertical-align:-1px;margin-right:2px}.pfbt+.dlv{margin:-6px 0 16px}.dlv .lbar{margin:12px 0 11px}.dlv .lbar i{background:#7CC41C}.phone.dk .dlv .lbar i{background:#95E329}
+.pfbt{align-items:stretch}.pfbt .mylv{flex:1.55;flex-direction:column;align-items:stretch;justify-content:center;gap:7px;padding:9px 14px}
+.mylvn{display:flex;justify-content:space-between;align-items:baseline;gap:8px;line-height:1.2;white-space:nowrap}.mylvn b{font-weight:600}.mylvn span{font-size:13px;font-weight:500;color:var(--ink2)}.mylv .lbar{height:5px;margin:0;display:block;width:100%}.mylv .lbar i{background:#7CC41C}.phone.dk .mylv .lbar i{background:#95E329}
+.dlv .lbar{margin:12px 0 11px}.dlv .lbar i{background:#7CC41C}.phone.dk .dlv .lbar i{background:#95E329}
 .pfown{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:8px;font-size:14.5px;color:var(--ink2)}.pfown svg{flex:none}
 /* ---- Photos ----
    A photo stands on its own: no tile behind it, clean corners, one fine line around its edge.
@@ -1830,17 +1832,22 @@ const many=(n,one,more)=>`${n} ${n===1?one:more}`;
 /* your profile looks the way other people's do: same top, then a photo grid of what you share. The diary keeps everything */
 const sharedDishes=(see=['connections','public'])=>S.dishes.map(d=>({d,ex:expsOf(d.id).filter(e=>see.includes(e.vis))})).filter(x=>x.ex.length).sort((a,b)=>cmpExp(a.ex[0],b.ex[0]));
 const dishGrid=cards=>`<div class="pgrid">${cards.map(({d,ex})=>`<button data-a="openDish" data-id="${d.id}" aria-label="${esc(d.name)} at ${esc(spot(d.spotId).name)}">${photoHTML(cover(d,ex),d.cat)}</button>`).join('')}</div>`;
-/* level and progress at a glance. Opens your progress; only ever on your own screens */
+/* level and progress at a glance, on the diary. Opens your progress */
 function levelTile(left){
  const G=game(),wk=G.streak?many(G.streak,'week','weeks')+(G.streak>1?' in a row':''):'';
  return `<button class="dlv" data-a="openGame" data-v="badges"><span class="dlr"><b>Level ${G.lv}, ${esc(G.lvName)}</b><span>${G.lvMax?many(G.lvMax-G.xp,'point','points')+' to go':'Top level'}</span></span><i class="lbar" aria-hidden="true"><i style="width:${G.pct}%"></i></i><span class="dlr"><span>${left}</span>${wk?`<span>${wk}</span>`:''}</span></button>`;
+}
+/* the same, button-sized, on your own profile. Visitors never see it */
+function levelBtn(){
+ const G=game();
+ return `<button class="btn sm mylv" data-a="openGame" data-v="badges" aria-label="Level ${G.lv}, ${esc(G.lvName)}. ${G.lvMax?many(G.lvMax-G.xp,'point','points')+' to go':'Top level'}. Open your progress"><span class="mylvn"><b>${esc(G.lvName)}</b><span>Level ${G.lv}</span></span><i class="lbar" aria-hidden="true"><i style="width:${G.pct}%"></i></i></button>`;
 }
 function profileHTML(){
  const m=S.me,cards=sharedDishes(),own=S.dishes.length-cards.length,fol=S.users.filter(u=>u.rel==='following'||u.rel==='connected').length;
  return `<div class="pfbar"><b class="ell">${ic(m.profileType==='private'?'lock':'globe',16)}${esc(m.username)}</b><div class="row">${bellBtn()}<button class="icon" data-a="openSettings" aria-label="Settings">${ic('gear')}</button></div></div>
  `+pfTop({...meU(),bio:m.bio},cards.length,S.followers.length,fol,esc(m.city),true)+`
- <div class="row pfbt"><button class="btn sm" data-a="editProfile">Edit profile</button><button class="btn sm" data-a="pick" data-v="view">View as a visitor</button></div>
- `+levelTile(`${ic('lock',13)} Only you see this`)+(cards.length?dishGrid(cards):`<div class="lock">${ic('camera')}<h2>Nothing shared yet</h2><p class="small muted" style="margin-top:6px">Dishes you share with friends or everyone show up here.</p></div>`)
+ <div class="row pfbt"><button class="btn sm" data-a="editProfile">Edit profile</button>${levelBtn()}</div>
+ `+(cards.length?dishGrid(cards):`<div class="lock">${ic('camera')}<h2>Nothing shared yet</h2><p class="small muted" style="margin-top:6px">Dishes you share with friends or everyone show up here.</p></div>`)
  +(own?`<button class="pfown" data-a="tab" data-t="diary">${ic('lock',15)}<span>${cards.length?many(own,'more dish','more dishes'):many(own,'dish','dishes')} only you can see, in your Diary</span></button>`:'');
 }
 function settingsOv(){
@@ -1850,7 +1857,7 @@ function settingsOv(){
  const row=(i,at,l,v='',end=go,cls='')=>`<button class="strow ${cls}" ${at}>${ic(i,19)}<span class="grow">${l}</span>${v?`<em class="ell">${v}</em>`:''}${end}</button>`;
  return ['<div class="ttl">Settings</div>',`<h2 class="stl" style="margin-top:4px">Your progress</h2><div class="stg"><button class="pflv" data-a="openGame" data-v="badges"><span class="row between"><b>Level ${G.lv}, ${G.lvName}</b>${G.streak?`<span class="pfwk">${flameSVG(true)} ${many(G.streak,'week','weeks')}${G.streak>1?' in a row':''}</span>`:''}</span><i class="lbar"><i style="width:${G.pct}%"></i></i><small>${G.lvMax?`${G.lvMax-G.xp} points to ${LEVELS[G.lv][1]}`:'You reached the top level'}</small></button>
  ${row('globe','data-a="openGame" data-v="passport"','Passport',many(G.countries+G.cities+G.cuis,'stamp','stamps'))}${row('users','data-a="openGame" data-v="league"','Friends league',G.weekXP?`No. ${rank} this week`:'')}</div>
- <h2 class="stl">Privacy</h2><div class="stg">${row('lock','data-a="pick" data-v="ptype"','Profile',pv?'Private':'Public')}${row('plus','data-a="pick" data-v="dvis"','New dishes',VIS[m.defaultVis].l)}${S.exps.length?row('book','data-a="openBulk"','Logged dishes<small>'+[['private','only me'],['connections','friends'],['public','everyone']].filter(([k])=>cnt[k]).map(([k,l])=>`${cnt[k]} ${l}`).join(', ')+'</small>'):''}</div>
+ <h2 class="stl">Privacy</h2><div class="stg">${row('lock','data-a="pick" data-v="ptype"','Profile',pv?'Private':'Public')}${row('plus','data-a="pick" data-v="dvis"','New dishes',VIS[m.defaultVis].l)}${S.exps.length?row('book','data-a="openBulk"','Logged dishes<small>'+[['private','only me'],['connections','friends'],['public','everyone']].filter(([k])=>cnt[k]).map(([k,l])=>`${cnt[k]} ${l}`).join(', ')+'</small>'):''}${row('eye','data-a="pick" data-v="view"','View my profile as a visitor')}</div>
  <h2 class="stl">App</h2><div class="stg">${row('pin','data-a="locToggle"','Location','',`<span class="tog ${S.location==='granted'?'on':''}"></span>`)}${row('moon','data-a="pick" data-v="theme"','Appearance',THEMES[m.theme||'dark'][0])}</div>
  <h2 class="stl">Your data</h2><div class="stg">${row('dl','data-a="openExport"','Export my Dishlog')}${row('redo','data-a="resetData"','Reset sample data')}${row('user','data-a="signOut"','Sign out')}${row('trash','data-a="deleteAcct"','Delete account','',go,'del')}</div>
  <p class="tiny muted" style="text-align:center;margin:16px 0">Prototype. Everything stays in this browser.</p>`];
