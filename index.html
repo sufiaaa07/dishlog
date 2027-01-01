@@ -1165,13 +1165,17 @@ document.documentElement.style.setProperty('--puff',`url("data:image/svg+xml,${e
 .vq{font-size:19px;line-height:1.28;font-weight:600;letter-spacing:-.02em;margin:10px 0 14px}.vq.q0{color:var(--ink2);font-weight:500}
 .vft{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13.5px;color:var(--ink2)}.vft>span{display:inline-flex;align-items:center;gap:5px}.vrx{font-weight:600;color:var(--fg)}
 .vst.nop{min-height:150px}.vst.nop .vq{font-size:22px}.vbg{position:absolute;right:-14px;bottom:-26px;opacity:.09;transform:rotate(-10deg)}
+/* diary summary: one tile, level first */
+.dlv{display:block;width:100%;margin:0 0 12px;padding:15px 18px;border-radius:24px;background:var(--tile);box-shadow:var(--gsh);color:var(--fg);text-align:left}
+.dlv:active{transform:scale(.985)}.dlr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;font-size:14.5px;color:var(--ink2)}.dlr b{font-size:18px;font-weight:650;letter-spacing:-.02em;color:var(--fg)}
+.dlv .lbar{margin:12px 0 11px}.dlv .lbar i{background:#7CC41C}.phone.dk .dlv .lbar i{background:#95E329}
 /* ---- Photos ----
    A photo stands on its own: no tile behind it, clean corners, one fine line around its edge.
    The reaction sits on it in a small frosted square, and words go underneath. */
 .cover>.ph,.hero>.ph,.post>.ph,.pgrid .ph{outline:1px solid var(--phln);outline-offset:-1px}
 .phone{--phln:rgba(20,30,20,.14)}.phone.dk{--phln:rgba(255,255,255,.22)}
 .grid{gap:20px 12px}
-.card,.phone.light .card{padding:0;background:none;box-shadow:none;border-radius:22px 22px 0 0;overflow:visible}
+.card,.phone.light .card{min-width:0;padding:0;background:none;box-shadow:none;border-radius:22px 22px 0 0;overflow:visible}
 .cover,.cover>.ph{border-radius:22px}.cbody{padding:10px 2px 0}
 .post,.phone.light .post{padding:0;background:none;box-shadow:none;border-radius:0;overflow:visible;margin-bottom:26px}
 .post .ph-h{padding:0 2px 10px}.post>.ph,.post>img.ph,.hero,.hero>.ph{border-radius:24px}.pb{padding:12px 2px 0}
@@ -1604,7 +1608,7 @@ function diaryHTML(){
  const nd=S.dishes.length,nv=S.visits.length,ns=new Set(S.visits.map(v=>v.spotId)).size,nc=new Set(S.visits.map(v=>spot(v.spotId).city)).size;
  let h=topHTML('',esc(greet()),nd?filterBtn()+searchBtn():'');
  if(!nd)return h+`<div class="empty">${emptyArt(11)}<h2>Your food diary starts here</h2><p>Log the last thing you ate that you want to remember. It takes under a minute, and only you can see it unless you choose otherwise.</p><br><button class="btn pri" data-a="openLog">${ic('camera')} Log your first dish</button></div>`;
- const G=game();h+=`<div class="bento3"><div class="bnt"><small>Dishes</small><b>${nd}</b></div><div class="bnt"><small>Streak</small><span class="tfl">${flameSVG(G.streak>0)}</span><b>${G.streak}<em>Wk${G.streak===1?'':'s'}</em></b></div><button class="bnt lv" data-a="openGame" data-v="badges" aria-label="Level ${G.lv} ${esc(G.lvName)}. Open progress"><small>${esc(G.lvName)}</small><b><em class="pre">Level</em>${G.lv}</b><span class="mini"><i style="width:${G.pct}%"></i></span></button></div>`+`
+ const G=game();h+=`<button class="dlv" data-a="openGame" data-v="badges"><span class="dlr"><b>Level ${G.lv}, ${esc(G.lvName)}</b><span>${G.lvMax?many(G.lvMax-G.xp,'point','points')+' to go':'Top level'}</span></span><i class="lbar" aria-hidden="true"><i style="width:${G.pct}%"></i></i><span class="dlr"><span>${many(nd,'dish','dishes')}</span>${G.streak?`<span>${many(G.streak,'week','weeks')}${G.streak>1?' in a row':''}</span>`:''}</span></button>`+`
  <div class="seg">${[['grid','Photos'],['timeline','Timeline'],['map','Map']].map(([k,l])=>`<button class="${UI.view===k?'on':''}" data-a="view" data-v="${k}">${l}</button>`).join('')}</div>`+PANE;
  if(UI.view==='map')return h+mapHTML();
  const ds=filteredDishes();
