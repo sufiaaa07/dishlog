@@ -1382,7 +1382,7 @@ async function phInit(){
  }catch(e){}
  PH.ready=true;if(S.onboarded&&userPhotos().length&&!UI.log)render();
 }
-const UI={scr:{},tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',spotOpen:false,stack:[],modal:null,mapCity:'',savedSeg:'want',search:{q:''},log:null,form:{},ob:0};
+const UI={scr:{},tab:'diary',view:'grid',pfView:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',spotOpen:false,stack:[],modal:null,mapCity:'',savedSeg:'want',search:{q:''},log:null,form:{},ob:0};
 
 /* ============ Helpers ============ */
 const $=s=>document.querySelector(s);
@@ -1584,7 +1584,7 @@ function appHTML(){
  if(t==='diary')body=diaryHTML();else if(t==='discover')body=discoverHTML();else if(t==='saved')body=savedHTML();else body=profileHTML();
  const nreq=0;
  const [top,pane]=body.split(PANE);
- return `<div class="main" data-k="${t}" data-p="${{diary:UI.view,saved:UI.savedSeg}[t]||''}">${top}${pane==null?'':`<div class="gpane">${pane}</div>`}</div>
+ return `<div class="main" data-k="${t}" data-p="${{diary:UI.view,saved:UI.savedSeg,profile:UI.pfView}[t]||''}">${top}${pane==null?'':`<div class="gpane">${pane}</div>`}</div>
  <nav class="nav">
   <div class="ng"><button data-a="tab" data-t="diary" class="${t==='diary'?'on':''}" aria-label="Diary" aria-current="${t==='diary'?'page':'false'}">${ic('book',22)}<span class="nl">Diary</span></button><button data-a="tab" data-t="discover" class="${t==='discover'?'on':''}" aria-label="Discover" aria-current="${t==='discover'?'page':'false'}">${ic('compass',22)}<span class="nl">Discover</span>${nreq?`<span class="dot">${nreq}</span>`:''}</button></div>
   <button class="fab" data-a="openLog" aria-label="Log a dish" title="Log a dish"><span class="puff"></span>${ic('plus',26)}<span class="nl">Add</span></button>
@@ -1624,13 +1624,20 @@ function diaryHTML(){
  let h=topHTML('',esc(greet()),nd?filterBtn()+searchBtn():'');
  if(!nd)return h+`<div class="empty">${emptyArt(11)}<h2>Your food diary starts here</h2><p>Log the last thing you ate that you want to remember. It takes under a minute, and only you can see it unless you choose otherwise.</p><br><button class="btn pri" data-a="openLog">${ic('camera')} Log your first dish</button></div>`;
  h+=levelTile(many(nd,'dish','dishes'))+`
- <div class="seg">${[['grid','Photos'],['timeline','Timeline'],['map','Map']].map(([k,l])=>`<button class="${UI.view===k?'on':''}" data-a="view" data-v="${k}">${l}</button>`).join('')}</div>`+PANE;
+ ${viewSeg(UI.view)}`+PANE;
  if(UI.view==='map')return h+mapHTML();
  const ds=filteredDishes();
  if(!ds.length)return h+`<div class="empty">${emptyArt(6)}<h2>Nothing matches</h2><p>Try other filters or clear them.</p><br><button class="btn" data-a="clearFilters">Clear filters</button></div>`;
  if(UI.view==='grid')return h+`<div class="grid">${ds.map(d=>dishCard(d)).join('')}</div>`;
- // timeline + calendar
- const ids=new Set(ds.map(d=>d.id));const all=S.exps.filter(e=>ids.has(e.dishId)).sort(cmpExp);
+ return h+timelineHTML();
+}
+/* Photos, Timeline and Map, on the diary and on your own profile. The diary goes through everything that
+   matches its filters; your profile only through what you share with friends or everyone */
+const viewSeg=on=>`<div class="seg">${[['grid','Photos'],['timeline','Timeline'],['map','Map']].map(([k,l])=>`<button class="${on===k?'on':''}" data-a="view" data-v="${k}">${l}</button>`).join('')}</div>`;
+const onProfile=()=>UI.tab==='profile';
+function viewExps(){if(onProfile())return S.exps.filter(e=>e.vis!=='private');const ids=new Set(filteredDishes().map(d=>d.id));return S.exps.filter(e=>ids.has(e.dishId))}
+function timelineHTML(){
+ let h='';const all=viewExps().sort(cmpExp);
  const R=calRange(),cm=calShown();const[cy,cmo]=cm.split('-').map(Number);
  const byDay={};all.filter(e=>e.date.startsWith(cm)).forEach(e=>(byDay[e.date]=byDay[e.date]||[]).push(e));
  const first=(new Date(cy,cmo-1,1).getDay()+6)%7,dim=new Date(cy,cmo,0).getDate(),tdy=todayISO(),pk=!!UI.calPick;
@@ -1646,7 +1653,7 @@ function diaryHTML(){
  ex.forEach(e=>{
   const d=dish(e.dishId),all=expsOf(d.id).slice().reverse(),n=all.findIndex(x=>x.id===e.id)+1;
   ti++;h+=`<button class="tlc ${ti%2?'':'rev'}" data-a="openDish" data-id="${d.id}"><div class="tt">${photoHTML(e.photos[0],d.cat)}</div>
-   <div class="tx"><div class="n">${esc(d.name)}</div><div class="small muted ell" style="margin-top:3px">${esc(spot(d.spotId).name)}</div>
+   <div class="tx"><div class="n">${esc(d.name)}</div><div class="small muted ell" style="margin-top:3px">${esc(e.hideLoc&&onProfile()?spot(d.spotId).city:spot(d.spotId).name)}</div>
    <div class="m"><span>${fmtShort(e.date)}</span>${all.length>1?`<span>Visit ${n} of ${all.length}</span>`:''}${e.vis==='private'?`<span>${ic('lock',11)} Only me</span>`:''}<span style="font-size:20px;margin-left:auto">${rxIc(e.reaction,18)}</span></div></div></button>`});
  return h;
 }
@@ -1655,8 +1662,8 @@ const MONL=['January','February','March','April','May','June','July','August','S
 /* months you can reach: five years back or your first memory, up to this month or your latest memory */
 function calRange(){const t=todayISO().slice(0,7),ms=S.exps.map(e=>e.date.slice(0,7)),y=Math.min(t.slice(0,4)-5,...ms.map(m=>+m.slice(0,4)));return{min:y+'-01',max:ms.reduce((a,m)=>m>a?m:a,t)}}
 /* the month on show: the picked one, else the latest with a memory */
-function calShown(){const R=calRange();if(UI.calM&&UI.calM>=R.min&&UI.calM<=R.max)return UI.calM;const ids=new Set(filteredDishes().map(d=>d.id));return S.exps.filter(e=>ids.has(e.dishId)).reduce((a,e)=>e.date>a?e.date:a,'').slice(0,7)||R.max}
-function calCount(cm){const ids=new Set(filteredDishes().map(d=>d.id)),es=S.exps.filter(e=>ids.has(e.dishId)&&e.date.startsWith(cm)),n=es.length,d=new Set(es.map(e=>e.date)).size;return n?`${n} memor${n===1?'y':'ies'} · ${d} day${d===1?'':'s'}`:'No memories'}
+function calShown(){const R=calRange();if(UI.calM&&UI.calM>=R.min&&UI.calM<=R.max)return UI.calM;return viewExps().reduce((a,e)=>e.date>a?e.date:a,'').slice(0,7)||R.max}
+function calCount(cm){const es=viewExps().filter(e=>e.date.startsWith(cm)),n=es.length,d=new Set(es.map(e=>e.date)).size;return n?`${n} memor${n===1?'y':'ies'} · ${d} day${d===1?'':'s'}`:'No memories'}
 const whl=w=>document.querySelector(`.whl[data-w="${w}"]`),whlIdx=el=>Math.max(0,Math.min(el.children.length-1,Math.round(el.scrollTop/WROW)));
 function whlMark(el){const i=whlIdx(el);[...el.children].forEach((b,k)=>{b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
 /* put both wheels on the shown month after a render */
@@ -1666,8 +1673,8 @@ document.addEventListener('scroll',e=>{const el=e.target;if(!el.classList||!el.c
  const R=calRange(),mo=whlIdx(whl('m'))+1,v=`${+R.min.slice(0,4)+whlIdx(whl('y'))}-${String(mo).padStart(2,'0')}`;UI.calM=v>R.max?R.max:v;
  const t=document.querySelector('.calt'),n=MON[UI.calM.slice(5)-1]+' '+UI.calM.slice(0,4);t.querySelector('span').textContent=n;t.querySelector('small').textContent=calCount(UI.calM);t.setAttribute('aria-label',n+'. Close month and year picker');
  clearTimeout(whlT);whlT=setTimeout(()=>{const m=whl('m');if(m&&v>R.max)m.scrollTo({top:(R.max.slice(5)-1)*WROW,behavior:'smooth'})},160)},true);
-/* memories on one calendar day, within the current diary filters */
-function dayExps(iso){const ids=new Set(filteredDishes().map(d=>d.id));return S.exps.filter(e=>e.date===iso&&ids.has(e.dishId)).sort(cmpExp)}
+/* memories on one calendar day, within what the page shows */
+function dayExps(iso){return viewExps().filter(e=>e.date===iso).sort(cmpExp)}
 /* open a memory; when it is an earlier visit of a dish, bring that visit into view */
 function openExp(id){const e=S.exps.find(x=>x.id===id);if(!e)return;push({type:'dish',id:e.dishId});if(latest(e.dishId).id!==id){const el=[...document.querySelectorAll(`.ov:not(.leave) .he[data-exp="${id}"]`)].pop();if(el)el.scrollIntoView({block:'center'})}}
 function dishCard(d,list){
@@ -1747,22 +1754,26 @@ function mapRoute(p){const r=mapSeed(p.map(q=>q.join()).join()),o=[p[0]];for(let
 function mapPlace(pins){const q=pins.map(s=>({s,x:s.x,y:s.y*1.06})),D=17;for(let k=0;k<80;k++)for(let i=0;i<q.length;i++)for(let j=i+1;j<q.length;j++){let dx=q[j].x-q[i].x,dy=q[j].y-q[i].y,d=Math.hypot(dx,dy);if(d>=D)continue;if(d<.01){dx=1;dy=.4;d=1.08}const f=(D-d)/2/d;q[i].x-=dx*f;q[i].y-=dy*f;q[j].x+=dx*f;q[j].y+=dy*f}q.forEach(o=>{o.x=Math.max(9,Math.min(91,o.x));o.y=Math.max(16,Math.min(96,o.y))});return q}
 const PINTINT={'Breakfast':'#FFF6DA','Starters':'#FFEDE2','Mains':'#FFF1E4','Street food':'#E9F8E6','Desserts':'#FFEAF3','Drinks':'#E4F6FD','Coffee & tea':'#F4ECE4'};
 function mapHTML(){
- const rel=allSpots().filter(s=>spotStatus(s.id));
+ /* on your profile: only places behind dishes you share, without the ones whose place you hide */
+ const prof=onProfile(),sh=prof&&viewExps().filter(e=>!e.hideLoc).sort(cmpExp),dAt=id=>dishesAt(id).filter(d=>!sh||sh.some(e=>e.dishId===d.id)),cov=d=>cover(d,sh&&sh.filter(e=>e.dishId===d.id)),stat=id=>!prof?spotStatus(id):dAt(id).length?'visited':'';
+ const rel=allSpots().filter(s=>stat(s.id));
  const cities=[...new Set(rel.map(s=>s.city))];
  const city=UI.mapCity&&cities.includes(UI.mapCity)?UI.mapCity:(cities.includes(S.me.city)?S.me.city:cities[0]||S.me.city||'Mumbai');
+ if(prof&&!rel.length)return `<div class="lock">${ic('pin')}<h2>No places to show</h2><p class="small muted" style="margin-top:6px">You share dishes, but hide where you had them.</p></div>`;
  const pins=rel.filter(s=>s.city===city);
  const loc=S.location==='granted'&&MYLOC[city]&&city===(S.me.city||'Mumbai');
  let h=`<div class="chips">${cities.map(c=>`<button class="chip ${c===city?'on':''}" data-a="mapCity" data-v="${c}">${esc(c)} <span class="n">${rel.filter(s=>s.city===c).length}</span></button>`).join('')}</div>`;
- const first=id=>visitsAt(id).reduce((a,v)=>v.date<a?v.date:a,'9999'),want=id=>S.saved.find(x=>x.spotId===id&&x.status==='want'),seen=id=>(S.posts.find(p=>p.spotId===id&&p.photo&&canSee(p))||{}).photo,plain=x=>x.toFixed(1);
- const at=mapPlace(pins),been=at.filter(o=>spotStatus(o.s.id)==='visited').sort((a,b)=>first(a.s.id)<first(b.s.id)?-1:1),order=been.concat(at.filter(o=>!been.includes(o)));
+ const first=id=>visitsAt(id).reduce((a,v)=>v.date<a?v.date:a,'9999'),want=id=>!prof&&S.saved.find(x=>x.spotId===id&&x.status==='want'),seen=id=>(S.posts.find(p=>p.spotId===id&&p.photo&&canSee(p))||{}).photo,plain=x=>x.toFixed(1);
+ const at=mapPlace(pins),been=at.filter(o=>stat(o.s.id)==='visited').sort((a,b)=>first(a.s.id)<first(b.s.id)?-1:1),order=been.concat(at.filter(o=>!been.includes(o)));
  h+=`<div class="map">${citySVG(city,at)}${been.length>1?`<svg class="rt" viewBox="0 0 100 106" preserveAspectRatio="none" aria-hidden="true"><path d="${mapRoute(been.map(o=>[+plain(o.x),+plain(o.y)]))}" fill="none" stroke="var(--mrt)" stroke-width=".7" stroke-linecap="round"/></svg>`:''}${loc?`<div class="me" style="left:${MYLOC[city].x}%;top:${MYLOC[city].y}%"></div>`:''}
- ${order.map(({s,x,y})=>{const ds=dishesAt(s.id),n=ds.length,sv=want(s.id),saved=spotStatus(s.id)==='saved',cat=n?ds[0].cat:sv&&sv.cat,ph=n?ds.map(d=>cover(d)).find(Boolean):sv&&sv.photo||seen(s.id);return `<button class="pin ${saved?'saved':''}" style="left:${plain(x)}%;top:${plain(y/1.06)}%;--pt:${PINTINT[cat]||'#EEF3F6'}" data-a="${n===1?'openDish':'openSpot'}" data-id="${n===1?ds[0].id:s.id}" aria-label="${esc(s.name)}, ${saved?'saved to try':n+' dish'+(n===1?'':'es')}"><b>${ph?photoHTML(ph,cat):ic('fork',18)}</b>${saved?`<em>${ic('bookmark',10)}</em>`:n>1?`<em>${n}</em>`:''}</button>`}).join('')}</div>
+ ${order.map(({s,x,y})=>{const ds=dAt(s.id),n=ds.length,sv=want(s.id),saved=stat(s.id)==='saved',cat=n?ds[0].cat:sv&&sv.cat,ph=n?ds.map(d=>cov(d)).find(Boolean):sv&&sv.photo||seen(s.id);return `<button class="pin ${saved?'saved':''}" style="left:${plain(x)}%;top:${plain(y/1.06)}%;--pt:${PINTINT[cat]||'#EEF3F6'}" data-a="${n===1?'openDish':'openSpot'}" data-id="${n===1?ds[0].id:s.id}" aria-label="${esc(s.name)}, ${saved?'saved to try':n+' dish'+(n===1?'':'es')}"><b>${ph?photoHTML(ph,cat):ic('fork',18)}</b>${saved?`<em>${ic('bookmark',10)}</em>`:n>1?`<em>${n}</em>`:''}</button>`}).join('')}</div>
  <p class="mapcap">Illustrative map${been.length>1?' · the line follows the order you visited':''}</p>`;
  const cut=order.length>3&&!UI.mapAll;
- if(order.length)h+=`<h2 class="mlh">${esc(city)} · ${order.length} spot${order.length===1?'':'s'}</h2><div class="mlist ${cut?'cut':''}">${(cut?order.slice(0,3):order).map(({s})=>{const ds=dishesAt(s.id),sv=want(s.id);return `<button class="mrow" data-a="openSpot" data-id="${s.id}"><div class="mth">${ds.length?photoHTML(ds.map(d=>cover(d)).find(Boolean),ds[0].cat):photoHTML(sv&&sv.photo||seen(s.id),sv&&sv.cat)}</div><div class="mtx"><b class="ell">${esc(s.name)}</b><span class="ell">${ds.length?esc(ds.map(d=>d.name).join(', ')):'Saved to try'}</span></div></button>`}).join('')}${order.length>3?`<button class="mexp" data-a="mapAll" aria-expanded="${!cut}">${cut?'Expand':'Show less'}</button>`:''}</div>`;
+ if(order.length)h+=`<h2 class="mlh">${esc(city)} · ${order.length} spot${order.length===1?'':'s'}</h2><div class="mlist ${cut?'cut':''}">${(cut?order.slice(0,3):order).map(({s})=>{const ds=dAt(s.id),sv=want(s.id);return `<button class="mrow" data-a="openSpot" data-id="${s.id}"><div class="mth">${ds.length?photoHTML(ds.map(d=>cov(d)).find(Boolean),ds[0].cat):photoHTML(sv&&sv.photo||seen(s.id),sv&&sv.cat)}</div><div class="mtx"><b class="ell">${esc(s.name)}</b><span class="ell">${ds.length?esc(ds.map(d=>d.name).join(', ')):'Saved to try'}</span></div></button>`}).join('')}${order.length>3?`<button class="mexp" data-a="mapAll" aria-expanded="${!cut}">${cut?'Expand':'Show less'}</button>`:''}</div>`;
+ if(prof)return h;
  if(S.location==='granted'&&loc){
   const me=MYLOC[city];const near=pins.map(s=>({s,d:Math.hypot(s.x-me.x,s.y-me.y)*0.14})).sort((a,b)=>a.d-b.d).slice(0,5);
-  h+=`<div class="sec"><h2>Near you now</h2><span class="tiny muted">Using location while the app is open</span></div><div class="list">${near.map(({s,d})=>`<button class="li" data-a="openSpot" data-id="${s.id}"><div class="grow"><div class="t ell">${esc(s.name)}</div><div class="s">${spotStatus(s.id)==='saved'?'Saved to try':dishesAt(s.id).map(x=>x.name).slice(0,2).join(', ')}</div></div><span class="pill">${d.toFixed(1)} km</span></button>`).join('')}</div>`;
+  h+=`<div class="sec"><h2>Near you now</h2><span class="tiny muted">Using location while the app is open</span></div><div class="list">${near.map(({s,d})=>`<button class="li" data-a="openSpot" data-id="${s.id}"><div class="grow"><div class="t ell">${esc(s.name)}</div><div class="s">${stat(s.id)==='saved'?'Saved to try':dAt(s.id).map(x=>x.name).slice(0,2).join(', ')}</div></div><span class="pill">${d.toFixed(1)} km</span></button>`).join('')}</div>`;
  }else if(S.location==='granted'){
   h+=`<div class="note">${ic('info')}<span>Nearby memories show in your home city (${esc(S.me.city)}). You're looking at ${esc(city)}.</span></div>`;
  }else if(S.location==='denied'){
@@ -1858,7 +1869,7 @@ function profileHTML(){
  return `<div class="pfbar"><b class="ell">${ic(m.profileType==='private'?'lock':'globe',16)}${esc(m.username)}</b><div class="row">${bellBtn()}<button class="icon" data-a="openSettings" aria-label="Settings">${ic('gear')}</button></div></div>
  `+pfTop({...meU(),bio:m.bio},cards.length,S.followers.length,fol,esc(m.city),true)+`
  <div class="row pfbt"><button class="btn sm" data-a="editProfile">Edit profile</button>${levelBtn()}</div>
- `+(cards.length?dishGrid(cards):`<div class="lock">${ic('camera')}<h2>Nothing shared yet</h2><p class="small muted" style="margin-top:6px">Dishes you share with friends or everyone show up here.</p></div>`)
+ `+(cards.length?viewSeg(UI.pfView)+PANE+(UI.pfView==='map'?mapHTML():UI.pfView==='timeline'?timelineHTML():dishGrid(cards)):`<div class="lock">${ic('camera')}<h2>Nothing shared yet</h2><p class="small muted" style="margin-top:6px">Dishes you share with friends or everyone show up here.</p></div>`)
  +(own?`<button class="pfown" data-a="tab" data-t="diary">${ic('lock',15)}<span>${cards.length?many(own,'more dish','more dishes'):many(own,'dish','dishes')} only you can see, in your Diary</span></button>`:'');
 }
 function settingsOv(){
@@ -2790,7 +2801,7 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(UI.modal){UI.m
  if(ev.key==='Tab'){const box=document.querySelector('.modal')||[...document.querySelectorAll('.ov:not(.leave)')].pop();if(!box)return;const f=[...box.querySelectorAll('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])')].filter(e=>!e.disabled&&e.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus()}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus()}else if(!box.contains(document.activeElement)){ev.preventDefault();first.focus()}}});
 const A={
  tab:ds=>{const again=UI.tab===ds.t;UI.tab=ds.t;UI.feed=null;UI.calPick=false;histDrop(UI.stack.length);UI.stack=[];render();if(again)$('.main').scrollTo({top:0,behavior:REDUCE()?'auto':'smooth'})},
- view:ds=>{UI.view=ds.v;UI.calPick=false;render()},
+ view:ds=>{UI[onProfile()?'pfView':'view']=ds.v;UI.calPick=false;render()},
  calStep:ds=>{const[y,m]=calShown().split('-').map(Number),d=new Date(y,m-1+(+ds.v),1),R=calRange(),v=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;UI.calM=v<R.min?R.min:v>R.max?R.max:v;UI.calPick=false;render()},
  calPick:()=>{UI.calM=calShown();UI.calPick=!UI.calPick;render();if(!UI.calPick)$('.calt').focus({preventScroll:true})},
  whlPick:(ds,el)=>{const w=el.parentNode;w.scrollTo({top:[...w.children].indexOf(el)*WROW,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},
@@ -2950,7 +2961,7 @@ const A={
  pickAv:ds=>{UI.form.p_av=+ds.v;render()},
  obDone:()=>{const f=UI.form,me={name:f.o_name.trim(),username:f.o_user,avatar:f.o_av??11,bio:'',city:f.o_city||'Mumbai',profileType:f.o_type||'private',defaultVis:f.o_vis||'private'};S=f.o_sample===false?emptyState(me):sample(me);resetUI();save();render();toast(f.o_sample===false?'Welcome! Log your first dish with the + button.':'Welcome! Sample memories loaded.')}
 };
-function resetUI(){Object.assign(UI,{scr:{},feed:null,calM:'',calPick:false,tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',spotOpen:false,stack:[],modal:null,mapCity:'',mapAll:false,savedSeg:'want',search:{q:''},log:null,form:{},ob:0})}
+function resetUI(){Object.assign(UI,{scr:{},feed:null,calM:'',calPick:false,tab:'diary',view:'grid',pfView:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',spotOpen:false,stack:[],modal:null,mapCity:'',mapAll:false,savedSeg:'want',search:{q:''},log:null,form:{},ob:0})}
 function cleanVisits(){S.visits=S.visits.filter(v=>S.exps.some(e=>e.visitId===v.id))}
 function removeDish(id){S.exps=S.exps.filter(e=>e.dishId!==id);S.dishes=S.dishes.filter(d=>d.id!==id);S.collections.forEach(c=>c.items=c.items.filter(it=>!(it.t==='dish'&&it.id===id)));S.saved.forEach(s=>{if(s.dishId===id){s.status='want';delete s.dishId;delete s.triedOn}});cleanVisits()}
 const timers={};
