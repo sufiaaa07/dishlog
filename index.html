@@ -1664,15 +1664,6 @@ function timelineHTML(){
   if(!es)return `<span class="cd ${iso===tdy?'tdy':''}">${k+1}</span>`;const ph=(es.find(e=>e.photos&&e.photos.length)||{}).photos;
   return `<button class="cd has ${iso===tdy?'tdy':''}" data-a="calDay" data-v="${iso}" aria-label="${fmtD(iso)}, ${es.length} memor${es.length>1?'ies':'y'}">${ph?photoHTML(ph[0],'',''):'<span class="cdot"></span>'}<i>${k+1}</i>${es.length>1?`<em>${es.length}</em>`:''}</button>`}).join('')}</div>
  ${pk?`<div class="whls">${[['m','Month',MONL.map((n,k)=>[k+1,n])],['y','Year',[...Array(+R.max.slice(0,4)-R.min.slice(0,4)+1)].map((_,k)=>[+R.min.slice(0,4)+k,+R.min.slice(0,4)+k])]].map(([w,l,o])=>`<div class="whl" data-w="${w}" role="group" aria-label="${l}">${o.map(([v,t])=>`<button data-a="whlPick" data-v="${v}">${t}</button>`).join('')}</div>`).join('')}</div>`:''}</div></div>`;
- const ex=all.filter(e=>e.date.startsWith(cm));
- h+=`<div class="sec"><h2>${MON[cmo-1]} ${cy}</h2></div>`;
- if(!ex.length)h+=`<p class="small muted">No memories in ${MONL[cmo-1]} ${cy}.</p>`;
- let ti=0;
- ex.forEach(e=>{
-  const d=dish(e.dishId),all=expsOf(d.id).slice().reverse(),n=all.findIndex(x=>x.id===e.id)+1;
-  ti++;h+=`<button class="tlc ${ti%2?'':'rev'}" data-a="openDish" data-id="${d.id}"><div class="tt">${photoHTML(e.photos[0],d.cat)}</div>
-   <div class="tx"><div class="n">${esc(d.name)}</div><div class="small muted ell" style="margin-top:3px">${esc(e.hideLoc&&onProfile()?spot(d.spotId).city:spot(d.spotId).name)}</div>
-   <div class="m"><span>${fmtShort(e.date)}</span>${all.length>1?`<span>Visit ${n} of ${all.length}</span>`:''}${e.vis==='private'?`<span>${ic('lock',11)} Only me</span>`:''}<span style="font-size:20px;margin-left:auto">${rxIc(e.reaction,18)}</span></div></div></button>`});
  return h;
 }
 /* ----- Calendar month and year picker ----- */
