@@ -17,15 +17,14 @@ Data is sample data, stored only in your browser (localStorage, with your own ph
 
 ## What's in it
 
-- **Diary:** photo grid, a timeline (a month calendar, tap a day to open it), and a map of your food spots
+- **Your profile:** everything you logged as photos, a timeline (a month calendar, tap a day to open it) or a map, with filters beside them. A small lock marks dishes only you can see. Your level sits beside Edit profile; settings, privacy and your data are behind the gear
 - **Log a dish:** in under a minute, with how it was, note, friends, and visibility per memory (Only me / Friends / Everyone)
 - **Revisits:** a repeat visit never overwrites earlier ones, and a line on the dish page shows how your opinion changed
 - **Discover:** one feed of dishes from people you follow, with a dish from someone new after every two, ready to save or follow
 - **Search:** opens on photos of dishes you haven't had yet. Start typing and it finds dishes, food spots, people and saves, with filters on top
 - **Saved:** want to try, then tried, plus collections
 - **Game layer:** XP and levels, weekly streaks, badges, food passport, a weekly food dare, friends league
-- **Friends' profiles:** the same top as your own, then a photo grid. Tap a photo to open that dish, and scroll on through the rest
-- **Your profile:** looks the way other people's do, with the dishes you share as Photos, a Timeline or a Map. Your level sits beside Edit profile, and only you see it. Settings, privacy and your data are behind the gear. The diary keeps everything, including what only you can see
+- **Friends' profiles:** the same top as your own, then a photo grid of what they share. Tap a photo to open that dish, and scroll on through the rest
 - **Privacy:** private or public profile, bulk visibility, preview as a friend or a stranger, export, delete
 
 ## Design
@@ -38,12 +37,12 @@ Taken from the live prototype on a phone-sized screen, using the built-in sample
 
 <p align="center"><img src="screenshots/01-landing.png" width="260" alt="Dishlog landing screen: Remember every dish. Discover what to try next."></p>
 
-### Diary: photos, timeline and map
+### Your profile: photos, timeline and map
 
-Every dish you've logged, as a photo grid, a month calendar, or a map of your food spots. "On this day" brings back an old memory.
+Every dish you've logged, as a photo grid, a month calendar, or a map of your food spots. Visitors only see what you share.
 
 <p align="center">
-<img src="screenshots/02-diary-photos.png" width="260" alt="Diary photo grid with an On this day memory">
+<img src="screenshots/15-profile.png" width="260" alt="Your profile with counts, your level and a photo grid of your dishes">
 <img src="screenshots/05-timeline-calendar.png" width="260" alt="Timeline month calendar">
 <img src="screenshots/06-map.png" width="260" alt="Map of food spots">
 </p>
@@ -70,7 +69,6 @@ Memories are private by default. You choose who sees each one, set a default, ch
 
 <p align="center">
 <img src="screenshots/12-visibility-per-memory.png" width="260" alt="Who can see this memory: Only me, Friends, Everyone">
-<img src="screenshots/15-profile.png" width="260" alt="Your profile with counts and a photo grid of shared dishes">
 <img src="screenshots/11-privacy-controls.png" width="260" alt="Choosing who sees new dishes">
 </p>
 
@@ -85,10 +83,9 @@ See what friends shared, mixed with dishes from people you don't follow yet. Sav
 
 ### A quiet game layer
 
-Three small tiles on the Diary: dishes, a weekly (not daily) streak and your level. Tap the level for Awards, a set of 18 illustrated award stickers (locked ones stay grey and show your progress round the edge), plus the passport, dare and league. In the passport every country and city has its own illustrated stamp (the Taj Mahal for India, the Gateway of India for Mumbai), pressed in once, the first time you see it after unlocking it. Cuisines have food stamps in the same style. Once a week you spin a wheel of dishes for one food dare ("Let the waiter choose for you"), then log what you ate to win 100 XP. The league puts the top three on a podium of their latest dishes and shows how much XP you need to pass the next friend.
+Your level sits on your profile. Tap it for your weekly (not daily) streak and Awards, a set of 18 illustrated award stickers (locked ones stay grey and show your progress round the edge), plus the passport, dare and league. In the passport every country and city has its own illustrated stamp (the Taj Mahal for India, the Gateway of India for Mumbai), pressed in once, the first time you see it after unlocking it. Cuisines have food stamps in the same style. Once a week you spin a wheel of dishes for one food dare ("Let the waiter choose for you"), then log what you ate to win 100 XP. The league puts the top three on a podium of their latest dishes and shows how much XP you need to pass the next friend.
 
-<p align="center"><img src="screenshots/09-level-card.png" width="260" alt="Tiles for dishes, a 3-week streak and level 5">
-<img src="screenshots/14-awards.png" width="260" alt="Awards: badges as illustrated stickers"></p>
+<p align="center"><img src="screenshots/14-awards.png" width="260" alt="Awards: badges as illustrated stickers"></p>
 
 ## Files
 

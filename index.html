@@ -1165,12 +1165,8 @@ document.documentElement.style.setProperty('--puff',`url("data:image/svg+xml,${e
 .vq{font-size:19px;line-height:1.28;font-weight:600;letter-spacing:-.02em;margin:10px 0 14px}.vq.q0{color:var(--ink2);font-weight:500}
 .vft{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13.5px;color:var(--ink2)}.vft>span{display:inline-flex;align-items:center;gap:5px}.vrx{font-weight:600;color:var(--fg)}
 .vst.nop{min-height:150px}.vst.nop .vq{font-size:22px}.vbg{position:absolute;right:-14px;bottom:-26px;opacity:.09;transform:rotate(-10deg)}
-/* diary summary: one tile, level first */
-.dlv{display:block;width:100%;margin:0 0 12px;padding:15px 18px;border-radius:24px;background:var(--tile);box-shadow:var(--gsh);color:var(--fg);text-align:left}
-.dlv:active{transform:scale(.985)}.dlr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;font-size:14.5px;color:var(--ink2)}.dlr b{font-size:18px;font-weight:650;letter-spacing:-.02em;color:var(--fg)}
 .pfbt{align-items:stretch}.pfbt .mylv{flex:1.55;flex-direction:column;align-items:stretch;justify-content:center;gap:7px;padding:9px 14px}
 .mylvn{display:flex;justify-content:space-between;align-items:baseline;gap:8px;line-height:1.2;white-space:nowrap}.mylvn b{font-weight:600}.mylvn span{font-size:13px;font-weight:500;color:var(--ink2)}.mylv .lbar{height:5px;margin:0;display:block;width:100%}.mylv .lbar i{background:#7CC41C}.phone.dk .mylv .lbar i{background:#95E329}
-.dlv .lbar{margin:12px 0 11px}.dlv .lbar i{background:#7CC41C}.phone.dk .dlv .lbar i{background:#95E329}
 .pfown{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:8px;font-size:14.5px;color:var(--ink2)}.pfown svg{flex:none}
 /* ---- Photos ----
    A photo stands on its own: no tile behind it, clean corners, one fine line around its edge.
@@ -1216,6 +1212,9 @@ document.documentElement.style.setProperty('--puff',`url("data:image/svg+xml,${e
 @media (max-width:374px){.calg{gap:3px 0}.skw{grid-template-columns:repeat(5,1fr)}.skd:nth-child(6){display:none}.ptabs button{font-size:13px;padding:10px 2px;white-space:nowrap;letter-spacing:-.02em}}
 .pin em{font-size:13px;min-width:20px;height:20px}.mexp{min-height:44px}
 .tapx,.spotlink{position:relative}.tapx::after,.spotlink::after{content:'';position:absolute;inset:50% -4px auto;height:44px;transform:translateY(-50%)}
+.pfvw{display:flex;align-items:center;gap:8px;margin-bottom:12px}.pfvw .seg{flex:1;min-width:0;margin:0}.pfvw .icon{width:48px;height:48px;flex:none}
+.pglk{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff}
+.ng button{width:74px}@media (max-width:374px){.ng button{width:68px}}
 </style>
 </head>
 <body>
@@ -1400,7 +1399,7 @@ async function phInit(){
  }catch(e){}
  PH.ready=true;if(S.onboarded&&userPhotos().length&&!UI.log)render();
 }
-const UI={scr:{},tab:'diary',view:'grid',pfView:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',spotOpen:false,stack:[],modal:null,mapCity:'',savedSeg:'want',search:{q:''},log:null,form:{},ob:0};
+const UI={scr:{},tab:'discover',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',spotOpen:false,stack:[],modal:null,mapCity:'',savedSeg:'want',search:{q:''},log:null,form:{},ob:0};
 
 /* ============ Helpers ============ */
 const $=s=>document.querySelector(s);
@@ -1533,7 +1532,7 @@ function morphKids(a,b){
 }
 
 /* ----- Page motion ----- */
-const EASE='cubic-bezier(.32,.72,0,1)',TABS=['diary','discover','saved','profile'];
+const EASE='cubic-bezier(.32,.72,0,1)',TABS=['discover','saved','profile'];
 /* where a layer is right now, so an interrupted move carries on from there instead of jumping */
 function nowAt(el){const run=el.getAnimations().length,c=getComputedStyle(el),o={run,transform:c.transform,opacity:c.opacity};if(run)el.getAnimations().forEach(x=>x.cancel());return o}
 function leaving(el){el.classList.add('leave');el.removeAttribute('id');el.removeAttribute('data-a');el.querySelectorAll('[id]:not(svg *)').forEach(x=>x.removeAttribute('id'));return el} /* drawings keep theirs: their colors and curved text point at them */
@@ -1599,20 +1598,19 @@ function render(){
 const PANE='<!--pane-->';
 function appHTML(){
  const t=UI.tab;let body='';
- if(t==='diary')body=diaryHTML();else if(t==='discover')body=discoverHTML();else if(t==='saved')body=savedHTML();else body=profileHTML();
+ if(t==='discover')body=discoverHTML();else if(t==='saved')body=savedHTML();else body=profileHTML();
  const nreq=0;
  const [top,pane]=body.split(PANE);
- return `<div class="main" data-k="${t}" data-p="${{diary:UI.view,saved:UI.savedSeg,profile:UI.pfView}[t]||''}">${top}${pane==null?'':`<div class="gpane">${pane}</div>`}</div>
+ return `<div class="main" data-k="${t}" data-p="${{saved:UI.savedSeg,profile:UI.view}[t]||''}">${top}${pane==null?'':`<div class="gpane">${pane}</div>`}</div>
  <nav class="nav">
-  <div class="ng"><button data-a="tab" data-t="diary" class="${t==='diary'?'on':''}" aria-label="Diary" aria-current="${t==='diary'?'page':'false'}">${ic('book',22)}<span class="nl">Diary</span></button><button data-a="tab" data-t="discover" class="${t==='discover'?'on':''}" aria-label="Discover" aria-current="${t==='discover'?'page':'false'}">${ic('compass',22)}<span class="nl">Discover</span>${nreq?`<span class="dot">${nreq}</span>`:''}</button></div>
+  <div class="ng"><button data-a="tab" data-t="discover" class="${t==='discover'?'on':''}" aria-label="Discover" aria-current="${t==='discover'?'page':'false'}">${ic('compass',22)}<span class="nl">Discover</span>${nreq?`<span class="dot">${nreq}</span>`:''}</button><button data-a="tab" data-t="saved" class="${t==='saved'?'on':''}" aria-label="Saved" aria-current="${t==='saved'?'page':'false'}">${ic('bookmark',22)}<span class="nl">Saved</span></button><button data-a="tab" data-t="profile" class="${t==='profile'?'on':''}" aria-label="Profile" aria-current="${t==='profile'?'page':'false'}">${ic('user',22)}<span class="nl">Profile</span></button></div>
   <button class="fab" data-a="openLog" aria-label="Log a dish" title="Log a dish"><span class="puff"></span>${ic('plus',26)}<span class="nl">Add</span></button>
-  <div class="ng"><button data-a="tab" data-t="saved" class="${t==='saved'?'on':''}" aria-label="Saved" aria-current="${t==='saved'?'page':'false'}">${ic('bookmark',22)}<span class="nl">Saved</span></button><button data-a="tab" data-t="profile" class="${t==='profile'?'on':''}" aria-label="Profile" aria-current="${t==='profile'?'page':'false'}">${ic('user',22)}<span class="nl">Profile</span></button></div>
  </nav>
  ${UI.stack.map((o,i)=>ovHTML(o,i)).join('')}
  ${UI.modal?`<div class="scrim" data-a="scrim"><div class="modal" data-k="${UI.modal.type}" role="dialog" aria-modal="true" data-stop>${modalHTML()}</div></div>`:''}`;
 }
 
-/* ----- Diary ----- */
+/* ----- Your dishes: filters, Photos, Timeline, Map ----- */
 function topHTML(eyebrow,title,right){const dk=document.querySelector('.phone')?.classList.contains('dk');return `<div class="topbar"><span class="brandpill"><i></i>dishlog</span><div class="row"><button class="icon" data-a="toggleTheme" aria-label="${dk?'Switch to light mode':'Switch to dark mode'}">${ic(dk?'sun':'moon',18)}</button>${bellBtn()}${right||searchBtn()}</div></div><div class="hdr"><h1 class="big">${title}</h1>${eyebrow?`<div class="sub">${esc(eyebrow)}</div>`:''}</div>`}
 function searchBtn(){return `<button class="icon" data-a="openSearch" aria-label="Search">${ic('search',18)}</button>`}
 const filterCount=()=>(UI.cat!=='All')+!!UI.fReact+!!UI.fFav+!!UI.fSpot;
@@ -1628,7 +1626,6 @@ function filterModal(){
  <div class="label">Food spot</div><button class="chip spchip ${UI.fSpot?'on':''} ${UI.spotOpen?'open':''}" data-a="spotOpen" aria-expanded="${!!UI.spotOpen}">${ic('pin',14)} <span>${cur?esc(cur.name):'Any spot'}</span>${ic('down',14)}</button>${UI.spotOpen?`<div class="fpwrap"><div class="fplist" role="listbox">${opt('','Any spot')}${spots.map(s=>opt(s.id,esc(s.name)+' <span>'+esc(s.city||s.country||'')+'</span>')).join('')}</div><i class="fptrack"><b class="fpthumb"></b></i></div>`:''}</div>
  <button class="btn pri full fltgo" data-a="closeModal">${n?`Show ${n} dish${n===1?'':'es'}`:'No dishes match'}</button>`;
 }
-function greet(){const h=new Date().getHours();return(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', '+(S.me.name||'').split(' ')[0]}
 function filteredDishes(){
  return S.dishes.filter(d=>{const L=latest(d.id);if(!L)return false;
   if(UI.cat!=='All'&&d.cat!==UI.cat)return false;
@@ -1637,23 +1634,9 @@ function filteredDishes(){
   if(UI.fSpot&&d.spotId!==UI.fSpot)return false;return true})
  .sort((a,b)=>cmpExp(latest(a.id),latest(b.id)));
 }
-function diaryHTML(){
- const nd=S.dishes.length,nv=S.visits.length,ns=new Set(S.visits.map(v=>v.spotId)).size,nc=new Set(S.visits.map(v=>spot(v.spotId).city)).size;
- let h=topHTML('',esc(greet()),nd?filterBtn()+searchBtn():'');
- if(!nd)return h+`<div class="empty">${emptyArt(11)}<h2>Your food diary starts here</h2><p>Log the last thing you ate that you want to remember. It takes under a minute, and only you can see it unless you choose otherwise.</p><br><button class="btn pri" data-a="openLog">${ic('camera')} Log your first dish</button></div>`;
- h+=levelTile(many(nd,'dish','dishes'))+`
- ${viewSeg(UI.view)}`+PANE;
- if(UI.view==='map')return h+mapHTML();
- const ds=filteredDishes();
- if(!ds.length)return h+`<div class="empty">${emptyArt(6)}<h2>Nothing matches</h2><p>Try other filters or clear them.</p><br><button class="btn" data-a="clearFilters">Clear filters</button></div>`;
- if(UI.view==='grid')return h+`<div class="grid">${ds.map(d=>dishCard(d)).join('')}</div>`;
- return h+timelineHTML();
-}
-/* Photos, Timeline and Map, on the diary and on your own profile. The diary goes through everything that
-   matches its filters; your profile only through what you share with friends or everyone */
 const viewSeg=on=>`<div class="seg">${[['grid','Photos'],['timeline','Timeline'],['map','Map']].map(([k,l])=>`<button class="${on===k?'on':''}" data-a="view" data-v="${k}">${l}</button>`).join('')}</div>`;
-const onProfile=()=>UI.tab==='profile';
-function viewExps(){if(onProfile())return S.exps.filter(e=>e.vis!=='private');const ids=new Set(filteredDishes().map(d=>d.id));return S.exps.filter(e=>ids.has(e.dishId))}
+/* every memory that matches the filters */
+function viewExps(){const ids=new Set(filteredDishes().map(d=>d.id));return S.exps.filter(e=>ids.has(e.dishId))}
 function timelineHTML(){
  let h='';const all=viewExps().sort(cmpExp);
  const R=calRange(),cm=calShown();const[cy,cmo]=cm.split('-').map(Number);
@@ -1763,30 +1746,26 @@ function mapRoute(p){const r=mapSeed(p.map(q=>q.join()).join()),o=[p[0]];for(let
 function mapPlace(pins){const q=pins.map(s=>({s,x:s.x,y:s.y*1.06})),D=17;for(let k=0;k<80;k++)for(let i=0;i<q.length;i++)for(let j=i+1;j<q.length;j++){let dx=q[j].x-q[i].x,dy=q[j].y-q[i].y,d=Math.hypot(dx,dy);if(d>=D)continue;if(d<.01){dx=1;dy=.4;d=1.08}const f=(D-d)/2/d;q[i].x-=dx*f;q[i].y-=dy*f;q[j].x+=dx*f;q[j].y+=dy*f}q.forEach(o=>{o.x=Math.max(9,Math.min(91,o.x));o.y=Math.max(16,Math.min(96,o.y))});return q}
 const PINTINT={'Breakfast':'#FFF6DA','Starters':'#FFEDE2','Mains':'#FFF1E4','Street food':'#E9F8E6','Desserts':'#FFEAF3','Drinks':'#E4F6FD','Coffee & tea':'#F4ECE4'};
 function mapHTML(){
- /* on your profile: only places behind dishes you share, without the ones whose place you hide */
- const prof=onProfile(),sh=prof&&viewExps().filter(e=>!e.hideLoc).sort(cmpExp),dAt=id=>dishesAt(id).filter(d=>!sh||sh.some(e=>e.dishId===d.id)),cov=d=>cover(d,sh&&sh.filter(e=>e.dishId===d.id)),stat=id=>!prof?spotStatus(id):dAt(id).length?'visited':'';
- const rel=allSpots().filter(s=>stat(s.id));
+ const rel=allSpots().filter(s=>spotStatus(s.id));
  const cities=[...new Set(rel.map(s=>s.city))];
  const city=UI.mapCity&&cities.includes(UI.mapCity)?UI.mapCity:(cities.includes(S.me.city)?S.me.city:cities[0]||S.me.city||'Mumbai');
- if(prof&&!rel.length)return `<div class="lock">${ic('pin')}<h2>No places to show</h2><p class="small muted" style="margin-top:6px">You share dishes, but hide where you had them.</p></div>`;
  const pins=rel.filter(s=>s.city===city);
  const loc=S.location==='granted'&&MYLOC[city]&&city===(S.me.city||'Mumbai');
  let h=`<div class="chips">${cities.map(c=>`<button class="chip ${c===city?'on':''}" data-a="mapCity" data-v="${c}">${esc(c)} <span class="n">${rel.filter(s=>s.city===c).length}</span></button>`).join('')}</div>`;
- const first=id=>visitsAt(id).reduce((a,v)=>v.date<a?v.date:a,'9999'),want=id=>!prof&&S.saved.find(x=>x.spotId===id&&x.status==='want'),seen=id=>(S.posts.find(p=>p.spotId===id&&p.photo&&canSee(p))||{}).photo,plain=x=>x.toFixed(1);
- const at=mapPlace(pins),been=at.filter(o=>stat(o.s.id)==='visited').sort((a,b)=>first(a.s.id)<first(b.s.id)?-1:1),order=been.concat(at.filter(o=>!been.includes(o)));
+ const first=id=>visitsAt(id).reduce((a,v)=>v.date<a?v.date:a,'9999'),want=id=>S.saved.find(x=>x.spotId===id&&x.status==='want'),seen=id=>(S.posts.find(p=>p.spotId===id&&p.photo&&canSee(p))||{}).photo,plain=x=>x.toFixed(1);
+ const at=mapPlace(pins),been=at.filter(o=>spotStatus(o.s.id)==='visited').sort((a,b)=>first(a.s.id)<first(b.s.id)?-1:1),order=been.concat(at.filter(o=>!been.includes(o)));
  h+=`<div class="map">${citySVG(city,at)}${been.length>1?`<svg class="rt" viewBox="0 0 100 106" preserveAspectRatio="none" aria-hidden="true"><path d="${mapRoute(been.map(o=>[+plain(o.x),+plain(o.y)]))}" fill="none" stroke="var(--mrt)" stroke-width=".7" stroke-linecap="round"/></svg>`:''}${loc?`<div class="me" style="left:${MYLOC[city].x}%;top:${MYLOC[city].y}%"></div>`:''}
- ${order.map(({s,x,y})=>{const ds=dAt(s.id),n=ds.length,sv=want(s.id),saved=stat(s.id)==='saved',cat=n?ds[0].cat:sv&&sv.cat,ph=n?ds.map(d=>cov(d)).find(Boolean):sv&&sv.photo||seen(s.id);return `<button class="pin ${saved?'saved':''}" style="left:${plain(x)}%;top:${plain(y/1.06)}%;--pt:${PINTINT[cat]||'#EEF3F6'}" data-a="${n===1?'openDish':'openSpot'}" data-id="${n===1?ds[0].id:s.id}" aria-label="${esc(s.name)}, ${saved?'saved to try':n+' dish'+(n===1?'':'es')}"><b>${ph?photoHTML(ph,cat):ic('fork',18)}</b>${saved?`<em>${ic('bookmark',10)}</em>`:n>1?`<em>${n}</em>`:''}</button>`}).join('')}</div>
+ ${order.map(({s,x,y})=>{const ds=dishesAt(s.id),n=ds.length,sv=want(s.id),saved=spotStatus(s.id)==='saved',cat=n?ds[0].cat:sv&&sv.cat,ph=n?ds.map(d=>cover(d)).find(Boolean):sv&&sv.photo||seen(s.id);return `<button class="pin ${saved?'saved':''}" style="left:${plain(x)}%;top:${plain(y/1.06)}%;--pt:${PINTINT[cat]||'#EEF3F6'}" data-a="${n===1?'openDish':'openSpot'}" data-id="${n===1?ds[0].id:s.id}" aria-label="${esc(s.name)}, ${saved?'saved to try':n+' dish'+(n===1?'':'es')}"><b>${ph?photoHTML(ph,cat):ic('fork',18)}</b>${saved?`<em>${ic('bookmark',10)}</em>`:n>1?`<em>${n}</em>`:''}</button>`}).join('')}</div>
  <p class="mapcap">Illustrative map${been.length>1?' · the line follows the order you visited':''}</p>`;
  const cut=order.length>3&&!UI.mapAll;
- if(order.length)h+=`<h2 class="mlh">${esc(city)} · ${order.length} spot${order.length===1?'':'s'}</h2><div class="mlist ${cut?'cut':''}">${(cut?order.slice(0,3):order).map(({s})=>{const ds=dAt(s.id),sv=want(s.id);return `<button class="mrow" data-a="openSpot" data-id="${s.id}"><div class="mth">${ds.length?photoHTML(ds.map(d=>cov(d)).find(Boolean),ds[0].cat):photoHTML(sv&&sv.photo||seen(s.id),sv&&sv.cat)}</div><div class="mtx"><b class="ell">${esc(s.name)}</b><span class="ell">${ds.length?esc(ds.map(d=>d.name).join(', ')):'Saved to try'}</span></div></button>`}).join('')}${order.length>3?`<button class="mexp" data-a="mapAll" aria-expanded="${!cut}">${cut?'Expand':'Show less'}</button>`:''}</div>`;
- if(prof)return h;
+ if(order.length)h+=`<h2 class="mlh">${esc(city)} · ${order.length} spot${order.length===1?'':'s'}</h2><div class="mlist ${cut?'cut':''}">${(cut?order.slice(0,3):order).map(({s})=>{const ds=dishesAt(s.id),sv=want(s.id);return `<button class="mrow" data-a="openSpot" data-id="${s.id}"><div class="mth">${ds.length?photoHTML(ds.map(d=>cover(d)).find(Boolean),ds[0].cat):photoHTML(sv&&sv.photo||seen(s.id),sv&&sv.cat)}</div><div class="mtx"><b class="ell">${esc(s.name)}</b><span class="ell">${ds.length?esc(ds.map(d=>d.name).join(', ')):'Saved to try'}</span></div></button>`}).join('')}${order.length>3?`<button class="mexp" data-a="mapAll" aria-expanded="${!cut}">${cut?'Expand':'Show less'}</button>`:''}</div>`;
  if(S.location==='granted'&&loc){
   const me=MYLOC[city];const near=pins.map(s=>({s,d:Math.hypot(s.x-me.x,s.y-me.y)*0.14})).sort((a,b)=>a.d-b.d).slice(0,5);
-  h+=`<div class="sec"><h2>Near you now</h2><span class="tiny muted">Using location while the app is open</span></div><div class="list">${near.map(({s,d})=>`<button class="li" data-a="openSpot" data-id="${s.id}"><div class="grow"><div class="t ell">${esc(s.name)}</div><div class="s">${stat(s.id)==='saved'?'Saved to try':dAt(s.id).map(x=>x.name).slice(0,2).join(', ')}</div></div><span class="pill">${d.toFixed(1)} km</span></button>`).join('')}</div>`;
+  h+=`<div class="sec"><h2>Near you now</h2><span class="tiny muted">Using location while the app is open</span></div><div class="list">${near.map(({s,d})=>`<button class="li" data-a="openSpot" data-id="${s.id}"><div class="grow"><div class="t ell">${esc(s.name)}</div><div class="s">${spotStatus(s.id)==='saved'?'Saved to try':dishesAt(s.id).map(x=>x.name).slice(0,2).join(', ')}</div></div><span class="pill">${d.toFixed(1)} km</span></button>`).join('')}</div>`;
  }else if(S.location==='granted'){
   h+=`<div class="note">${ic('info')}<span>Nearby memories show in your home city (${esc(S.me.city)}). You're looking at ${esc(city)}.</span></div>`;
  }else if(S.location==='denied'){
-  h+=`<div class="banner">${ic('nav')}<div class="grow small">Location is off. Your map and diary still work. You just won't see "near you".</div><button class="btn sm" data-a="askLoc">Turn on</button></div>`;
+  h+=`<div class="banner">${ic('nav')}<div class="grow small">Location is off. Your map and dishes still work. You just won't see "near you".</div><button class="btn sm" data-a="askLoc">Turn on</button></div>`;
  }else{
   h+=`<div class="banner">${ic('nav')}<div class="grow small"><b>See memories near you</b><br><span class="muted">Optional. Only used while Dishlog is open.</span></div><button class="btn sm dark" data-a="askLoc">Near me</button></div>`;
  }
@@ -1819,7 +1798,7 @@ function relBtn(u){
 }
 function postHTML(p,fresh){
  const u=user(p.userId),s=spot(p.spotId),mine=inDiary(p.dish,p.spotId),sv=savedFor(p.dish,p.spotId),liked=S.likes[p.id];
- const sb=mine?`<button class="in" data-a="openDish" data-id="${mine.id}">${ic('check',22)} In your diary</button>`:sv?`<button class="in" data-a="unsavePost" data-id="${sv.id}" aria-pressed="true">${ic('bookmark',22)} Saved</button>`:`<button data-a="savePost" data-id="${p.id}">${ic('bookmark',22)} Want to try</button>`;
+ const sb=mine?`<button class="in" data-a="openDish" data-id="${mine.id}">${ic('check',22)} You've had this</button>`:sv?`<button class="in" data-a="unsavePost" data-id="${sv.id}" aria-pressed="true">${ic('bookmark',22)} Saved</button>`:`<button data-a="savePost" data-id="${p.id}">${ic('bookmark',22)} Want to try</button>`;
   const sub=fresh?'Suggested for you':p.vis==='connections'?'Shared with friends':'';
  return `<div class="post"><div class="ph-h"><button class="ph-u" data-a="openUser" data-id="${u.id}">${avatar(u)}<div class="grow"><div class="pwho"><b>${esc(u.name)}</b><span>${ago(p.date)}</span></div>${sub?`<div class="tiny muted">${sub}</div>`:''}</div></button>${fresh?relBtn(u):''}</div>
   ${p.note?`<p class="pnote">${esc(p.note)}</p>`:''}
@@ -1860,26 +1839,27 @@ function itemPhoto(it){if(it.t==='saved'){const sv=S.saved.find(x=>x.id===it.id)
 
 /* ----- Profile ----- */
 const many=(n,one,more)=>`${n} ${n===1?one:more}`;
-/* your profile looks the way other people's do: same top, then a photo grid of what you share. The diary keeps everything */
+/* your profile has the same top as other people's, then everything you logged. Visitors only get sharedDishes */
 const sharedDishes=(see=['connections','public'])=>S.dishes.map(d=>({d,ex:expsOf(d.id).filter(e=>see.includes(e.vis))})).filter(x=>x.ex.length).sort((a,b)=>cmpExp(a.ex[0],b.ex[0]));
-const dishGrid=cards=>`<div class="pgrid">${cards.map(({d,ex})=>`<button data-a="openDish" data-id="${d.id}" aria-label="${esc(d.name)} at ${esc(spot(d.spotId).name)}">${photoHTML(cover(d,ex),d.cat)}</button>`).join('')}</div>`;
-/* level and progress at a glance, on the diary. Opens your progress */
-function levelTile(left){
- const G=game(),wk=G.streak?many(G.streak,'week','weeks')+(G.streak>1?' in a row':''):'';
- return `<button class="dlv" data-a="openGame" data-v="badges"><span class="dlr"><b>Level ${G.lv}, ${esc(G.lvName)}</b><span>${G.lvMax?many(G.lvMax-G.xp,'point','points')+' to go':'Top level'}</span></span><i class="lbar" aria-hidden="true"><i style="width:${G.pct}%"></i></i><span class="dlr"><span>${left}</span>${wk?`<span>${wk}</span>`:''}</span></button>`;
-}
-/* the same, button-sized, on your own profile. Visitors never see it */
+const onlyMe=ex=>ex.every(e=>e.vis==='private');
+const dishGrid=cards=>`<div class="pgrid">${cards.map(({d,ex})=>`<button data-a="openDish" data-id="${d.id}" aria-label="${esc(d.name)} at ${esc(spot(d.spotId).name)}${onlyMe(ex)?', only you can see it':''}">${photoHTML(cover(d,ex),d.cat)}${onlyMe(ex)?`<i class="pglk">${ic('lock',13)}</i>`:''}</button>`).join('')}</div>`;
+/* level and progress at a glance. Opens your progress. Visitors never see it */
 function levelBtn(){
  const G=game();
  return `<button class="btn sm mylv" data-a="openGame" data-v="badges" aria-label="Level ${G.lv}, ${esc(G.lvName)}. ${G.lvMax?many(G.lvMax-G.xp,'point','points')+' to go':'Top level'}. Open your progress"><span class="mylvn"><b>${esc(G.lvName)}</b><span>Level ${G.lv}</span></span><i class="lbar" aria-hidden="true"><i style="width:${G.pct}%"></i></i></button>`;
 }
 function profileHTML(){
- const m=S.me,cards=sharedDishes(),own=S.dishes.length-cards.length,fol=S.users.filter(u=>u.rel==='following'||u.rel==='connected').length;
- return `<div class="pfbar"><b class="ell">${ic(m.profileType==='private'?'lock':'globe',16)}${esc(m.username)}</b><div class="row">${bellBtn()}<button class="icon" data-a="openSettings" aria-label="Settings">${ic('gear')}</button></div></div>
- `+pfTop({...meU(),bio:m.bio},cards.length,S.followers.length,fol,esc(m.city),true)+`
+ const m=S.me,nd=S.dishes.length,ds=filteredDishes().map(d=>({d,ex:expsOf(d.id)})),own=S.dishes.filter(d=>onlyMe(expsOf(d.id))).length,fol=S.users.filter(u=>u.rel==='following'||u.rel==='connected').length;
+ let h=`<div class="pfbar"><b class="ell">${ic(m.profileType==='private'?'lock':'globe',16)}${esc(m.username)}</b><div class="row">${nd?searchBtn():''}${bellBtn()}<button class="icon" data-a="openSettings" aria-label="Settings">${ic('gear')}</button></div></div>
+ `+pfTop({...meU(),bio:m.bio},nd,S.followers.length,fol,esc(m.city),true)+`
  <div class="row pfbt"><button class="btn sm" data-a="editProfile">Edit profile</button>${levelBtn()}</div>
- `+(cards.length?viewSeg(UI.pfView)+PANE+(UI.pfView==='map'?mapHTML():UI.pfView==='timeline'?timelineHTML():dishGrid(cards)):`<div class="lock">${ic('camera')}<h2>Nothing shared yet</h2><p class="small muted" style="margin-top:6px">Dishes you share with friends or everyone show up here.</p></div>`)
- +(own?`<button class="pfown" data-a="tab" data-t="diary">${ic('lock',15)}<span>${cards.length?many(own,'more dish','more dishes'):many(own,'dish','dishes')} only you can see, in your Diary</span></button>`:'');
+ `;
+ if(!nd)return h+`<div class="lock">${ic('camera')}<h2>Your dishes go here</h2><p class="small muted" style="margin:6px 0 16px">Log the last thing you ate that you want to remember. Only you can see it unless you choose otherwise.</p><button class="btn pri" data-a="openLog">Log your first dish</button></div>`;
+ h+=`<div class="pfvw">${viewSeg(UI.view)}${filterBtn()}</div>`+PANE;
+ if(UI.view==='map')return h+mapHTML();
+ if(!ds.length)return h+`<div class="empty">${emptyArt(6)}<h2>Nothing matches</h2><p>Try other filters or clear them.</p><br><button class="btn" data-a="clearFilters">Clear filters</button></div>`;
+ if(UI.view==='timeline')return h+timelineHTML();
+ return h+dishGrid(ds)+(own&&!filterCount()?`<p class="pfown">${ic('lock',15)}<span>Only you can see the ${own===1?'dish':own+' dishes'} with a lock</span></p>`:'');
 }
 function settingsOv(){
  const m=S.me,G=game(),pv=m.profileType==='private',cnt={private:0,connections:0,public:0};S.exps.forEach(e=>cnt[e.vis]++);
@@ -2082,7 +2062,7 @@ function searchTyped(){
  $('#sclr').hidden=!UI.search.q;$('#sres').innerHTML=searchResults();
  if(was!==now&&!REDUCE())['#sfil','#sres'].forEach(x=>$(x).animate([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'}));
 }
-/* before typing: photos of dishes from friends and public profiles that aren't in your diary yet */
+/* before typing: photos of dishes from friends and public profiles that you haven't logged yet */
 function browsePosts(){
  const seen=new Set();
  return S.posts.filter(p=>p.photo&&canSee(p)&&!inDiary(p.dish,p.spotId)).sort((a,b)=>a.date<b.date?1:-1)
@@ -2153,7 +2133,7 @@ function logOv(){
  }
  b+=`<div class="lgsec"><textarea class="lgin" id="logNote" data-lf="note" rows="2" aria-label="Note" placeholder="Add a note">${esc(L.note)}</textarea></div></div>
  <div class="stg" style="margin-top:14px">${row('cal','logWhen','When',logDay(L.date))}${logPals().length?row('users','logWith','With',L.friends.length?esc(L.friends.map(f=>user(f).name.split(' ')[0]).join(', ')):'Add friends'):''}${row(VIS[L.vis].ic,'logSee','Who can see it',VIS[L.vis].l)}${L.mode==='revisit'?'':row('grid','logCat','Category',`<span id="logCatV">${L.cat||'None'}</span>`)}</div>`;
- return [head,`<div class="lgs" data-k="lg-info" tabindex="-1">${b}</div>`,`<button class="btn pri full" style="min-height:52px;font-size:17px" data-a="saveLog">${L.mode==='edit'?'Save changes':'Save to my diary'}</button>`];
+ return [head,`<div class="lgs" data-k="lg-info" tabindex="-1">${b}</div>`,`<button class="btn pri full" style="min-height:52px;font-size:17px" data-a="saveLog">${L.mode==='edit'?'Save changes':'Save dish'}</button>`];
 }
 const logErr=k=>UI.log.showMiss&&logMissing().includes(k)?{'dish name':'Add the dish name to save','food spot':'Add the place to save'}[k]:'';
 const recentSpots=()=>[...new Set(S.visits.slice().sort((a,b)=>a.date<b.date?1:-1).map(v=>v.spotId))].slice(0,5).map(spot);
@@ -2716,7 +2696,7 @@ function shareModal(M){
  const D=shareData(M);
  const card=M.t==='col'?`<div class="sharecard"><div class="eyebrow">Collection</div><div class="disp" style="font-size:22px;line-height:1.15;margin:6px 0 10px">${esc(D.title)}</div><pre style="white-space:pre-wrap;font:500 13px/1.5 'Inter Tight',-apple-system,'Helvetica Neue',Arial,sans-serif;color:#E9E4DC">${esc(D.text.split('\n\n')[0].split('\n').slice(1).join('\n'))}</pre><div class="wm" style="font-size:18px;margin-top:12px">dishlog</div></div>`:
  `<div class="sharecard"><div class="sct">${photoHTML(D.photo,D.cat)}</div><div class="disp" style="font-size:22px;line-height:1.15;margin-top:12px">${esc(D.title)}</div><div class="small" style="color:#C9C2B9;margin-top:4px">${ic('pin',13)} ${esc(D.where)}</div><div style="margin-top:8px">${rxPill(D.react)}</div>${D.note?`<div class="small" style="margin-top:8px;color:#E9E4DC">“${esc(D.note)}”</div>`:''}<div class="wm" style="font-size:18px;margin-top:10px">dishlog</div></div>`;
- return `<h2>Share ${M.t==='col'?'this collection':'this dish'}</h2><p class="muted small" style="margin-bottom:12px">Sends a card and a short message. Nothing else from your diary is shared.${D.hidden?' The exact place stays hidden, as you set.':''}${D.priv?' This memory is set to Only me in Dishlog; sharing it here is a one-off.':''}</p>${card}
+ return `<h2>Share ${M.t==='col'?'this collection':'this dish'}</h2><p class="muted small" style="margin-bottom:12px">Sends a card and a short message. Nothing else you logged is shared.${D.hidden?' The exact place stays hidden, as you set.':''}${D.priv?' This memory is set to Only me in Dishlog; sharing it here is a one-off.':''}</p>${card}
  <div class="row" style="margin-top:14px"><button class="btn pri" style="flex:1" data-a="doShare">${ic('share')} Share</button><button class="btn" data-a="copyShare">${ic('copy')} Copy text</button>${M.t==='col'?'':`<button class="btn" data-a="saveCard" aria-label="Save image">${ic('dl')}</button>`}</div>`;
 }
 async function cardPNG(D){
@@ -2781,7 +2761,7 @@ function obHTML(){
  <div class="label">Username</div><input class="field" data-f="o_user" value="${esc(f.o_user||'')}" placeholder="e.g. sufia.eats" autocapitalize="off">
  <div class="label">Home city</div><select class="field" data-f="o_city">${CITYLIST.map(c=>`<option ${(f.o_city||'Mumbai')===c?'selected':''}>${c}</option>`).join('')}</select>
  ${f.err?`<p class="small" style="color:#B23A22;margin-top:10px">${esc(f.err)}</p>`:''}<div style="flex:1"></div><button class="btn dark full" style="margin-top:20px" data-a="ob1">Continue</button></div>`;
- return `<div class="ob" data-k="ob2"><button class="icon" data-a="ob" data-v="1">${ic('back')}</button><h1 style="margin-top:18px">Your diary is yours</h1><p class="muted" style="margin-top:6px">You can change all of this later in Profile.</p>
+ return `<div class="ob" data-k="ob2"><button class="icon" data-a="ob" data-v="1">${ic('back')}</button><h1 style="margin-top:18px">Your dishes are yours</h1><p class="muted" style="margin-top:6px">You can change all of this later in Profile.</p>
  <div class="label">Profile type</div>
  <button class="opt-row ${(f.o_type||'private')==='private'?'on':''}" data-a="oType" data-v="private"><span class="oi">${ic('lock')}</span><div class="grow"><div style="font-weight:600">Private <span class="pill grn" style="margin-left:4px">Recommended</span></div><div class="tiny muted">People ask to connect before seeing anything you share.</div></div></button>
  <button class="opt-row ${f.o_type==='public'?'on':''}" data-a="oType" data-v="public"><span class="oi">${ic('globe')}</span><div class="grow"><div style="font-weight:600">Public</div><div class="tiny muted">Anyone can follow you and see memories you mark Everyone.</div></div></button>
@@ -2810,7 +2790,7 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(UI.modal){UI.m
  if(ev.key==='Tab'){const box=document.querySelector('.modal')||[...document.querySelectorAll('.ov:not(.leave)')].pop();if(!box)return;const f=[...box.querySelectorAll('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])')].filter(e=>!e.disabled&&e.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus()}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus()}else if(!box.contains(document.activeElement)){ev.preventDefault();first.focus()}}});
 const A={
  tab:ds=>{const again=UI.tab===ds.t;UI.tab=ds.t;UI.feed=null;UI.calPick=false;histDrop(UI.stack.length);UI.stack=[];render();if(again)$('.main').scrollTo({top:0,behavior:REDUCE()?'auto':'smooth'})},
- view:ds=>{UI[onProfile()?'pfView':'view']=ds.v;UI.calPick=false;render()},
+ view:ds=>{UI.view=ds.v;UI.calPick=false;render()},
  calStep:ds=>{const[y,m]=calShown().split('-').map(Number),d=new Date(y,m-1+(+ds.v),1),R=calRange(),v=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;UI.calM=v<R.min?R.min:v>R.max?R.max:v;UI.calPick=false;render()},
  calPick:()=>{UI.calM=calShown();UI.calPick=!UI.calPick;render();if(!UI.calPick)$('.calt').focus({preventScroll:true})},
  whlPick:(ds,el)=>{const w=el.parentNode;w.scrollTo({top:[...w.children].indexOf(el)*WROW,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},
@@ -2853,12 +2833,12 @@ const A={
  rewardSee:()=>{UI.modal=null;const o=UI.stack[UI.stack.length-1];if(o&&o.type==='game'){o.id='badges';render()}else push({type:'game',id:'badges'})},
  modalOk:()=>{const f=UI.modal.onOk;UI.modal=null;f&&f();save();render()},
  toastAct:()=>{const a=UI.toastAct;$('#toast').innerHTML='';a&&a.fn();save();render()},
- // diary
+ // your dishes
  fav:ds=>{const d=dish(ds.id);d.fav=!d.fav;save();render();toast(d.fav?'Added to favourites':'Removed from favourites')},
  visMenu:ds=>{UI.modal={type:'vis',id:ds.id};render()},
  setVis:ds=>{const e=S.exps.find(x=>x.id===UI.modal.id);e.vis=ds.v;UI.modal=null;save();render();toast('Now visible to: '+VIS[ds.v].l+'. Photos, note and location follow.')},
  delExp:ds=>{const e=S.exps.find(x=>x.id===ds.id),d=dish(e.dishId),n=expsOf(d.id).length;
-  UI.modal={type:'confirm',title:'Delete this visit?',body:n>1?`The ${fmtD(e.date)} memory, its photos and note will be deleted. Your other ${n-1} visit${n>2?'s':''} of ${esc(d.name)} are kept.`:`This is your only visit for ${esc(d.name)}, so the dish will be removed from your diary too.`,ok:'Delete visit',danger:true,onOk:()=>{const snap=snapshot();S.exps=S.exps.filter(x=>x.id!==e.id);cleanVisits();if(n===1){removeDish(d.id);UI.stack.pop();histDrop(1)}toast('Visit deleted',{label:'Undo',fn:()=>{restore(snap);toast('Visit restored')}})}};render()},
+  UI.modal={type:'confirm',title:'Delete this visit?',body:n>1?`The ${fmtD(e.date)} memory, its photos and note will be deleted. Your other ${n-1} visit${n>2?'s':''} of ${esc(d.name)} are kept.`:`This is your only visit for ${esc(d.name)}, so the dish will be removed from your profile too.`,ok:'Delete visit',danger:true,onOk:()=>{const snap=snapshot();S.exps=S.exps.filter(x=>x.id!==e.id);cleanVisits();if(n===1){removeDish(d.id);UI.stack.pop();histDrop(1)}toast('Visit deleted',{label:'Undo',fn:()=>{restore(snap);toast('Visit restored')}})}};render()},
  delDish:ds=>{const d=dish(ds.id),n=expsOf(d.id).length;UI.modal={type:'confirm',title:`Delete ${esc(d.name)}?`,body:`This deletes the dish and all ${n} visit${n>1?'s':''} in its history, with their photos and notes. Other dishes from the same food spot are not affected.`,ok:`Delete dish and ${n} visit${n>1?'s':''}`,danger:true,onOk:()=>{const snap=snapshot();removeDish(d.id);UI.stack.pop();histDrop(1);toast('Dish deleted',{label:'Undo',fn:()=>{restore(snap);toast('Dish restored')}})}};render()},
  // new
  share:ds=>{UI.modal={type:'share',t:ds.t,id:ds.id};render()},
@@ -2897,7 +2877,7 @@ const A={
  saveSpot:ds=>{const s=spot(ds.id);S.saved.push({id:uid('sv'),type:'spot',name:s.name,spotId:s.id,cat:'',photo:null,source:null,status:'want',added:todayISO()});save();render();toast('Saved to Want to try')},
  visitMore:ds=>{UI.modal={type:'visitMore',id:ds.id};render()},
  savedMore:ds=>{UI.modal={type:'savedMore',id:ds.id};render()},
- removeSaved:ds=>{UI.modal=null;const i=S.saved.findIndex(x=>x.id===ds.id),it=S.saved[i];S.saved.splice(i,1);save();render();toast('Removed from saved. Your diary is untouched.',{label:'Undo',fn:()=>S.saved.splice(i,0,it)})},
+ removeSaved:ds=>{UI.modal=null;const i=S.saved.findIndex(x=>x.id===ds.id),it=S.saved[i];S.saved.splice(i,1);save();render();toast('Removed from saved. Your dishes are untouched.',{label:'Undo',fn:()=>S.saved.splice(i,0,it)})},
  // collections
  newCol:ds=>{UI.form={c_title:'',c_city:'',c_theme:'',c_vis:'private',addT:ds.t,addId:ds.id};UI.modal={type:'colForm'};render()},
  editCol:ds=>{const c=S.collections.find(x=>x.id===ds.id);UI.form={c_title:c.title,c_city:c.city,c_theme:c.theme,c_vis:c.vis};UI.modal={type:'colForm',id:c.id};render()},
@@ -2911,7 +2891,7 @@ const A={
  colToggle:ds=>{const c=S.collections.find(x=>x.id===UI.modal.id),i=c.items.findIndex(it=>it.t===ds.t&&it.id===ds.id);if(i>=0)c.items.splice(i,1);else c.items.push({t:ds.t,id:ds.id});save();render()},
  addToCol:ds=>{UI.modal={type:'addToCol',t:ds.t,id:ds.id};render()},
  toggleInCol:ds=>{const M=UI.modal,c=S.collections.find(x=>x.id===ds.id),i=c.items.findIndex(it=>it.t===M.t&&it.id===M.id);if(i>=0)c.items.splice(i,1);else c.items.push({t:M.t,id:M.id});save();render()},
- delCol:ds=>{const c=S.collections.find(x=>x.id===ds.id);UI.modal={type:'confirm',title:`Delete “${esc(c.title)}”?`,body:'The collection is removed. The dishes and food spots inside it stay in your diary.',ok:'Delete collection',danger:true,onOk:()=>{const snap=snapshot();S.collections=S.collections.filter(x=>x.id!==c.id);UI.stack.pop();histDrop(1);toast('Collection deleted',{label:'Undo',fn:()=>restore(snap)})}};render()},
+ delCol:ds=>{const c=S.collections.find(x=>x.id===ds.id);UI.modal={type:'confirm',title:`Delete “${esc(c.title)}”?`,body:'The collection is removed. The dishes and food spots inside it are kept.',ok:'Delete collection',danger:true,onOk:()=>{const snap=snapshot();S.collections=S.collections.filter(x=>x.id!==c.id);UI.stack.pop();histDrop(1);toast('Collection deleted',{label:'Undo',fn:()=>restore(snap)})}};render()},
  // search
  sScope:ds=>{UI.search.scope=ds.v;render()},
  sReact:ds=>{UI.search.react=UI.search.react===ds.v?'':ds.v;render()},
@@ -2970,7 +2950,7 @@ const A={
  pickAv:ds=>{UI.form.p_av=+ds.v;render()},
  obDone:()=>{const f=UI.form,me={name:f.o_name.trim(),username:f.o_user,avatar:f.o_av??11,bio:'',city:f.o_city||'Mumbai',profileType:f.o_type||'private',defaultVis:f.o_vis||'private'};S=f.o_sample===false?emptyState(me):sample(me);resetUI();save();render();toast(f.o_sample===false?'Welcome! Log your first dish with the + button.':'Welcome! Sample memories loaded.')}
 };
-function resetUI(){Object.assign(UI,{scr:{},feed:null,calM:'',calPick:false,tab:'diary',view:'grid',pfView:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',spotOpen:false,stack:[],modal:null,mapCity:'',mapAll:false,savedSeg:'want',search:{q:''},log:null,form:{},ob:0})}
+function resetUI(){Object.assign(UI,{scr:{},feed:null,calM:'',calPick:false,tab:'discover',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',spotOpen:false,stack:[],modal:null,mapCity:'',mapAll:false,savedSeg:'want',search:{q:''},log:null,form:{},ob:0})}
 function cleanVisits(){S.visits=S.visits.filter(v=>S.exps.some(e=>e.visitId===v.id))}
 function removeDish(id){S.exps=S.exps.filter(e=>e.dishId!==id);S.dishes=S.dishes.filter(d=>d.id!==id);S.collections.forEach(c=>c.items=c.items.filter(it=>!(it.t==='dish'&&it.id===id)));S.saved.forEach(s=>{if(s.dishId===id){s.status='want';delete s.dishId;delete s.triedOn}});cleanVisits()}
 const timers={};
