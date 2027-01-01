@@ -1212,8 +1212,10 @@ document.documentElement.style.setProperty('--puff',`url("data:image/svg+xml,${e
 @media (max-width:374px){.calg{gap:3px 0}.skw{grid-template-columns:repeat(5,1fr)}.skd:nth-child(6){display:none}.ptabs button{font-size:13px;padding:10px 2px;white-space:nowrap;letter-spacing:-.02em}}
 .pin em{font-size:13px;min-width:20px;height:20px}.mexp{min-height:44px}
 .tapx,.spotlink{position:relative}.tapx::after,.spotlink::after{content:'';position:absolute;inset:50% -4px auto;height:44px;transform:translateY(-50%)}
-.pfvw{display:flex;align-items:center;gap:8px;margin-bottom:12px}.pfvw .seg{flex:1;min-width:0;margin:0}.pfvw .icon{width:48px;height:48px;flex:none}
-.pglk{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff}
+.pfft .fltb .dot{top:-8px;right:-5px}.pfft{margin-bottom:10px;padding-left:2px;font-size:15px;font-weight:600}
+.pgrx{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.5)}.pgrx .i.rxi{color:#fff!important}.pgrx .i.rxi.loved{fill:#fff}
+.pvis{display:inline-flex;gap:5px;align-items:center}.pshot[data-a]{cursor:pointer}
+.pglk{position:absolute;top:7px;left:6px;width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff}
 .ng button{width:74px}@media (max-width:374px){.ng button{width:68px}}
 </style>
 </head>
@@ -1614,7 +1616,7 @@ function appHTML(){
 function topHTML(eyebrow,title,right){const dk=document.querySelector('.phone')?.classList.contains('dk');return `<div class="topbar"><span class="brandpill"><i></i>dishlog</span><div class="row"><button class="icon" data-a="toggleTheme" aria-label="${dk?'Switch to light mode':'Switch to dark mode'}">${ic(dk?'sun':'moon',18)}</button>${bellBtn()}${right||searchBtn()}</div></div><div class="hdr"><h1 class="big">${title}</h1>${eyebrow?`<div class="sub">${esc(eyebrow)}</div>`:''}</div>`}
 function searchBtn(){return `<button class="icon" data-a="openSearch" aria-label="Search">${ic('search',18)}</button>`}
 const filterCount=()=>(UI.cat!=='All')+!!UI.fReact+!!UI.fFav+!!UI.fSpot;
-function filterBtn(){const n=filterCount();return `<button class="icon fltb" data-a="openFilters" aria-label="Filter dishes${n?', '+n+' on':''}" aria-haspopup="dialog" ${UI.view==='map'?'disabled':''}>${ic('filter',18)}${n?`<span class="dot">${n}</span>`:''}</button>`}
+function filterBtn(){const n=filterCount();return `<button class="btn sm fltb" data-a="openFilters" aria-label="Filter dishes${n?', '+n+' on':''}" aria-haspopup="dialog">${ic('filter',17)} Filter${n?`<span class="dot">${n}</span>`:''}</button>`}
 function filterModal(){
  const counts={};S.dishes.forEach(d=>counts[d.cat]=(counts[d.cat]||0)+1);
  const spots=[...new Set(S.dishes.map(d=>d.spotId))].map(spot).sort((a,b)=>a.name.localeCompare(b.name)),cur=spots.find(s=>s.id===UI.fSpot),n=filteredDishes().length;
@@ -1635,10 +1637,8 @@ function filteredDishes(){
  .sort((a,b)=>cmpExp(latest(a.id),latest(b.id)));
 }
 const viewSeg=on=>`<div class="seg">${[['grid','Photos'],['timeline','Timeline'],['map','Map']].map(([k,l])=>`<button class="${on===k?'on':''}" data-a="view" data-v="${k}">${l}</button>`).join('')}</div>`;
-/* every memory that matches the filters */
-function viewExps(){const ids=new Set(filteredDishes().map(d=>d.id));return S.exps.filter(e=>ids.has(e.dishId))}
 function timelineHTML(){
- let h='';const all=viewExps().sort(cmpExp);
+ let h='';const all=[...S.exps].sort(cmpExp);
  const R=calRange(),cm=calShown();const[cy,cmo]=cm.split('-').map(Number);
  const byDay={};all.filter(e=>e.date.startsWith(cm)).forEach(e=>(byDay[e.date]=byDay[e.date]||[]).push(e));
  const first=(new Date(cy,cmo-1,1).getDay()+6)%7,dim=new Date(cy,cmo,0).getDate(),tdy=todayISO(),pk=!!UI.calPick;
@@ -1654,8 +1654,8 @@ const MONL=['January','February','March','April','May','June','July','August','S
 /* months you can reach: five years back or your first memory, up to this month or your latest memory */
 function calRange(){const t=todayISO().slice(0,7),ms=S.exps.map(e=>e.date.slice(0,7)),y=Math.min(t.slice(0,4)-5,...ms.map(m=>+m.slice(0,4)));return{min:y+'-01',max:ms.reduce((a,m)=>m>a?m:a,t)}}
 /* the month on show: the picked one, else the latest with a memory */
-function calShown(){const R=calRange();if(UI.calM&&UI.calM>=R.min&&UI.calM<=R.max)return UI.calM;return viewExps().reduce((a,e)=>e.date>a?e.date:a,'').slice(0,7)||R.max}
-function calCount(cm){const es=viewExps().filter(e=>e.date.startsWith(cm)),n=es.length,d=new Set(es.map(e=>e.date)).size;return n?`${n} memor${n===1?'y':'ies'} · ${d} day${d===1?'':'s'}`:'No memories'}
+function calShown(){const R=calRange();if(UI.calM&&UI.calM>=R.min&&UI.calM<=R.max)return UI.calM;return S.exps.reduce((a,e)=>e.date>a?e.date:a,'').slice(0,7)||R.max}
+function calCount(cm){const es=S.exps.filter(e=>e.date.startsWith(cm)),n=es.length,d=new Set(es.map(e=>e.date)).size;return n?`${n} memor${n===1?'y':'ies'} · ${d} day${d===1?'':'s'}`:'No memories'}
 const whl=w=>document.querySelector(`.whl[data-w="${w}"]`),whlIdx=el=>Math.max(0,Math.min(el.children.length-1,Math.round(el.scrollTop/WROW)));
 function whlMark(el){const i=whlIdx(el);[...el.children].forEach((b,k)=>{b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
 /* put both wheels on the shown month after a render */
@@ -1665,8 +1665,8 @@ document.addEventListener('scroll',e=>{const el=e.target;if(!el.classList||!el.c
  const R=calRange(),mo=whlIdx(whl('m'))+1,v=`${+R.min.slice(0,4)+whlIdx(whl('y'))}-${String(mo).padStart(2,'0')}`;UI.calM=v>R.max?R.max:v;
  const t=document.querySelector('.calt'),n=MON[UI.calM.slice(5)-1]+' '+UI.calM.slice(0,4);t.querySelector('span').textContent=n;t.querySelector('small').textContent=calCount(UI.calM);t.setAttribute('aria-label',n+'. Close month and year picker');
  clearTimeout(whlT);whlT=setTimeout(()=>{const m=whl('m');if(m&&v>R.max)m.scrollTo({top:(R.max.slice(5)-1)*WROW,behavior:'smooth'})},160)},true);
-/* memories on one calendar day, within what the page shows */
-function dayExps(iso){return viewExps().filter(e=>e.date===iso).sort(cmpExp)}
+/* memories on one calendar day, newest first */
+function dayExps(iso){return S.exps.filter(e=>e.date===iso).sort(cmpExp)}
 /* open a memory; when it is an earlier visit of a dish, bring that visit into view */
 function openExp(id){const e=S.exps.find(x=>x.id===id);if(!e)return;push({type:'dish',id:e.dishId});if(latest(e.dishId).id!==id){const el=[...document.querySelectorAll(`.ov:not(.leave) .he[data-exp="${id}"]`)].pop();if(el)el.scrollIntoView({block:'center'})}}
 function dishCard(d,list){
@@ -1842,7 +1842,9 @@ const many=(n,one,more)=>`${n} ${n===1?one:more}`;
 /* your profile has the same top as other people's, then everything you logged. Visitors only get sharedDishes */
 const sharedDishes=(see=['connections','public'])=>S.dishes.map(d=>({d,ex:expsOf(d.id).filter(e=>see.includes(e.vis))})).filter(x=>x.ex.length).sort((a,b)=>cmpExp(a.ex[0],b.ex[0]));
 const onlyMe=ex=>ex.every(e=>e.vis==='private');
-const dishGrid=cards=>`<div class="pgrid">${cards.map(({d,ex})=>`<button data-a="openDish" data-id="${d.id}" aria-label="${esc(d.name)} at ${esc(spot(d.spotId).name)}${onlyMe(ex)?', only you can see it':''}">${photoHTML(cover(d,ex),d.cat)}${onlyMe(ex)?`<i class="pglk">${ic('lock',13)}</i>`:''}</button>`).join('')}</div>`;
+/* the verdict, in white at the top right of every photo in a grid */
+const gridRx=k=>`<i class="pgrx">${rxIc(k,15)}</i>`;
+const dishGrid=(cards,act='openDish')=>`<div class="pgrid">${cards.map(({d,ex})=>`<button data-a="${act}" data-id="${d.id}" aria-label="${esc(d.name)} at ${esc(spot(d.spotId).name)}, ${REACT[ex[0].reaction].l}${onlyMe(ex)?', only you can see it':''}">${photoHTML(cover(d,ex),d.cat)}${gridRx(ex[0].reaction)}${onlyMe(ex)?`<i class="pglk">${ic('lock',13)}</i>`:''}</button>`).join('')}</div>`;
 /* level and progress at a glance. Opens your progress. Visitors never see it */
 function levelBtn(){
  const G=game();
@@ -1855,11 +1857,13 @@ function profileHTML(){
  <div class="row pfbt"><button class="btn sm" data-a="editProfile">Edit profile</button>${levelBtn()}</div>
  `;
  if(!nd)return h+`<div class="lock">${ic('camera')}<h2>Your dishes go here</h2><p class="small muted" style="margin:6px 0 16px">Log the last thing you ate that you want to remember. Only you can see it unless you choose otherwise.</p><button class="btn pri" data-a="openLog">Log your first dish</button></div>`;
- h+=`<div class="pfvw">${viewSeg(UI.view)}${filterBtn()}</div>`+PANE;
+ h+=viewSeg(UI.view)+PANE;
  if(UI.view==='map')return h+mapHTML();
- if(!ds.length)return h+`<div class="empty">${emptyArt(6)}<h2>Nothing matches</h2><p>Try other filters or clear them.</p><br><button class="btn" data-a="clearFilters">Clear filters</button></div>`;
  if(UI.view==='timeline')return h+timelineHTML();
- return h+dishGrid(ds)+(own&&!filterCount()?`<p class="pfown">${ic('lock',15)}<span>Only you can see the ${own===1?'dish':own+' dishes'} with a lock</span></p>`:'');
+ /* filters are for Photos only */
+ h+=`<div class="row between pfft"><span>${filterCount()?ds.length+' of '+many(nd,'dish','dishes'):'All dishes'}</span>${filterBtn()}</div>`;
+ if(!ds.length)return h+`<div class="empty">${emptyArt(6)}<h2>Nothing matches</h2><p>Try other filters or clear them.</p><br><button class="btn" data-a="clearFilters">Clear filters</button></div>`;
+ return h+dishGrid(ds,'openMine')+(own&&!filterCount()?`<p class="pfown">${ic('lock',15)}<span>Only you can see the ${own===1?'dish':own+' dishes'} with a lock</span></p>`:'');
 }
 function settingsOv(){
  const m=S.me,G=game(),pv=m.profileType==='private',cnt={private:0,connections:0,public:0};S.exps.forEach(e=>cnt[e.vis]++);
@@ -1895,6 +1899,7 @@ function ovHTML(o,i){
  else if(o.type==='search'){[head,body]=searchOv()}
  else if(o.type==='user'){[head,body]=userOv(user(o.id))}
  else if(o.type==='post'){const r=postOv(o);if(!r)return '';[head,body]=r}
+ else if(o.type==='mine'){const r=mineOv();if(!r)return '';[head,body]=r}
  else if(o.type==='col'){const c=S.collections.find(c=>c.id===o.id);if(!c)return '';[head,body]=colOv(c)}
  else if(o.type==='preview'){[head,body]=previewOv(o.id)}
  else if(o.type==='export'){[head,body]=exportOv()}
@@ -1960,14 +1965,23 @@ function pfTop(u,n,fans,follows,line,own){
  <h1 class="pname">${esc(u.name)}</h1>${u.bio?`<p class="pfbio">${esc(u.bio)}</p>`:''}<p class="pfbio muted">${line}</p>`;
 }
 /* posts as photos. With uid, a tap opens that person's posts at the one tapped; without, just that post */
-const photoGrid=(ps,uid)=>`<div class="pgrid">${ps.map(p=>`<button data-a="openPost" data-id="${p.id}"${uid?` data-uid="${uid}"`:''} aria-label="${esc(p.dish)} at ${esc(spot(p.spotId).name)}">${photoHTML(p.photo,p.cat)}</button>`).join('')}</div>`;
+const photoGrid=(ps,uid)=>`<div class="pgrid">${ps.map(p=>`<button data-a="openPost" data-id="${p.id}"${uid?` data-uid="${uid}"`:''} aria-label="${esc(p.dish)} at ${esc(spot(p.spotId).name)}, ${REACT[p.reaction].l}">${photoHTML(p.photo,p.cat)}${gridRx(p.reaction)}</button>`).join('')}</div>`;
 const postsOf=id=>S.posts.filter(p=>p.userId===id&&canSee(p)).sort((a,b)=>a.date<b.date?1:-1);
 function postOv(o){
  const ps=o.uid?postsOf(o.uid):S.posts.filter(p=>p.id===o.id&&canSee(p));if(!ps.length)return null;
  return [`<div class="ttl">${esc(user(ps[0].userId).name.split(' ')[0])}'s ${o.uid?'dishes':'dish'}</div>`,ps.map(p=>postHTML(p).replace('<div class="post"',`<div class="post" data-post="${p.id}"`)).join('')];
 }
-function openPost(id,uid){
- push({type:'post',id,uid});
+/* your own dishes, one tall photo after another, in the order Photos shows them. Details has every visit */
+function mineOv(){
+ const ds=filteredDishes();if(!ds.length)return null;
+ return ['<div class="ttl">Your dishes</div>',ds.map(d=>{const ex=expsOf(d.id),L=ex[0],s=spot(d.spotId);return `<div class="post" data-post="${d.id}"><div class="ph-h"><div class="grow"><div class="pwho"><b>${fmtD(L.date)}</b><span class="pvis">${ic(VIS[L.vis].ic,14)} ${VIS[L.vis].l}</span></div></div>${ex.length>1?`<span class="pill">Had ${ex.length}×</span>`:''}</div>
+  ${L.note?`<p class="pnote">${esc(L.note)}</p>`:''}
+  <div class="pshot" data-a="openDish" data-id="${d.id}">${photoHTML(cover(d,ex),d.cat)}<div class="pinfo"><b>${esc(d.name)}</b><button data-a="openSpot" data-id="${s.id}">${ic('pin',16)}<span>${esc(s.name)}${s.area?', '+esc(s.area):''}</span></button><span class="prx">${rxIc(L.reaction,16)} ${REACT[L.reaction].l}</span></div></div>
+  <div class="pa"><button data-a="openDish" data-id="${d.id}">${ic('book',22)} Details</button><button data-a="openLog" data-mode="revisit" data-id="${d.id}">${ic('redo',22)} Had it again</button></div></div>`}).join('')];
+}
+/* open a page of posts at the one that was tapped; the rest follow as you scroll */
+function openPost(id,uid,type='post'){
+ push({type,id,uid});
  const ov=[...document.querySelectorAll('.ov:not(.leave)')].pop(),el=ov&&ov.querySelector(`[data-post="${id}"]`),box=el&&el.closest('.ovb');
  if(box)box.scrollTop=el.offsetTop-box.firstElementChild.offsetTop;
 }
@@ -2807,6 +2821,7 @@ const A={
  openSpot:ds=>push({type:'spot',id:ds.id}),
  openUser:ds=>{const id=ds.uid||ds.id,a=UI.stack[UI.stack.length-1],b=UI.stack[UI.stack.length-2];if(a&&a.type==='post'&&b&&b.type==='user'&&b.id===id)return pop();push({type:'user',id})},
  openPost:ds=>openPost(ds.id,ds.uid),
+ openMine:ds=>openPost(ds.id,'','mine'),
  openCol:ds=>push({type:'col',id:ds.id}),
  openSearch:()=>{UI.search={q:'',...noFilters()};push({type:'search'})},
  pick:ds=>{UI.modal={type:'pick',id:ds.v};render()},
