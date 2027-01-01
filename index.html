@@ -1165,6 +1165,19 @@ document.documentElement.style.setProperty('--puff',`url("data:image/svg+xml,${e
 .vq{font-size:19px;line-height:1.28;font-weight:600;letter-spacing:-.02em;margin:10px 0 14px}.vq.q0{color:var(--ink2);font-weight:500}
 .vft{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13.5px;color:var(--ink2)}.vft>span{display:inline-flex;align-items:center;gap:5px}.vrx{font-weight:600;color:var(--fg)}
 .vst.nop{min-height:150px}.vst.nop .vq{font-size:22px}.vbg{position:absolute;right:-14px;bottom:-26px;opacity:.09;transform:rotate(-10deg)}
+/* ---- Photos ----
+   A photo stands on its own: no tile behind it, clean corners, one fine line around its edge.
+   The reaction sits on it in a small frosted square, and words go underneath. */
+.cover>.ph,.hero>.ph,.post>.ph,.pgrid .ph{outline:1px solid var(--phln);outline-offset:-1px}
+.phone{--phln:rgba(20,30,20,.14)}.phone.dk{--phln:rgba(255,255,255,.22)}
+.grid{gap:20px 12px}
+.card,.phone.light .card{padding:0;background:none;box-shadow:none;border-radius:22px 22px 0 0;overflow:visible}
+.cover,.cover>.ph{border-radius:22px}.cbody{padding:10px 2px 0}
+.post,.phone.light .post{padding:0;background:none;box-shadow:none;border-radius:0;overflow:visible;margin-bottom:26px}
+.post .ph-h{padding:0 2px 10px}.post>.ph,.post>img.ph,.hero,.hero>.ph{border-radius:24px}.pb{padding:12px 2px 0}
+.cover .badge.tr{top:auto;right:8px;bottom:8px;width:36px;height:36px;padding:0;justify-content:center;border-radius:12px;background:rgba(18,20,19,.5);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.cover .badge.tr .i.rxi{width:18px;height:18px;color:#fff}.cover .badge.tr .i.rxi.loved{fill:#fff}
+.pgrid{gap:6px;margin:0}.pgrid button,.pgrid .ph{border-radius:14px}
 @media (max-width:374px){.vph{flex-basis:34%}.vq{font-size:17px}.seg button{font-size:13px!important}.li .btn.sm{padding:8px 11px;font-size:13.5px}.topbar{gap:6px}.topbar .brandpill{padding-left:9px;padding-right:9px}.nav{gap:5px}.ng{padding:4px;gap:0}.ng button{width:58px;height:54px}.fab{width:58px;height:62px}.nl{font-size:11.5px}}
 </style>
 </head>
