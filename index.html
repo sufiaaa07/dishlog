@@ -1186,6 +1186,18 @@ document.documentElement.style.setProperty('--puff',`url("data:image/svg+xml,${e
 .cover .badge.tr .i.rxi{width:18px;height:18px;color:#fff}.cover .badge.tr .i.rxi.loved{fill:#fff}
 .pgrid{gap:6px;margin:0}.pgrid button,.pgrid .ph{border-radius:14px}
 @media (max-width:374px){.vph{flex-basis:34%}.vq{font-size:17px}.seg button{font-size:13px!important}.li .btn.sm{padding:8px 11px;font-size:13.5px}.topbar{gap:6px}.topbar .brandpill{padding-left:9px;padding-right:9px}.nav{gap:5px}.ng{padding:4px;gap:0}.ng button{width:58px;height:54px}.fab{width:58px;height:62px}.nl{font-size:11.5px}}
+/* ---- Posts: words first, then one tall photo with the dish, place and verdict on it ---- */
+.post,.phone.light .post{margin-bottom:30px}
+.pwho{display:flex;gap:10px;align-items:baseline;min-width:0}.pwho b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pwho span{font-size:14px;color:var(--ink2);flex:none}
+.pnote{font-size:15px;line-height:1.45;margin:0 2px 12px}
+.pshot{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5}
+.pshot>.ph,.pshot>img.ph{width:100%;height:100%;object-fit:cover;border-radius:28px;--fs:120px;outline:1px solid var(--phln);outline-offset:-1px}
+.pinfo{position:absolute;inset:auto 0 0;padding:96px 18px 18px;display:flex;flex-direction:column;align-items:flex-start;color:#fff;border-radius:0 0 28px 28px;background:linear-gradient(transparent,rgba(0,0,0,.5) 45%,rgba(0,0,0,.78));pointer-events:none}
+.pinfo>b{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.pinfo>button{pointer-events:auto;display:flex;gap:6px;align-items:center;min-height:44px;padding:5px 0;line-height:1.3;color:#fff;font-size:15px;font-weight:500;text-align:left;max-width:100%}.pinfo>button svg{flex:none}
+.prx{display:inline-flex;gap:7px;align-items:center;font-size:14px;font-weight:600;padding:7px 12px;border-radius:12px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.22)}
+.pa{gap:22px;margin:4px 4px 0}.pa>button{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--fg)}
+.pa>.in{color:var(--limetx)}.pa>.in[aria-pressed] svg,.pa>.liked svg{fill:currentColor}.pa>.liked{color:var(--danger)}
 </style>
 </head>
 <body>
@@ -1787,13 +1799,12 @@ function relBtn(u){
 }
 function postHTML(p,fresh){
  const u=user(p.userId),s=spot(p.spotId),mine=inDiary(p.dish,p.spotId),sv=savedFor(p.dish,p.spotId),liked=S.likes[p.id];
- const sb=mine?`<button class="btn sm" data-a="openDish" data-id="${mine.id}" style="color:#1FA855">${ic('check',15)} In your diary</button>`:sv?`<button class="btn sm" data-a="unsavePost" data-id="${sv.id}">${ic('bookmark',15)} Saved</button>`:`<button class="btn sm dark" data-a="savePost" data-id="${p.id}">${ic('bookmark',15)} Want to try</button>`;
- return `<div class="post"><div class="ph-h"><button class="ph-u" data-a="openUser" data-id="${u.id}">${avatar(u)}<div class="grow"><div style="font-weight:600">${esc(u.name)}</div><div class="tiny muted">${fresh?'Suggested for you':'@'+esc(u.handle)} · ${ago(p.date)}</div></div></button>${fresh?relBtn(u):''}${p.vis==='connections'?`<span class="pill">${ic('users',11)} Shared with friends</span>`:''}</div>
- ${photoHTML(p.photo,p.cat)}
- <div class="pb"><div class="row between"><div class="serif" style="font-size:19px">${esc(p.dish)}</div><span style="font-size:22px" title="${REACT[p.reaction].l}">${rxIc(p.reaction,18)}</span></div>
- <button class="spotlink" data-a="openSpot" data-id="${s.id}" style="margin-top:4px">${ic('pin')} ${esc(s.name)} · ${esc(s.area)}</button>
- ${p.note?`<p class="small" style="margin-top:8px">“${esc(p.note)}”</p>`:''}
- <div class="pa"><button class="btn sm ${liked?'liked':''}" data-a="like" data-id="${p.id}">${ic('heart',15)} ${p.likes+(liked?1:0)}</button>${sb}</div></div></div>`;
+ const sb=mine?`<button class="in" data-a="openDish" data-id="${mine.id}">${ic('check',22)} In your diary</button>`:sv?`<button class="in" data-a="unsavePost" data-id="${sv.id}" aria-pressed="true">${ic('bookmark',22)} Saved</button>`:`<button data-a="savePost" data-id="${p.id}">${ic('bookmark',22)} Want to try</button>`;
+  const sub=fresh?'Suggested for you':p.vis==='connections'?'Shared with friends':'';
+ return `<div class="post"><div class="ph-h"><button class="ph-u" data-a="openUser" data-id="${u.id}">${avatar(u)}<div class="grow"><div class="pwho"><b>${esc(u.name)}</b><span>${ago(p.date)}</span></div>${sub?`<div class="tiny muted">${sub}</div>`:''}</div></button>${fresh?relBtn(u):''}</div>
+  ${p.note?`<p class="pnote">${esc(p.note)}</p>`:''}
+  <div class="pshot">${photoHTML(p.photo,p.cat)}<div class="pinfo"><b>${esc(p.dish)}</b><button data-a="openSpot" data-id="${s.id}">${ic('pin',16)}<span>${esc(s.name)}, ${esc(s.area)}</span></button><span class="prx">${rxIc(p.reaction,16)} ${REACT[p.reaction].l}</span></div></div>
+  <div class="pa"><button class="${liked?'liked':''}" data-a="like" data-id="${p.id}" aria-label="Like, ${p.likes+(liked?1:0)}" aria-pressed="${!!liked}">${ic('heart',22)} ${p.likes+(liked?1:0)}</button>${sb}</div></div>`;
 }
 
 /* ----- Saved ----- */

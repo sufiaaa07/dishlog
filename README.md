@@ -79,7 +79,7 @@ Memories are private by default. You choose who sees each one, set a default, ch
 See what friends shared, mixed with dishes from people you don't follow yet. Save one as "Want to try", or follow the person from their post. Then tap "I tried it" to log it.
 
 <p align="center">
-<img src="screenshots/10-discover-feed.png" width="260" alt="A suggested post in Discover with Follow and Want to try buttons">
+<img src="screenshots/10-discover-feed.png" width="260" alt="Discover: a note, then a tall dish photo with the dish, place and verdict on it">
 <img src="screenshots/08-saved-to-tried.png" width="260" alt="Saved list with I tried it buttons and friend attribution">
 </p>
 
