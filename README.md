@@ -13,7 +13,7 @@ The live app is at [dishlog-nine.vercel.app](https://dishlog-nine.vercel.app). E
 - Open `index.html` in a browser, or
 - serve the folder (`npx serve .` or `python3 -m http.server`) and open it on your phone.
 
-Data is sample data, stored only in your browser (localStorage, with your own photos in IndexedDB). Use **Profile → Reset sample data** to start over.
+Data is sample data, stored only in your browser (localStorage, with your own photos in IndexedDB). Use **Profile → Settings → Reset sample data** to start over.
 
 ## What's in it
 
@@ -25,7 +25,7 @@ Data is sample data, stored only in your browser (localStorage, with your own ph
 - **Saved:** want to try, then tried, plus collections
 - **Game layer:** XP and levels, weekly streaks, badges, food passport, a weekly food dare, friends league
 - **Friends' profiles:** the same top as your own, then a photo grid. Tap a photo to open that dish, and scroll on through the rest
-- **Profile:** your dishes, followers and following at the top, then level, passport, league and settings as one tidy list
+- **Your profile:** looks the way other people's do, with a photo grid of the dishes you share. Settings, privacy and your data are behind the gear. The diary keeps everything, including what only you can see
 - **Privacy:** private or public profile, bulk visibility, preview as a friend or a stranger, export, delete
 
 ## Design
@@ -70,7 +70,7 @@ Memories are private by default. You choose who sees each one, set a default, ch
 
 <p align="center">
 <img src="screenshots/12-visibility-per-memory.png" width="260" alt="Who can see this memory: Only me, Friends, Everyone">
-<img src="screenshots/15-profile.png" width="260" alt="Profile with counts, friends and settings">
+<img src="screenshots/15-profile.png" width="260" alt="Your profile with counts and a photo grid of shared dishes">
 <img src="screenshots/11-privacy-controls.png" width="260" alt="Choosing who sees new dishes">
 </p>
 
