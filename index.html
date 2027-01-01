@@ -1198,6 +1198,24 @@ document.documentElement.style.setProperty('--puff',`url("data:image/svg+xml,${e
 .prx{display:inline-flex;gap:7px;align-items:center;font-size:14px;font-weight:600;padding:7px 12px;border-radius:12px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.22)}
 .pa{gap:22px;margin:4px 4px 0}.pa>button{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--fg)}
 .pa>.in{color:var(--limetx)}.pa>.in[aria-pressed] svg,.pa>.liked svg{fill:currentColor}.pa>.liked{color:var(--danger)}
+/* ---- Easier to read and tap: text 13px and up, 4.5:1 contrast, 44px to touch. Same look ---- */
+.phone,.phone .card,.phone .box,.phone .li,.phone .post,.phone .modal,.phone .sug,.phone .lock,.phone .banner,.phone .statg>div,.phone .picked,.phone .tlc,.phone .feat-card,.phone .ob,.phone .splash{--ink2:#555B55;--ink3:#5C625C;--danger:#C2281C}
+.phone.dk,.phone.dk .card,.phone.dk .box,.phone.dk .li,.phone.dk .post,.phone.dk .modal,.phone.dk .sug,.phone.dk .lock,.phone.dk .banner,.phone.dk .statg>div,.phone.dk .picked,.phone.dk .tlc,.phone.dk .feat-card,.phone.dk .ob,.phone.dk .splash{--ink2:#AEB3AF;--ink3:#949A95;--danger:#FF7A6E}
+.phone:not(.dk){--accent:#C2281C}.phone.dk{--accent:#FF5A4E}.phone:not(.dk) .label .req{color:#B3241A}
+.nl,.lvn,.cdw,.xpn,.skd small,.calt small,.statg span,.pnum small{font-size:13px}
+.cdw{color:var(--ink2)}.xpn{opacity:1}.lvm{flex-wrap:wrap;opacity:1}
+.skw{grid-template-columns:repeat(6,1fr)}.skd{min-height:52px}.skd small{color:var(--ink2)}.skd.cur small{color:var(--fg)}
+.cd.has::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(0,0,0,.72),rgba(0,0,0,.1) 62%);pointer-events:none}.cd.has i{font-size:13px;left:4px;z-index:1}
+.cd.has em{font-size:13px;min-width:19px;height:19px;z-index:1}.dot,.cd.has em{background:#D92D20}.dot{font-size:13px;min-width:21px;height:21px}
+.chip .n,.seg button span,.ptabs button span,.ptabs button.on span{opacity:1!important}
+.ptabs button{min-height:44px;color:#fff}.pass{background:#47758C}.pass .label,.pass .eyebrow{color:#fff!important}
+.stk.bub{background:#D92D20;color:#fff}
+.chip{min-width:44px}.pa>button{min-width:44px}.sva .mv{min-width:44px}
+.li .mv{min-width:44px;min-height:44px}.li>.grow:is(button){min-height:44px}.ph-u{min-height:44px}
+/* small things that stay small, with a bigger area around them that takes the tap */
+@media (max-width:374px){.calg{gap:3px 0}.skw{grid-template-columns:repeat(5,1fr)}.skd:nth-child(6){display:none}.ptabs button{font-size:13px;padding:10px 2px;white-space:nowrap;letter-spacing:-.02em}}
+.pin em{font-size:13px;min-width:20px;height:20px}.mexp{min-height:44px}
+.tapx,.spotlink{position:relative}.tapx::after,.spotlink::after{content:'';position:absolute;inset:50% -4px auto;height:44px;transform:translateY(-50%)}
 </style>
 </head>
 <body>
@@ -1646,15 +1664,6 @@ function timelineHTML(){
   if(!es)return `<span class="cd ${iso===tdy?'tdy':''}">${k+1}</span>`;const ph=(es.find(e=>e.photos&&e.photos.length)||{}).photos;
   return `<button class="cd has ${iso===tdy?'tdy':''}" data-a="calDay" data-v="${iso}" aria-label="${fmtD(iso)}, ${es.length} memor${es.length>1?'ies':'y'}">${ph?photoHTML(ph[0],'',''):'<span class="cdot"></span>'}<i>${k+1}</i>${es.length>1?`<em>${es.length}</em>`:''}</button>`}).join('')}</div>
  ${pk?`<div class="whls">${[['m','Month',MONL.map((n,k)=>[k+1,n])],['y','Year',[...Array(+R.max.slice(0,4)-R.min.slice(0,4)+1)].map((_,k)=>[+R.min.slice(0,4)+k,+R.min.slice(0,4)+k])]].map(([w,l,o])=>`<div class="whl" data-w="${w}" role="group" aria-label="${l}">${o.map(([v,t])=>`<button data-a="whlPick" data-v="${v}">${t}</button>`).join('')}</div>`).join('')}</div>`:''}</div></div>`;
- const ex=all.filter(e=>e.date.startsWith(cm));
- h+=`<div class="sec"><h2>${MON[cmo-1]} ${cy}</h2></div>`;
- if(!ex.length)h+=`<p class="small muted">No memories in ${MONL[cmo-1]} ${cy}.</p>`;
- let ti=0;
- ex.forEach(e=>{
-  const d=dish(e.dishId),all=expsOf(d.id).slice().reverse(),n=all.findIndex(x=>x.id===e.id)+1;
-  ti++;h+=`<button class="tlc ${ti%2?'':'rev'}" data-a="openDish" data-id="${d.id}"><div class="tt">${photoHTML(e.photos[0],d.cat)}</div>
-   <div class="tx"><div class="n">${esc(d.name)}</div><div class="small muted ell" style="margin-top:3px">${esc(e.hideLoc&&onProfile()?spot(d.spotId).city:spot(d.spotId).name)}</div>
-   <div class="m"><span>${fmtShort(e.date)}</span>${all.length>1?`<span>Visit ${n} of ${all.length}</span>`:''}${e.vis==='private'?`<span>${ic('lock',11)} Only me</span>`:''}<span style="font-size:20px;margin-left:auto">${rxIc(e.reaction,18)}</span></div></div></button>`});
  return h;
 }
 /* ----- Calendar month and year picker ----- */
@@ -1842,7 +1851,7 @@ function savedHTML(){
 }
 function savedRow(s){
  const sp=spot(s.spotId),src=s.source?user(s.source.userId):null;
- return `<div class="li"><button class="thumb" data-a="openSpot" data-id="${s.spotId}">${s.type==='dish'?photoHTML(s.photo,s.cat):`<div class="ph" style="--h:40">${ic('pin',26)}</div>`}</button>
+ return `<div class="li"><button class="thumb" tabindex="-1" aria-hidden="true" data-a="openSpot" data-id="${s.spotId}">${s.type==='dish'?photoHTML(s.photo,s.cat):`<div class="ph" style="--h:40">${ic('pin',26)}</div>`}</button>
  <button class="grow" data-a="openSpot" data-id="${s.spotId}"><div class="t ell">${esc(s.type==='dish'?s.name:sp.name)}</div><div class="s ell">${s.type==='dish'?esc(sp.name):'Food spot · '+esc(sp.cuisine)} · ${esc(sp.area)}, ${esc(sp.city||sp.country||'')}</div>
  <div class="tiny" style="margin-top:3px;color:${src?'var(--accent)':'var(--ink3)'};font-weight:600">${src?'Recommended by '+esc(src.name):'Saved by you'} · ${ago(s.added)}</div></button>
  <div class="sva"><button class="btn sm pri" data-a="openLog" data-mode="saved" data-id="${s.id}">I tried it</button><button class="btn sm ghost mv" data-a="savedMore" data-id="${s.id}" aria-label="More options">${ic('more',18)}</button></div></div>`;
@@ -1993,11 +2002,11 @@ function userOv(u){
 function colOv(c){
  const head=`<div class="ttl"></div><button class="icon" data-a="share" data-t="col" data-id="${c.id}" aria-label="Share collection">${ic('share')}</button><button class="icon" data-a="editCol" data-id="${c.id}" aria-label="Edit">${ic('edit')}</button>`;
  let b=`<div class="eyebrow">Collection${c.city?' · '+esc(c.city):''}</div><h1>${esc(c.title)}</h1>${c.theme?`<p class="muted" style="margin-top:4px">${esc(c.theme)}</p>`:''}
- <div class="row" style="margin:12px 0"><button data-a="colVis" data-id="${c.id}">${visPill(c.vis)}</button><span class="tiny muted">${c.items.length} item${c.items.length===1?'':'s'}</span></div>
+ <div class="row" style="margin:12px 0"><button class="tapx" data-a="colVis" data-id="${c.id}">${visPill(c.vis)}</button><span class="tiny muted">${c.items.length} item${c.items.length===1?'':'s'}</span></div>
  <div class="list">`;
- c.items.forEach((it,i)=>{if(it.t==='saved'){const sv=S.saved.find(x=>x.id===it.id);if(!sv)return;const sp=spot(sv.spotId);b+=`<div class="li"><button class="thumb" data-a="openSpot" data-id="${sv.spotId}">${itemPhoto(it)}</button><button class="grow" data-a="openSpot" data-id="${sv.spotId}"><div class="t ell">${esc(sv.type==='dish'?sv.name:sp.name)}</div><div class="s ell">${sv.status==='tried'?'Tried':'Want to try'} · ${esc(sp.name)}</div></button><div style="display:flex;flex-direction:column"><button class="mv" data-a="colMove" data-id="${c.id}" data-i="${i}" data-d="-1" aria-label="Move up" ${i===0?'disabled style="opacity:.25"':''}>${ic('up',18)}</button><button class="mv" data-a="colMove" data-id="${c.id}" data-i="${i}" data-d="1" aria-label="Move down" ${i===c.items.length-1?'disabled style="opacity:.25"':''}>${ic('down',18)}</button></div><button class="mv" data-a="colRemove" data-id="${c.id}" data-i="${i}" aria-label="Remove" style="color:var(--ink3)">${ic('x',18)}</button></div>`;return}
+ c.items.forEach((it,i)=>{if(it.t==='saved'){const sv=S.saved.find(x=>x.id===it.id);if(!sv)return;const sp=spot(sv.spotId);b+=`<div class="li"><button class="thumb" tabindex="-1" aria-hidden="true" data-a="openSpot" data-id="${sv.spotId}">${itemPhoto(it)}</button><button class="grow" data-a="openSpot" data-id="${sv.spotId}"><div class="t ell">${esc(sv.type==='dish'?sv.name:sp.name)}</div><div class="s ell">${sv.status==='tried'?'Tried':'Want to try'} · ${esc(sp.name)}</div></button><div style="display:flex;flex-direction:column"><button class="mv" data-a="colMove" data-id="${c.id}" data-i="${i}" data-d="-1" aria-label="Move up" ${i===0?'disabled style="opacity:.25"':''}>${ic('up',18)}</button><button class="mv" data-a="colMove" data-id="${c.id}" data-i="${i}" data-d="1" aria-label="Move down" ${i===c.items.length-1?'disabled style="opacity:.25"':''}>${ic('down',18)}</button></div><button class="mv" data-a="colRemove" data-id="${c.id}" data-i="${i}" aria-label="Remove" style="color:var(--ink3)">${ic('x',18)}</button></div>`;return}
   const isD=it.t==='dish',d=isD&&dish(it.id),s=isD?(d?spot(d.spotId):null):spot(it.id);if(isD&&!d)return;
-  b+=`<div class="li"><button class="thumb" data-a="${isD?'openDish':'openSpot'}" data-id="${it.id}">${itemPhoto(it)}</button><button class="grow" data-a="${isD?'openDish':'openSpot'}" data-id="${it.id}"><div class="t ell">${esc(isD?d.name:s.name)}</div><div class="s ell">${isD?'Dish · '+esc(s.name):'Food spot · '+esc(s.area)+', '+esc(s.city||s.country||'')}</div></button>
+  b+=`<div class="li"><button class="thumb" tabindex="-1" aria-hidden="true" data-a="${isD?'openDish':'openSpot'}" data-id="${it.id}">${itemPhoto(it)}</button><button class="grow" data-a="${isD?'openDish':'openSpot'}" data-id="${it.id}"><div class="t ell">${esc(isD?d.name:s.name)}</div><div class="s ell">${isD?'Dish · '+esc(s.name):'Food spot · '+esc(s.area)+', '+esc(s.city||s.country||'')}</div></button>
   <div style="display:flex;flex-direction:column"><button class="mv" data-a="colMove" data-id="${c.id}" data-i="${i}" data-d="-1" aria-label="Move up" ${i===0?'disabled style="opacity:.25"':''}>${ic('up',18)}</button><button class="mv" data-a="colMove" data-id="${c.id}" data-i="${i}" data-d="1" aria-label="Move down" ${i===c.items.length-1?'disabled style="opacity:.25"':''}>${ic('down',18)}</button></div>
   <button class="mv" data-a="colRemove" data-id="${c.id}" data-i="${i}" aria-label="Remove" style="color:var(--ink3)">${ic('x',18)}</button></div>`});
  b+=`</div>${!c.items.length?'<p class="muted small" style="margin:10px 0">Empty for now. Add dishes or food spots.</p>':''}<button class="btn full" style="margin-top:12px" data-a="colPick" data-id="${c.id}">${ic('plus')} Add dishes or spots</button>
@@ -2466,7 +2475,7 @@ function streakHTML(G){
  const lit=G.streak>0,n=G.streak,w=x=>x+' week'+(x===1?'':'s'),badge=n<4?4-n:0;
  const title=!lit?(G.best?'Relight your streak':'Start your first streak'):!G.thisWeek?'Keep the fire going':n>=8?'Unstoppable':n>=4?"You're on fire":n>=2?'Now we\'re cooking':'The stove is on';
  const sub=!lit?`Log one dish this week.${G.best?` Your best is ${w(G.best)}.`:''}`:!G.thisWeek?`Log a dish by Sunday to keep your ${n}-week streak.`:badge?`Safe this week. ${w(badge)} to the On fire badge.`:`Safe this week. Your best is ${w(G.best)}.`;
- const ws=G.weeks.slice().reverse();
+ const ws=G.weeks.slice().reverse().slice(0,6);
  return `<section class="stk-c ${lit?'lit':''}" aria-label="Weekly streak"><div class="skh"><div class="skf">${flameSVG(lit,true)}<b>${n}</b></div><div class="skt"><b>${title}</b><span>${sub}</span></div></div>
  <div class="skw">${ws.map((x,i)=>{const end=addDays(x.k,6),es=S.exps.filter(e=>e.date>=x.k&&e.date<=end).sort(cmpExp),e=es.find(q=>q.photos&&q.photos.length)||es[0],d=e&&dish(e.dishId),lab=x.cur?'Now':fmtShort(x.k),cls=`skd ${x.on?'on':''} ${x.cur?'cur':''} ${x.on&&ws[i+1]&&ws[i+1].on?'link':''}`;
   if(x.on&&d)return `<button class="${cls}" data-a="openDish" data-id="${d.id}" aria-label="${x.cur?'This week':'Week of '+lab}: ${esc(d.name)}"><i>${e.photos&&e.photos.length?photoHTML(e.photos[0],d.cat):flameSVG(true)}</i><small>${lab}</small></button>`;
@@ -2546,7 +2555,7 @@ function passportHTML(G){
  const dt=d=>fmtShort(d)+' '+d.slice(2,4),places=(o,off,kind)=>Object.entries(o).sort((a,b)=>a[1]<b[1]?1:-1).map(([k,d],i)=>placeStamp(k,dt(d),i+off,kind)).join('');
  const nC=Object.keys(first.country).length,nCi=Object.keys(first.city).length,nCu=Object.keys(first.cuis).length,tot=nC+nCi+nCu;
  return `<div class="pass"><div class="row between"><div><div class="eyebrow" style="color:#776E66">Food passport</div><h2 style="font-size:24px">${esc(S.me.name.split(' ')[0])}'s stamps</h2></div><div class="pnum"><b>${tot}</b><small>Stamps</small></div></div>
-  ${tot?'':`<p class="small" style="margin-top:12px;opacity:.85">Log a dish somewhere new and a stamp lands here.</p>`}
+  ${tot?'':`<p class="small" style="margin-top:12px">Log a dish somewhere new and a stamp lands here.</p>`}
   ${tot?(()=>{const tabs=[['countries','Countries',nC],['cities','Cities',nCi],['cuisines','Cuisines',nCu]].filter(t=>t[2]);let tab=UI.passTab;if(!tabs.find(t=>t[0]===tab))tab=tabs[0][0];
    const seg=`<div class="ptabs">${tabs.map(([k,l,n])=>`<button class="${tab===k?'on':''}" data-a="passTab" data-v="${k}">${l} <span>${n}</span></button>`).join('')}</div>`;
    let body='';
@@ -2555,7 +2564,7 @@ function passportHTML(G){
    else{const by={};Object.keys(first.city).forEach(c=>{const co=cityCo[c]||'Other';(by[co]=by[co]||{})[c]=first.city[c]});
     body=Object.entries(by).sort((x,y)=>Object.keys(y[1]).length-Object.keys(x[1]).length||x[0].localeCompare(y[0])).map(([co,o],gi)=>`<div class="pgroup"><div class="pgh"><b>${esc(co)}</b><span>${Object.keys(o).length} ${Object.keys(o).length===1?'City':'Cities'}</span></div><div class="stamps">${places(o,gi*2,'cities')}</div></div>`).join('')}
    return seg+`<div class="ppane">${body}</div>`})():''}
-  <p class="tiny" style="margin-top:14px;opacity:.8;text-align:center">New cities and countries get a stamp the first time you log a dish there.</p></div>`;
+  <p class="tiny" style="margin-top:14px;text-align:center">New cities and countries get a stamp the first time you log a dish there.</p></div>`;
 }
 /* slide the highlight to a button, starting from wherever it is now */
 function slideSeg(seg,btn,from){
@@ -2666,7 +2675,7 @@ function modalHTML(){
   <button class="btn pri full" style="margin-top:8px" data-a="saveCol">${M.id?'Save changes':'Create collection'}</button>`}
  if(M.type==='loc')return `<div style="text-align:center"><div class="bigic">${ic('pin',34)}</div><h2>Use your location?</h2><p class="muted" style="margin:6px 0 14px">Dishlog uses your location <b>only while the app is open</b>, to show food memories near you. It never tracks you in the background or adds your location to anything you share.</p></div><button class="btn dark full" data-a="locAllow">Allow while using the app</button><button class="btn full ghost" style="margin-top:6px" data-a="locDeny">Don't allow</button><p class="tiny muted" style="text-align:center;margin-top:10px">Prototype: uses a sample location in your home city.</p>`;
  if(M.type==='profile')return `<h2>Edit profile</h2><div class="label">Your character</div><div class="avpick">${AVS.map((_,i)=>`<button class="${f.p_av===i?'on':''}" data-a="pickAv" data-v="${i}" aria-label="Character ${i+1}">${avatar({name:'',av:i})}</button>`).join('')}</div><div class="label">Name</div><input class="field" data-f="p_name" value="${esc(f.p_name)}"><div class="label">Username</div><input class="field" data-f="p_user" value="${esc(f.p_user)}" autocapitalize="off"><div class="tiny muted" style="margin-top:4px">${f.err?`<span style="color:#B23A22">${esc(f.err)}</span>`:'Lowercase letters, numbers, dots and underscores.'}</div><div class="label">Bio <span class="opt">Optional</span></div><input class="field" data-f="p_bio" value="${esc(f.p_bio)}" maxlength="80"><div class="label">Home city</div><select class="field" data-f="p_city">${CITYLIST.map(c=>`<option ${f.p_city===c?'selected':''}>${c}</option>`).join('')}</select><button class="btn pri full" style="margin-top:16px" data-a="saveProfile">Save</button>`;
- if(M.type==='delete')return `<h2>Delete your account?</h2><p class="muted" style="margin:6px 0 10px">This permanently deletes:</p><ul class="small" style="margin:0 0 12px 18px;line-height:1.7"><li>${S.dishes.length} dishes and ${S.exps.length} memories, including photos and notes</li><li>${S.visits.length} visits and any food spots you added</li><li>${S.saved.length} saved items and ${S.collections.length} collections</li><li>Your profile, connections and likes</li></ul><div class="note" style="margin-bottom:12px">${ic('dl')}<span>Want a copy first? <button data-a="openExport" style="font-weight:700;text-decoration:underline">Export your data</button></span></div><div class="label">Type <b>${esc(S.me.username)}</b> to confirm</div><input class="field" data-f="del" autocapitalize="off" value="${esc(f.del||'')}"><button class="btn full" style="margin-top:12px;background:#B23A22;border-color:#B23A22;color:#fff" data-a="confirmDelete">Delete everything</button><button class="btn full ghost" style="margin-top:6px" data-a="closeModal">Cancel</button>`;
+ if(M.type==='delete')return `<h2>Delete your account?</h2><p class="muted" style="margin:6px 0 10px">This permanently deletes:</p><ul class="small" style="margin:0 0 12px 18px;line-height:1.7"><li>${S.dishes.length} dishes and ${S.exps.length} memories, including photos and notes</li><li>${S.visits.length} visits and any food spots you added</li><li>${S.saved.length} saved items and ${S.collections.length} collections</li><li>Your profile, connections and likes</li></ul><div class="note" style="margin-bottom:12px">${ic('dl')}<span>Want a copy first? <button class="tapx" data-a="openExport" style="font-weight:700;text-decoration:underline">Export your data</button></span></div><div class="label">Type <b>${esc(S.me.username)}</b> to confirm</div><input class="field" data-f="del" autocapitalize="off" value="${esc(f.del||'')}"><button class="btn full" style="margin-top:12px;background:#B23A22;border-color:#B23A22;color:#fff" data-a="confirmDelete">Delete everything</button><button class="btn full ghost" style="margin-top:6px" data-a="closeModal">Cancel</button>`;
  return '';
 }
 
@@ -2681,7 +2690,7 @@ const unread=()=>(S.notifs||[]).filter(n=>!n.read).length+(S.incoming||[]).lengt
 function bellBtn(){const n=unread();return `<button class="icon" data-a="openNotifs" aria-label="Notifications${n?', '+n+' new':''}" style="position:relative">${ic('bell')}${n?`<span class="dot" style="top:-2px;right:-2px;border-color:var(--bg)">${n}</span>`:''}</button>`}
 function notifsOv(){
  const list=S.notifs||[];
- const b=list.length?`<div class="list">${list.map(n=>{const u=user(n.userId)||meU();return `<button class="li" data-a="${n.type==='request'?'openConn':n.ref?'openDish':'openUser'}"${n.type==='request'?' data-v="requests"':''} data-id="${n.ref||n.userId}" style="${n.read?'opacity:.75':''}">${avatar(u)}<div class="grow"><div class="t" style="font-weight:${n.read?500:700};font-size:14px">${esc(n.text)}</div><div class="s">${ago(n.date)}</div></div>${n.read?'':'<span class="pill red" style="padding:3px 7px">New</span>'}</button>`}).join('')}</div>`:`<div class="empty">${emptyArt(7)}<h2>All caught up</h2><p>Requests, likes and tags will show up here.</p></div>`;
+ const b=list.length?`<div class="list">${list.map(n=>{const u=user(n.userId)||meU();return `<button class="li" data-a="${n.type==='request'?'openConn':n.ref?'openDish':'openUser'}"${n.type==='request'?' data-v="requests"':''} data-id="${n.ref||n.userId}" >${avatar(u)}<div class="grow"><div class="t" style="font-weight:${n.read?500:700};font-size:14px">${esc(n.text)}</div><div class="s">${ago(n.date)}</div></div>${n.read?'':'<span class="pill red" style="padding:3px 7px">New</span>'}</button>`}).join('')}</div>`:`<div class="empty">${emptyArt(7)}<h2>All caught up</h2><p>Requests, likes and tags will show up here.</p></div>`;
  const rq=(S.incoming||[]).map(user).filter(Boolean);
  const rh=`<div class="nsec"><span>Requests</span>${rq.length?`<em>${rq.length}</em>`:''}</div>`+(rq.length?`<div class="list rqlist">${rq.map(reqRow).join('')}</div>`:`<p class="small muted" style="margin:2px 4px 6px">No requests right now.</p>`)+(()=>{const sug=S.users.filter(u=>u.rel==='none'||u.rel==='requested');return sug.length?`<div class="nsec"><span>People to follow</span></div><div class="list rqlist">${sug.map(u=>`<div class="li">${avatar(u)}<button class="grow" data-a="openUser" data-id="${u.id}" style="text-align:left"><div class="t">${esc(u.name)}</div><div class="s">@${esc(u.handle)} · ${esc(u.city)} · ${u.type==='private'?'Private profile':'Public'}</div></button>${relBtn(u)}</div>`).join('')}</div>`:''})()+`<div class="nsec"><span>Activity</span></div>`;
  return [`<div class="ttl">Notifications</div>${list.some(n=>!n.read)?'<button class="btn sm" data-a="markRead">Mark all read</button>':''}`,rh+b];

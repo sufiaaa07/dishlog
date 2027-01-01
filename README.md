@@ -17,7 +17,7 @@ Data is sample data, stored only in your browser (localStorage, with your own ph
 
 ## What's in it
 
-- **Diary:** photo grid, a timeline with a month calendar, and a map of your food spots
+- **Diary:** photo grid, a timeline (a month calendar, tap a day to open it), and a map of your food spots
 - **Log a dish:** in under a minute, with how it was, note, friends, and visibility per memory (Only me / Friends / Everyone)
 - **Revisits:** a repeat visit never overwrites earlier ones, and a line on the dish page shows how your opinion changed
 - **Discover:** one feed of dishes from people you follow, with a dish from someone new after every two, ready to save or follow
