@@ -8,6 +8,8 @@ A food-memory and discovery app for urban diners in India. This repo holds a cli
 
 It's a single static page with no build step and no dependencies.
 
+The live app is at [dishlog-nine.vercel.app](https://dishlog-nine.vercel.app). Every push to `main` is published there by Vercel, whose free plan allows 100 deployments a day.
+
 - Open `index.html` in a browser, or
 - serve the folder (`npx serve .` or `python3 -m http.server`) and open it on your phone.
 
