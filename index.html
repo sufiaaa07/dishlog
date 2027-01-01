@@ -180,6 +180,7 @@ textarea.field{resize:none;min-height:80px}
 .toast button{color:#E8432A;font-weight:800}
 .post{background:var(--paper);border-radius:32px;overflow:hidden;margin-bottom:14px;padding:7px}
 .post>.ph,.post>img.ph{aspect-ratio:1/1;width:100%;--fs:120px;border-radius:26px}
+.ph-u{display:flex;gap:10px;align-items:center;flex:1;min-width:0;text-align:left}
 .ph-h{display:flex;gap:10px;align-items:center;padding:6px 8px 10px}
 .av{width:42px;height:42px;border-radius:13px;flex:none;overflow:hidden;display:block;box-shadow:0 3px 8px rgba(0,0,0,.2)}
 .av svg{width:100%;height:100%;display:block}
@@ -392,28 +393,12 @@ h1.big{font-size:clamp(34px,11vw,46px)}
 .whl{position:relative;flex:1;max-width:170px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;padding:80px 0;scrollbar-width:none;-webkit-mask:linear-gradient(transparent,#000 40%,#000 60%,transparent);mask:linear-gradient(transparent,#000 40%,#000 60%,transparent)}.whl::-webkit-scrollbar{display:none}
 .whl button{display:block;width:100%;height:40px;min-height:0;scroll-snap-align:center;font-size:19px;font-weight:500;color:var(--ink2);text-align:center}.whl button.on{color:var(--fg);font-weight:650}
 .phone.light .cal{background:#fff}
-/* explore swipe deck */
-.deck{position:relative;height:308px;margin:0 2px 16px}
-.swc{position:absolute;inset:0;background:var(--paper);color:#15110F;border-radius:32px;overflow:hidden;padding:7px;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translateY(calc(var(--d)*10px)) scale(calc(1 - var(--d)*.04));transform-origin:50% 100%;transition:transform .25s;touch-action:pan-y;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;--ink2:#776E66}
-.swc:not(.top){pointer-events:none}
-.swc.top{cursor:grab;transform:none}.swc.drag{cursor:grabbing;transition:none}
-.swph{position:relative;flex:1;min-height:0;border-radius:26px;overflow:hidden;--fs:90px}.swph>.ph,.swph>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
-.swb{padding:12px 10px 6px}
-.swlbl{position:absolute;top:16px;font-family:'Inter Tight',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:15px;text-transform:uppercase;padding:6px 10px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
-.swlbl.save{left:16px;background:var(--lime);color:#15110F;opacity:var(--sv,0);transform:rotate(-8deg)}
-.swlbl.skip{right:16px;background:#15110F;color:#fff;border:2px solid #fff;opacity:var(--sk,0);transform:rotate(8deg)}
-.deckbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 14px 4px}
-.dk-btn{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg2);border:1px solid var(--line);color:var(--fg);flex:none;box-shadow:0 8px 20px rgba(0,0,0,.3)}
-.dk-btn.keep{background:linear-gradient(180deg,#E0FF6A,#B4E52A 60%,#9CD414);color:#15110F;border:0;box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(0,0,0,.12),0 8px 20px rgba(170,230,40,.28)}
-.dk-btn:active{transform:scale(.94)}
-.deck-done{text-align:center;padding:26px 16px}
-@media (max-height:720px){.deck{height:280px}}
 .sva{display:flex;align-items:center;gap:2px;flex:none}
 .sva .mv{min-width:36px;padding:6px}
 /* ===================== Clean + fun ===================== */
 :root{--fd:'Inter Tight',-apple-system,'Helvetica Neue',Arial,sans-serif;--fu:'Inter Tight',-apple-system,'Helvetica Neue',Arial,sans-serif;--green:#34C759;--red:#FF3B30;--blue:#4A7CF7;--pink:#FF8DC7;--yellow:#FFC83D;--peach:#F9A27E;--lime:#34C759;--accent:#FF3B30;--r:24px}
-.phone,.card,.box,.li,.post,.modal,.sug,.lock,.banner,.statg>div,.picked,.toast,.tlc,.feat-card,.ob,.splash,.swc{--fg:#111111;--ink2:#7A7A7A;--ink3:#B0B0B0;--line:#ECECEA;--soft:#F3F3F1;--tile:#F3F3F1;--tile2:#EAEAE7;--fieldbg:#F3F3F1;--chipbd:transparent;--segbg:#F3F3F1;--invbg:#111;--invfg:#fff;--danger:#E5352B;--pillbg:#fff;--pillfg:#111;--paper:#F3F3F1;--bg:#FFFFFF;--bg2:#F3F3F1;--onseg:#fff}
-.phone.dk,.phone.dk .card,.phone.dk .box,.phone.dk .li,.phone.dk .post,.phone.dk .modal,.phone.dk .sug,.phone.dk .lock,.phone.dk .banner,.phone.dk .statg>div,.phone.dk .picked,.phone.dk .tlc,.phone.dk .feat-card,.phone.dk .swc{--fg:#F5F5F5;--ink2:#9A9A9A;--ink3:#5E5E5E;--line:#262626;--soft:#1C1C1C;--tile:#1A1A1A;--tile2:#242424;--fieldbg:#1A1A1A;--segbg:#1A1A1A;--invbg:#F5F5F5;--invfg:#111;--pillbg:#262626;--pillfg:#F5F5F5;--paper:#1A1A1A;--bg:#0B0B0B;--bg2:#1A1A1A;--onseg:#333}
+.phone,.card,.box,.li,.post,.modal,.sug,.lock,.banner,.statg>div,.picked,.toast,.tlc,.feat-card,.ob,.splash{--fg:#111111;--ink2:#7A7A7A;--ink3:#B0B0B0;--line:#ECECEA;--soft:#F3F3F1;--tile:#F3F3F1;--tile2:#EAEAE7;--fieldbg:#F3F3F1;--chipbd:transparent;--segbg:#F3F3F1;--invbg:#111;--invfg:#fff;--danger:#E5352B;--pillbg:#fff;--pillfg:#111;--paper:#F3F3F1;--bg:#FFFFFF;--bg2:#F3F3F1;--onseg:#fff}
+.phone.dk,.phone.dk .card,.phone.dk .box,.phone.dk .li,.phone.dk .post,.phone.dk .modal,.phone.dk .sug,.phone.dk .lock,.phone.dk .banner,.phone.dk .statg>div,.phone.dk .picked,.phone.dk .tlc,.phone.dk .feat-card{--fg:#F5F5F5;--ink2:#9A9A9A;--ink3:#5E5E5E;--line:#262626;--soft:#1C1C1C;--tile:#1A1A1A;--tile2:#242424;--fieldbg:#1A1A1A;--segbg:#1A1A1A;--invbg:#F5F5F5;--invfg:#111;--pillbg:#262626;--pillfg:#F5F5F5;--paper:#1A1A1A;--bg:#0B0B0B;--bg2:#1A1A1A;--onseg:#333}
 body{font-family:var(--fu);background:#fff;color:var(--fg)}
 .phone{background:var(--bg);color:var(--fg)}
 @media(min-width:900px) and (min-height:640px) and (hover:hover) and (pointer:fine){
@@ -544,14 +529,6 @@ h1.big{margin:0}
 .toast button{color:var(--green)}
 .hero{border-radius:30px}
 .sug,.picked{background:var(--tile)}
-/* explore deck */
-.swc{background:var(--tile);color:var(--fg);box-shadow:0 10px 30px rgba(0,0,0,.08)}
-.swlbl{font-family:var(--fu);font-weight:800}
-.swlbl.save{background:var(--green);color:#fff}
-.swlbl.skip{background:#111;color:#fff;border:0}
-.dk-btn{background:var(--tile);border:0;box-shadow:none}
-.dk-btn.keep{background:#111;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.2)}
-.phone.dk .dk-btn.keep{background:#fff;color:#111}
 /* splash + onboarding */
 .splash,.ob{background:radial-gradient(70% 45% at 50% 38%,#C9F3D3 0,#FFFFFF 72%);color:#111}
 .flo{filter:drop-shadow(0 12px 14px rgba(0,0,0,.15))}
@@ -590,7 +567,7 @@ h1.big{margin:0}
 .phone.dk{--glt:linear-gradient(170deg,#272727,#151515);--gls:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -3px 8px rgba(0,0,0,.45),0 8px 18px rgba(0,0,0,.35);--glh:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 5px rgba(0,0,0,.35)}
 h1.big,.pname{letter-spacing:-.025em}
 /* neutral glossy tiles */
-.bnt,.statg>div,.lvl,.icon,.brandpill,.dk-btn,.ng{background:var(--glt);box-shadow:var(--gls)}
+.bnt,.statg>div,.lvl,.icon,.brandpill,.ng{background:var(--glt);box-shadow:var(--gls)}
 .phone.dk .ng{box-shadow:var(--gls),0 0 0 1px #262626}
 .seg button.on,.ng button.on{background:var(--onseg);box-shadow:var(--glh)}
 .phone.dk .seg button.on,.phone.dk .ng button.on{background:linear-gradient(170deg,#3A3A3A,#2A2A2A)}
@@ -617,7 +594,6 @@ h1.big,.pname{letter-spacing:-.025em}
 .bnt.lv .lvname{font-size:16px}
 /* puffy numerals */
 .dot{background:radial-gradient(circle at 35% 30%,#FF9A90,#FF3B30 55%,#D51E14);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 4px rgba(0,0,0,.3)}
-.dk-btn.keep,.phone.dk .dk-btn.keep{background:var(--glb);color:#fff;box-shadow:var(--glbs)}
 .brandpill i{background:radial-gradient(circle at 35% 30%,#9CF5B5,#34C759 60%,#1F9E42);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 
 /* ===== Orbiting food intro ===== */
@@ -657,7 +633,7 @@ h1.big,.pname{letter-spacing:-.025em}
 h1.big,.obh,.wm,.pname{font-family:var(--fd);font-weight:700;letter-spacing:-.035em;text-transform:none}
 h1,h1.big,.pname,.modal h2,.empty h2{font-size:24px;line-height:1.15}
 .ob .obh{font-size:28px;line-height:1.12}
-.swlbl,.ctk-tag{text-transform:none;letter-spacing:0;font-weight:700}
+.ctk-tag{text-transform:none;letter-spacing:0;font-weight:700}
 
 /* ===== Passport-style sticker stamps ===== */
 .psk,.modal .psk,.bdg.psk{position:relative;display:flex;align-items:center;justify-content:center;background:#fff;border:1.6px dashed rgba(20,20,30,.55);padding:6px;transform:rotate(var(--tilt,0deg));filter:drop-shadow(0 6px 10px rgba(0,0,0,.18));color:var(--ink);aspect-ratio:1;border-radius:14px;box-shadow:none;transition:transform .15s}
@@ -750,7 +726,7 @@ h1,h1.big,.pname,.modal h2,.empty h2{font-size:24px;line-height:1.15}
 .puffn b{text-shadow:none}
 .dot{background:#FF3B30;box-shadow:none}
 .brandpill i{background:#34C759;box-shadow:none}
-.fab,.phone.dk .fab,.bnt.lv,.lvb,.memcard,.dk-btn.keep,.ob0 .obgo{box-shadow:none!important}
+.fab,.phone.dk .fab,.bnt.lv,.lvb,.memcard,.ob0 .obgo{box-shadow:none!important}
 .ob0 .obgo{background:#22A653!important}
 
 /* lime glow tiles (her reference) */
@@ -830,7 +806,6 @@ h1,h1.big,.pname,.modal h2,.empty h2{font-size:24px;line-height:1.15}
 .phone{--glb:#95E329;--lime2:#95E329}
 .fab,.phone.dk .fab{background:#95E329;color:#3F7A12}
 .ob0 .obgo{background:#95E329!important;color:#1F3A08!important}
-.dk-btn.keep,.phone.dk .dk-btn.keep{background:#95E329;color:#1F3A08}
 .phone select option:checked{background:#95E329;color:#1F3A08}
 .brandpill i{background:#95E329}
 .phone.dk{--green:#95E329}
@@ -876,17 +851,6 @@ body{letter-spacing:-.01em}
 .li.rq{gap:10px}
 .btn.rqok{background:#95E329;color:#1F3A08;border:0}
 .btn.rqno{width:34px;padding:0;justify-content:center}
-/* square swipe deck, photo-first, stack peeking right */
-.deck{height:auto;aspect-ratio:1/1;width:calc(100% - 30px);margin:4px 0 18px}
-@media (max-height:720px){.deck{height:auto}}
-.swc{padding:0;border-radius:30px;background:#1A1A1A}
-.swc:not(.top){transform:translateX(calc(var(--d)*15px)) scale(calc(1 - var(--d)*.07));transform-origin:100% 50%;filter:brightness(calc(1 - var(--d)*.28))}
-.swph{position:absolute;inset:0;border-radius:0}
-.swb{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 16px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 40%,rgba(0,0,0,.85));color:#fff;--fg:#fff;--ink2:rgba(255,255,255,.75)}
-.swb .serif{font-size:24px!important;line-height:1.05}
-.swb .muted{color:rgba(255,255,255,.75)!important}
-.swb p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:rgba(255,255,255,.9)}
-.dk-btn.keep{background:#95E329;color:#1F3A08;box-shadow:none}
 
 .xsug{margin:0}.xsug:not(.open){display:none}
 .xsug .fpwrap{margin:6px 0 0}
@@ -949,7 +913,7 @@ button,.chip,.btn,.li,.fpo,.seg button{transition:transform .15s ease,background
 .phone,.phone .card,.phone .box,.phone .li,.phone .post,.phone .modal,.phone .sug,.phone .lock,.phone .banner,.phone .statg>div,.phone .picked,.phone .tlc,.phone .feat-card,.phone .ob,.phone .splash{--tile:rgba(255,255,255,.58);--tile2:rgba(20,30,20,.07);--soft:rgba(20,30,20,.05);--fieldbg:rgba(255,255,255,.62);--segbg:rgba(255,255,255,.5);--line:rgba(20,30,20,.09);--ink2:#646A64;--ink3:#8B918B;--glt:var(--tile)}
 .phone.dk,.phone.dk .card,.phone.dk .box,.phone.dk .li,.phone.dk .post,.phone.dk .modal,.phone.dk .sug,.phone.dk .lock,.phone.dk .banner,.phone.dk .statg>div,.phone.dk .picked,.phone.dk .tlc,.phone.dk .feat-card,.phone.dk .ob,.phone.dk .splash{--tile:rgba(255,255,255,.065);--tile2:rgba(255,255,255,.1);--soft:rgba(255,255,255,.06);--fieldbg:rgba(255,255,255,.07);--segbg:rgba(255,255,255,.06);--line:rgba(255,255,255,.1);--ink2:#A6ABA7;--ink3:#7E847F;--pillbg:rgba(255,255,255,.1);--glt:var(--tile)}
 .phone,.phone .ov,.phone .ob,.phone .splash,.phone.dk .ob,.phone.dk .splash{background:var(--amb)}
-.bnt,.card,.li,.box,.post,.icon,.brandpill,.seg,.lock,.banner,.cal,.lvl,.tlc,.fpanel,.picked,.statg>div,.dk-btn,.chip:not(.on):not(.act):not(.fclr),.fpbtn{box-shadow:var(--gsh)}
+.bnt,.card,.li,.box,.post,.icon,.brandpill,.seg,.lock,.banner,.cal,.lvl,.tlc,.fpanel,.picked,.statg>div,.chip:not(.on):not(.act):not(.fclr),.fpbtn{box-shadow:var(--gsh)}
 .li .li,.box .li,.box .box,.modal .li,.box .fpbtn,.modal .fpbtn{box-shadow:inset 0 0 0 1px var(--line)}
 .box .field,.nsbox .xbtn{background:var(--fieldbg)}
 /* floating layers: real blur */
@@ -1386,7 +1350,7 @@ async function phInit(){
  }catch(e){}
  PH.ready=true;if(S.onboarded&&userPhotos().length&&!UI.log)render();
 }
-const UI={scr:{},tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',spotOpen:false,stack:[],modal:null,mapCity:'',disc:'following',savedSeg:'want',search:{q:''},log:null,form:{},ob:0};
+const UI={scr:{},tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',spotOpen:false,stack:[],modal:null,mapCity:'',savedSeg:'want',search:{q:''},log:null,form:{},ob:0};
 
 /* ============ Helpers ============ */
 const $=s=>document.querySelector(s);
@@ -1488,7 +1452,7 @@ const REDUCE=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,FIELDS='
 const mTemp=n=>n.nodeType===1&&n.matches('.leave,.paneout,.segthumb');
 function mKey(n){
  if(n.nodeType!==1)return '';const d=n.dataset;
- return d.k||(n.nodeName==='IMG'?n.getAttribute('src'):n.classList.contains('swc')?'swc'+d.id:n.id||(d.a?[d.a,d.id,d.v,d.t,d.i].join('|'):d.exp||''));
+ return d.k||(n.nodeName==='IMG'?n.getAttribute('src'):n.id||(d.a?[d.a,d.id,d.v,d.t,d.i].join('|'):d.exp||''));
 }
 function mSame(a,b){
  if(a.nodeName!==b.nodeName||a.nodeName==='INPUT'&&a.dataset.x)return false;
@@ -1588,7 +1552,7 @@ function appHTML(){
  if(t==='diary')body=diaryHTML();else if(t==='discover')body=discoverHTML();else if(t==='saved')body=savedHTML();else body=profileHTML();
  const nreq=0;
  const [top,pane]=body.split(PANE);
- return `<div class="main" data-k="${t}" data-p="${{diary:UI.view,discover:UI.disc,saved:UI.savedSeg}[t]||''}">${top}${pane==null?'':`<div class="gpane">${pane}</div>`}</div>
+ return `<div class="main" data-k="${t}" data-p="${{diary:UI.view,saved:UI.savedSeg}[t]||''}">${top}${pane==null?'':`<div class="gpane">${pane}</div>`}</div>
  <nav class="nav">
   <div class="ng"><button data-a="tab" data-t="diary" class="${t==='diary'?'on':''}" aria-label="Diary" aria-current="${t==='diary'?'page':'false'}">${ic('book',22)}<span class="nl">Diary</span></button><button data-a="tab" data-t="discover" class="${t==='discover'?'on':''}" aria-label="Discover" aria-current="${t==='discover'?'page':'false'}">${ic('compass',22)}<span class="nl">Discover</span>${nreq?`<span class="dot">${nreq}</span>`:''}</button></div>
   <button class="fab" data-a="openLog" aria-label="Log a dish" title="Log a dish"><span class="puff"></span>${ic('plus',26)}<span class="nl">Add</span></button>
@@ -1778,62 +1742,33 @@ function mapHTML(){
 }
 
 /* ----- Discover ----- */
-function discoverHTML(){
- let h=topHTML('','Discover');
- h+=`<div class="seg"><button class="${UI.disc==='following'?'on':''}" data-a="disc" data-v="following">Following</button><button class="${UI.disc==='explore'?'on':''}" data-a="disc" data-v="explore">Explore</button></div>`+PANE;
- if(UI.disc==='following'){
-  const fol=S.users.filter(u=>u.rel==='following'||u.rel==='connected');
-  const ps=S.posts.filter(p=>fol.some(u=>u.id===p.userId)&&canSee(p)).sort((a,b)=>a.date<b.date?1:-1);
-  if(!ps.length)return h+`<div class="empty">${emptyArt(1)}<h2>Your feed is quiet</h2><p>Your diary works perfectly on its own. When you follow friends, the dishes they share with you show up here.</p><br><button class="btn dark" data-a="disc" data-v="explore">Find people</button></div>`;
-  return h+ps.map(postHTML).join('')+`<p class="tiny muted" style="text-align:center;margin:10px 0 0">You only see memories people chose to share with you.</p>`;
+/* one feed: people you follow, newest first, with a public dish from someone new after every two.
+   The order is kept while you're here, so following someone doesn't make the page jump. */
+function discoverFeed(){
+ if(!UI.feed){
+  const newest=S.posts.filter(canSee).sort((a,b)=>a.date<b.date?1:-1),rel=p=>user(p.userId).rel;
+  const mine=newest.filter(p=>['following','connected'].includes(rel(p))),fresh=newest.filter(p=>['none','requested'].includes(rel(p))&&!savedFor(p.dish,p.spotId)&&!inDiary(p.dish,p.spotId));
+  const ids=[];UI.fresh=new Set(fresh.map(p=>p.id));
+  while(mine.length||fresh.length)ids.push(...mine.splice(0,2),...fresh.splice(0,1));
+  UI.feed=ids.map(p=>p.id);
  }
- const sug=S.users.filter(u=>u.rel==='none'||u.rel==='requested');
- const all=S.posts.filter(p=>{const u=user(p.userId);return u.type==='public'&&u.rel==='none'&&p.vis==='public'}).sort((a,b)=>a.date<b.date?1:-1);
- const skip=UI.exSkip||(UI.exSkip=[]),deck=all.filter(p=>!skip.includes(p.id)&&!savedFor(p.dish,p.spotId));
- h+=`<div class="sec" style="margin:4px 0 12px"><h2>Public memories</h2><span class="tiny muted">${deck.length?deck.length+' to go':''}</span></div>`;
- if(deck.length){
-  h+=`<div class="deck">${deck.slice(0,3).reverse().map((p,i,arr)=>swipeCard(p,arr.length-1-i)).join('')}</div>
-  <div class="deckbar"><button class="dk-btn skip" data-a="exSkip" data-id="${deck[0].id}" aria-label="Skip">${ic('x',22)}</button><span class="tiny muted" style="text-align:center">Swipe left to skip, right to save.<br>Tap to see who posted it.</span><button class="dk-btn keep" data-a="exSave" data-id="${deck[0].id}" aria-label="Save to Want to try">${ic('bookmark',22)}</button></div>`;
- }else h+=`<div class="box deck-done"><b>You're all caught up</b><p class="small muted" style="margin-top:4px">${all.length?'Saved dishes wait for you in Saved.':'Nothing new right now.'}</p>${skip.length?`<button class="btn sm" style="margin-top:12px" data-a="exReset">${ic('redo',15)} See skipped again</button>`:''}</div>`;
- return h;
+ return UI.feed.map(id=>S.posts.find(p=>p.id===id)).filter(p=>p&&canSee(p));
 }
-function swipeCard(p,depth){
- const u=user(p.userId),s=spot(p.spotId);
- return `<div class="swc ${depth===0?'top':''}" style="--d:${depth}" data-id="${p.id}" ${depth?'aria-hidden="true"':`data-a="openUser" data-uid="${u.id}" role="button" aria-label="${esc(p.dish)} by ${esc(u.name)}. Tap to open their profile"`}>
-  <div class="swph">${photoHTML(p.photo,p.cat)}<span class="swlbl save">Save</span><span class="swlbl skip">Skip</span></div>
-  <div class="swb"><div class="row between"><div class="serif" style="font-size:20px">${esc(p.dish)}</div><span style="font-size:22px" title="${REACT[p.reaction].l}">${rxIc(p.reaction,18)}</span></div>
-  <div class="small muted ell" style="margin-top:2px">${ic('pin',13)} ${esc(s.name)} · ${esc(s.area)}, ${esc(s.city||s.country||'')}</div>
-  ${p.note?`<p class="small" style="margin-top:8px">“${esc(p.note)}”</p>`:''}
-  <button class="row" style="gap:8px;margin-top:12px" data-a="openUser" data-id="${u.id}">${avatar(u,'xs')}<span class="tiny"><b>${esc(u.name)}</b> <span class="muted">· ${ago(p.date)}</span></span></button></div></div>`;
+function discoverHTML(){
+ const h=topHTML('','Discover'),ps=discoverFeed();
+ if(!ps.length)return h+`<div class="empty">${emptyArt(1)}<h2>Nothing here yet</h2><p>Dishes from people you follow, and from people who share with everyone, show up here.</p><br><button class="btn dark" data-a="openSearch">Find people</button></div>`;
+ return h+ps.map(p=>postHTML(p,UI.fresh.has(p.id))).join('')+`<p class="tiny muted" style="text-align:center;margin:10px 0 0">You only see dishes people chose to share with you or with everyone.</p>`;
 }
-function swipeGo(id,dir){
- const el=document.querySelector(`.swc.top[data-id="${id}"]`);
- const done=()=>{if(dir>0){A.savePost({id})}else{(UI.exSkip||(UI.exSkip=[])).push(id);render()}};
- if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return done();
- el.style.transition='transform .28s ease-in,opacity .28s';el.style.transform=`translateX(${dir*520}px) rotate(${dir*18}deg)`;el.style.opacity='0';
- setTimeout(done,240);
-}
-(()=>{let st=null;
- document.addEventListener('pointerdown',e=>{const el=e.target.closest('.swc.top');if(!el||e.button>0)return;st={el,x:e.clientX,y:e.clientY,dx:0,drag:false,id:e.pointerId}});
- document.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
-  if(!st.drag){if(Math.abs(dx)<8)return;if(Math.abs(dy)>Math.abs(dx)){st=null;return}st.drag=true;st.el.classList.add('drag');try{st.el.setPointerCapture(e.pointerId)}catch(_){}}
-  st.dx=dx;st.el.style.transform=`translateX(${dx}px) rotate(${dx/22}deg)`;st.el.style.setProperty('--sv',Math.max(0,Math.min(1,dx/110)));st.el.style.setProperty('--sk',Math.max(0,Math.min(1,-dx/110)))});
- const end=e=>{if(!st||e.pointerId!==st.id)return;const {el,dx,drag}=st;st=null;if(!drag)return;el.classList.remove('drag');
-  const sup=ev=>{ev.stopPropagation();ev.preventDefault()};document.addEventListener('click',sup,{capture:true,once:true});setTimeout(()=>document.removeEventListener('click',sup,{capture:true}),50);
-  if(Math.abs(dx)>100)return swipeGo(el.dataset.id,dx>0?1:-1);
-  el.style.transition='transform .25s cubic-bezier(.3,1.4,.5,1)';el.style.transform='';el.style.setProperty('--sv',0);el.style.setProperty('--sk',0);setTimeout(()=>{el.style.transition=''},260)};
- document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
-})();
 function relBtn(u){
  if(u.rel==='following')return `<button class="btn sm" data-a="unfollow" data-id="${u.id}">Following</button>`;
  if(u.rel==='connected')return `<button class="btn sm" data-a="unfollow" data-id="${u.id}">${ic('check',14)} Connected</button>`;
  if(u.rel==='requested')return `<button class="btn sm" data-a="cancelReq" data-id="${u.id}">Requested</button>`;
  return `<button class="btn sm dark" data-a="follow" data-id="${u.id}">${u.type==='private'?'Request':'Follow'}</button>`;
 }
-function postHTML(p){
+function postHTML(p,fresh){
  const u=user(p.userId),s=spot(p.spotId),mine=inDiary(p.dish,p.spotId),sv=savedFor(p.dish,p.spotId),liked=S.likes[p.id];
  const sb=mine?`<button class="btn sm" data-a="openDish" data-id="${mine.id}" style="color:#1FA855">${ic('check',15)} In your diary</button>`:sv?`<button class="btn sm" data-a="unsavePost" data-id="${sv.id}">${ic('bookmark',15)} Saved</button>`:`<button class="btn sm dark" data-a="savePost" data-id="${p.id}">${ic('bookmark',15)} Want to try</button>`;
- return `<div class="post"><button class="ph-h" style="width:100%" data-a="openUser" data-id="${u.id}">${avatar(u)}<div class="grow"><div style="font-weight:600">${esc(u.name)}</div><div class="tiny muted">@${esc(u.handle)} · ${ago(p.date)}</div></div>${p.vis==='connections'?`<span class="pill">${ic('users',11)} Shared with friends</span>`:''}</button>
+ return `<div class="post"><div class="ph-h"><button class="ph-u" data-a="openUser" data-id="${u.id}">${avatar(u)}<div class="grow"><div style="font-weight:600">${esc(u.name)}</div><div class="tiny muted">${fresh?'Suggested for you':'@'+esc(u.handle)} · ${ago(p.date)}</div></div></button>${fresh?relBtn(u):''}${p.vis==='connections'?`<span class="pill">${ic('users',11)} Shared with friends</span>`:''}</div>
  ${photoHTML(p.photo,p.cat)}
  <div class="pb"><div class="row between"><div class="serif" style="font-size:19px">${esc(p.dish)}</div><span style="font-size:22px" title="${REACT[p.reaction].l}">${rxIc(p.reaction,18)}</span></div>
  <button class="spotlink" data-a="openSpot" data-id="${s.id}" style="margin-top:4px">${ic('pin')} ${esc(s.name)} · ${esc(s.area)}</button>
@@ -2806,7 +2741,7 @@ window.addEventListener('popstate',ev=>{if(UI.skip>0){UI.skip--;return}UI.still=
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(UI.modal){UI.modal=null;render()}else if(UI.stack.length)requestBack();return}
  if(ev.key==='Tab'){const box=document.querySelector('.modal')||[...document.querySelectorAll('.ov:not(.leave)')].pop();if(!box)return;const f=[...box.querySelectorAll('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])')].filter(e=>!e.disabled&&e.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus()}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus()}else if(!box.contains(document.activeElement)){ev.preventDefault();first.focus()}}});
 const A={
- tab:ds=>{const again=UI.tab===ds.t;UI.tab=ds.t;UI.calPick=false;histDrop(UI.stack.length);UI.stack=[];render();if(again)$('.main').scrollTo({top:0,behavior:REDUCE()?'auto':'smooth'})},
+ tab:ds=>{const again=UI.tab===ds.t;UI.tab=ds.t;UI.feed=null;UI.calPick=false;histDrop(UI.stack.length);UI.stack=[];render();if(again)$('.main').scrollTo({top:0,behavior:REDUCE()?'auto':'smooth'})},
  view:ds=>{UI.view=ds.v;UI.calPick=false;render()},
  calStep:ds=>{const[y,m]=calShown().split('-').map(Number),d=new Date(y,m-1+(+ds.v),1),R=calRange(),v=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;UI.calM=v<R.min?R.min:v>R.max?R.max:v;UI.calPick=false;render()},
  calPick:()=>{UI.calM=calShown();UI.calPick=!UI.calPick;render();if(!UI.calPick)$('.calt').focus({preventScroll:true})},
@@ -2880,11 +2815,7 @@ const A={
  locDeny:()=>{S.location='denied';UI.modal=null;save();render()},
  locToggle:()=>{if(S.location==='granted'){S.location='denied';save();render();toast('Location turned off')}else{UI.modal={type:'loc'};render()}},
  // discover
- disc:ds=>{UI.disc=ds.v;render()},
  like:ds=>{S.likes[ds.id]=!S.likes[ds.id];if(!S.likes[ds.id])delete S.likes[ds.id];save();render()},
- exSkip:ds=>swipeGo(ds.id,-1),
- exSave:ds=>swipeGo(ds.id,1),
- exReset:()=>{UI.exSkip=[];render()},
  savePost:ds=>{const p=S.posts.find(x=>x.id===ds.id);S.saved.push({id:uid('sv'),type:'dish',name:p.dish,spotId:p.spotId,cat:p.cat,photo:p.photo,source:{userId:p.userId,postId:p.id},status:'want',added:todayISO()});save();render();toast('Saved to Want to try')},
  unsavePost:ds=>A.removeSaved(ds),
  follow:ds=>{const u=user(ds.id);if(u.type==='public'){u.rel='following';toast('Following '+u.name.split(' ')[0])}else{u.rel='requested';toast('Request sent to '+u.name.split(' ')[0]);scheduleApproval(u.id)}save();render()},
@@ -2970,7 +2901,7 @@ const A={
  pickAv:ds=>{UI.form.p_av=+ds.v;render()},
  obDone:()=>{const f=UI.form,me={name:f.o_name.trim(),username:f.o_user,avatar:f.o_av??11,bio:'',city:f.o_city||'Mumbai',profileType:f.o_type||'private',defaultVis:f.o_vis||'private'};S=f.o_sample===false?emptyState(me):sample(me);resetUI();save();render();toast(f.o_sample===false?'Welcome! Log your first dish with the + button.':'Welcome! Sample memories loaded.')}
 };
-function resetUI(){Object.assign(UI,{scr:{},calM:'',calPick:false,tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',spotOpen:false,stack:[],modal:null,mapCity:'',mapAll:false,disc:'following',savedSeg:'want',search:{q:''},log:null,form:{},ob:0})}
+function resetUI(){Object.assign(UI,{scr:{},feed:null,calM:'',calPick:false,tab:'diary',view:'grid',cat:'All',fReact:'',fFav:false,fSpot:'',spotOpen:false,stack:[],modal:null,mapCity:'',mapAll:false,savedSeg:'want',search:{q:''},log:null,form:{},ob:0})}
 function cleanVisits(){S.visits=S.visits.filter(v=>S.exps.some(e=>e.visitId===v.id))}
 function removeDish(id){S.exps=S.exps.filter(e=>e.dishId!==id);S.dishes=S.dishes.filter(d=>d.id!==id);S.collections.forEach(c=>c.items=c.items.filter(it=>!(it.t==='dish'&&it.id===id)));S.saved.forEach(s=>{if(s.dishId===id){s.status='want';delete s.dishId;delete s.triedOn}});cleanVisits()}
 const timers={};
